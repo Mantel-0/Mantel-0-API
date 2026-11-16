@@ -1,0 +1,6 @@
+@Mantel_0_API_HostAddress = http://localhost:9895
+
+GET {{Mantel_0_API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
