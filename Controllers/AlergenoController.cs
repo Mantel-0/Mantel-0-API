@@ -81,5 +81,19 @@ namespace Mantel0API.Controllers
             await _repository.Update(exitingAlergeno);
             return NoContent();
         }
+
+        [HttpDelete ("{id:int}")]
+    public async Task<ActionResult> DeleteAlergeno(int id)
+        {
+            var alergeno = await _repository.GetById(id);
+
+            if(alergeno == null)
+            {
+                return NotFound($"Error: No se encuentra el alérgeno con el id {id}");
+            }
+
+            await _repository.Delete(id);
+            return NoContent();
+        }
     }
 }

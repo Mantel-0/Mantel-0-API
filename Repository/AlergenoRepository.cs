@@ -114,10 +114,18 @@ public class AlergenoRepository : IAlergenoRepository
         }
     }
 
-    public Task Delete(int id)
+    public async Task Delete(int id)
     {
-        throw new NotImplementedException();
-    }
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
 
-    
+            string query = "Delete from Alergeno where Id_Alergeno=@Id";
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", id);
+                await command.ExecuteNonQueryAsync();
+            }
+        }
+    }   
 }
