@@ -1,4 +1,4 @@
-namespace Enums;
+namespace Mantel0API.Enums;
 
 public enum TipoEstablecimiento
 {

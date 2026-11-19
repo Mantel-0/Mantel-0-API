@@ -1,6 +1,6 @@
-using Enums;
+using Mantel0API.Enums;
 
-namespace Models;
+namespace Mantel0API.Models;
 
 public class Hosteleria : Usuario
 {

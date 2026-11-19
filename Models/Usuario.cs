@@ -1,4 +1,4 @@
-namespace Models;
+namespace Mantel0API.Models;
 
 public abstract class Usuario
 {
