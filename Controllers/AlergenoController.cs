@@ -33,7 +33,7 @@ namespace Mantel0API.Controllers
         public async Task<ActionResult<AlergenoDtoOut>> GetAlergeno(int id)
         {
             Alergeno alergeno = await _repository.GetById(id);
-            if(alergeno == null)
+            if (alergeno == null)
             {
                 return NotFound($"Error: No se encuentra el alérgeno con id {id}");
             }
@@ -63,14 +63,14 @@ namespace Mantel0API.Controllers
                 Descripcion = alergeno.Descripcion
             };
 
-            return CreatedAtAction(nameof(GetAlergeno), new {id = idAlergeno}, alergenoDtoOut);
+            return CreatedAtAction(nameof(GetAlergeno), new { id = idAlergeno }, alergenoDtoOut);
         }
 
         [HttpPut("{id:int}")]
         public async Task<ActionResult> UpdateAlergeno(int id, AlergenoDtoIn updateAlergeno)
         {
             var exitingAlergeno = await _repository.GetById(id);
-            if(exitingAlergeno == null)
+            if (exitingAlergeno == null)
             {
                 return NotFound($"Error: No se encuentra el alérgeno con el id {id}");
             }
@@ -82,18 +82,25 @@ namespace Mantel0API.Controllers
             return NoContent();
         }
 
-        [HttpDelete ("{id:int}")]
-    public async Task<ActionResult> DeleteAlergeno(int id)
+        [HttpDelete("{id:int}")]
+        public async Task<ActionResult> DeleteAlergeno(int id)
         {
             var alergeno = await _repository.GetById(id);
 
-            if(alergeno == null)
+            if (alergeno == null)
             {
                 return NotFound($"Error: No se encuentra el alérgeno con el id {id}");
             }
 
             await _repository.Delete(id);
             return NoContent();
+        }
+
+        [HttpPost("Inicializar")]
+        public async Task<ActionResult> InicializarDatos()
+        {
+            await _repository.InicializarDatos();
+            return Ok("Datos inicializados correctamente");
         }
     }
 }
