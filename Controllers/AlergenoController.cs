@@ -46,5 +46,24 @@ namespace Mantel0API.Controllers
 
             return Ok(alergenoDtoOut);
         }
+
+        [HttpPost]
+        public async Task<ActionResult<AlergenoDtoOut>> CreateAlergeno(AlergenoDtoIn alergenoDtoIn)
+        {
+            AlergenoDtoIn alergeno = new AlergenoDtoIn(
+                alergenoDtoIn.Nombre,
+                alergenoDtoIn.Descripcion
+            );
+
+            int idAlergeno = await _repository.Add(alergeno);
+
+            AlergenoDtoOut alergenoDtoOut = new AlergenoDtoOut
+            {
+                Nombre = alergeno.Nombre,
+                Descripcion = alergeno.Descripcion
+            };
+
+            return CreatedAtAction(nameof(GetAlergeno), new {id = idAlergeno}, alergenoDtoOut);
+        }
     }
 }

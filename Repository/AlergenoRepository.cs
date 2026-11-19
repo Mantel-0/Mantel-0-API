@@ -71,9 +71,23 @@ public class AlergenoRepository : IAlergenoRepository
         return alergeno;
     }
 
-    public Task<int> Add(Alergeno alergeno)
+    public async Task<int> Add(AlergenoDtoIn alergeno)
     {
-        throw new NotImplementedException();
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"Insert into Alergeno (Nombre, Descripcion)
+                            output inserted.Id_Alergeno
+                            values (@Nombre, @Descripcion)";
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Nombre", alergeno.Nombre);
+                command.Parameters.AddWithValue("@Descripcion", alergeno.Descripcion);
+                
+                return (int)(await command.ExecuteScalarAsync() ?? 0);
+            }
+        }
     }
 
     public Task Delete(int id)
