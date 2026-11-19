@@ -1,8 +1,9 @@
+using Enums;
+
 namespace Models;
 
 public class Hosteleria : Usuario
 {
-    public int Id_UsuarioHosteleria {get; set;}
     public string Nombre_Comercial {get; set;}
     public string CIF {get; set;}
     public TipoEstablecimiento Tipo_Establecimiento {get; set;}
