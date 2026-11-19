@@ -65,5 +65,21 @@ namespace Mantel0API.Controllers
 
             return CreatedAtAction(nameof(GetAlergeno), new {id = idAlergeno}, alergenoDtoOut);
         }
+
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult> UpdateAlergeno(int id, AlergenoDtoIn updateAlergeno)
+        {
+            var exitingAlergeno = await _repository.GetById(id);
+            if(exitingAlergeno == null)
+            {
+                return NotFound($"Error: No se encuentra el alérgeno con el id {id}");
+            }
+
+            exitingAlergeno.Nombre = updateAlergeno.Nombre;
+            exitingAlergeno.Descripcion = updateAlergeno.Descripcion;
+
+            await _repository.Update(exitingAlergeno);
+            return NoContent();
+        }
     }
 }

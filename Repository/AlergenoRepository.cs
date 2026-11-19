@@ -90,13 +90,34 @@ public class AlergenoRepository : IAlergenoRepository
         }
     }
 
+    public async Task Update(Alergeno alergeno)
+    {
+        try
+        {
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "Update Alergeno set Nombre = @Nombre, Descripcion = @Descripcion where Id_Alergeno = @Id";
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", alergeno.Id);
+                    command.Parameters.AddWithValue("@Nombre", alergeno.Nombre);
+                    command.Parameters.AddWithValue("@Descripcion", alergeno.Descripcion);
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }catch(SqlException ex)
+        {
+            Console.WriteLine($"Error SQL: {ex.Message}");
+        }
+    }
+
     public Task Delete(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Task Update(Alergeno alergeno)
-    {
-        throw new NotImplementedException();
-    }
+    
 }
