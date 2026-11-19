@@ -28,5 +28,23 @@ namespace Mantel0API.Controllers
 
             return Ok(alergenoDtoOut);
         }
+
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult<AlergenoDtoOut>> GetAlergeno(int id)
+        {
+            Alergeno alergeno = await _repository.GetById(id);
+            if(alergeno == null)
+            {
+                return NotFound($"Error: No se encuentra el alérgeno con id {id}");
+            }
+
+            AlergenoDtoOut alergenoDtoOut = new AlergenoDtoOut
+            {
+                Nombre = alergeno.Nombre,
+                Descripcion = alergeno.Descripcion
+            };
+
+            return Ok(alergenoDtoOut);
+        }
     }
 }

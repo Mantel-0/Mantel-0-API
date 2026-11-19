@@ -7,6 +7,11 @@ public class AlergenoRepository : IAlergenoRepository
 {
     private readonly string _connectionString;
 
+    public AlergenoRepository(string connectionString)
+    {
+        _connectionString = connectionString;
+    }
+
     public async Task<IEnumerable<Alergeno>> GetAll()
     {
         var alergenos = new List<Alergeno>();
@@ -36,9 +41,34 @@ public class AlergenoRepository : IAlergenoRepository
         return alergenos;
     }
 
-    public AlergenoRepository(string connectionString)
+    public async Task<Alergeno> GetById(int id)
     {
-        _connectionString = connectionString;
+        Alergeno alergeno = null;
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = "Select * from Alergeno where Id_Alergeno = @Id";
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", id);
+
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    if(await reader.ReadAsync())
+                    {
+                        alergeno = new Alergeno
+                        {
+                            Id = Convert.ToInt32(reader["Id_Alergeno"]),
+                            Nombre = Convert.ToString(reader["Nombre"]),
+                            Descripcion = Convert.ToString(reader["Descripcion"]) ?? "Null"
+                        };
+                    }
+                }
+            }
+        }
+        return alergeno;
     }
 
     public Task<int> Add(Alergeno alergeno)
@@ -47,11 +77,6 @@ public class AlergenoRepository : IAlergenoRepository
     }
 
     public Task Delete(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<Alergeno> GetById(int id)
     {
         throw new NotImplementedException();
     }
