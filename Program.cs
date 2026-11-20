@@ -1,14 +1,11 @@
+using Mantel0API.Repository;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("Mantel0");
 
-/*builder.Services.AddScoped<IPlatoPrincipalRepository, PlatoPrincipalRepository>(provider =>
-new PlatoPrincipalRepository(connectionString));
-
-builder.Services.AddScoped<IBebidaRepository, BebidaRepository>(provider =>
-new BebidaRepository(connectionString));*/
-
+builder.Services.AddScoped<IAlergenoRepository, AlergenoRepository>(provider =>
+new AlergenoRepository(connectionString));
 
 // Add services to the container.
 
