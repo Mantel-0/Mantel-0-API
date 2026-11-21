@@ -176,7 +176,7 @@ public class HosteleriaRepository : IHosteleriaRepository
         {
             await connection.OpenAsync();
 
-            string query = @"DELETE FROM Usuario WHERE Id_Usuario = 2Id";
+            string query = @"DELETE FROM Usuario WHERE Id_Usuario = @Id";
 
             using (var command = new SqlCommand(query, connection))
             {
