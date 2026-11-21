@@ -69,7 +69,7 @@ public class HosteleriaRepository : IHosteleriaRepository
     {
         Hosteleria hosteleria = null;
 
-        using(var connection = new SqlConnection(_connectionString))
+        using (var connection = new SqlConnection(_connectionString))
         {
             await connection.OpenAsync();
 
@@ -116,9 +116,53 @@ public class HosteleriaRepository : IHosteleriaRepository
         return hosteleria;
     }
 
-    public async Task AddAsync(Hosteleria hosteleria)
+    public async Task<int> AddAsync(Hosteleria hosteleria)
     {
-        throw new NotImplementedException();
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"INSERT INTO Usuario 
+                                (Email, Contrasenia, Telefono, Fecha_Registro, Nombre_Comercial, CIF, Persona_Contacto, Direccion, Codigo_Postal, Ciudad, Provincia, Rol)
+                            VALUES 
+                                (@Email, @Contrasenia, @Telefono, @Fecha_Registro, @Nombre_Comercial, @CIF, @Persona_Contacto, @Direccion, @Codigo_Postal, @Ciudad, @Provincia, @Rol);
+                            SELECT SCOPE_IDENTITY();";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Email", hosteleria.Email);
+                command.Parameters.AddWithValue("@Contrasenia", hosteleria.Password);
+                command.Parameters.AddWithValue("@Telefono", hosteleria.Telefono);
+                command.Parameters.AddWithValue("@Fecha_Registro", hosteleria.Fecha_Registro);
+                command.Parameters.AddWithValue("@Nombre_Comercial", hosteleria.Nombre_Comercial);
+                command.Parameters.AddWithValue("@CIF", hosteleria.CIF);
+                command.Parameters.AddWithValue("@Persona_Contacto", hosteleria.Persona_Contacto);
+                command.Parameters.AddWithValue("@Direccion", hosteleria.Direccion);
+                command.Parameters.AddWithValue("@Codigo_Postal", hosteleria.Codigo_Postal);
+                command.Parameters.AddWithValue("@Ciudad", hosteleria.Ciudad);
+                command.Parameters.AddWithValue("@Provincia", hosteleria.Provincia);
+                command.Parameters.AddWithValue("@Rol", hosteleria.Rol.ToString());
+
+                var newUserId = Convert.ToInt32(await command.ExecuteScalarAsync());
+
+                string queryHosteleria = @"INSERT INTO Hosteleria 
+                                                (Id_Usuario, Tipo_Establecimiento, Horario_Apertura, Horario_Cierre, Latitud, Longitud)
+                                            VALUES 
+                                                (@Id_Usuario, @Tipo_Establecimiento, @Horario_Apertura, @Horario_Cierre, @Latitud, @Longitud)";
+
+                using (var commandHosteleria = new SqlCommand(queryHosteleria, connection))
+                {
+                    commandHosteleria.Parameters.AddWithValue("@Id_Usuario", newUserId);
+                    commandHosteleria.Parameters.AddWithValue("@Tipo_Establecimiento", hosteleria.Tipo_Establecimiento.ToString());
+                    commandHosteleria.Parameters.AddWithValue("@Horario_Apertura", hosteleria.Horario_Apertura);
+                    commandHosteleria.Parameters.AddWithValue("@Horario_Cierre", hosteleria.Horario_Cierre);
+                    commandHosteleria.Parameters.AddWithValue("@Latitud", hosteleria.Latitud);
+                    commandHosteleria.Parameters.AddWithValue("@Longitud", hosteleria.Longitud);
+
+                    return (int)(await commandHosteleria.ExecuteScalarAsync() ?? 0);
+                }
+            }
+        }
     }
 
     public async Task UpdateAsync(Hosteleria hosteleria)
@@ -131,5 +175,5 @@ public class HosteleriaRepository : IHosteleriaRepository
         throw new NotImplementedException();
     }
 
-    
+
 }

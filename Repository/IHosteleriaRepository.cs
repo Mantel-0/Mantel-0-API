@@ -6,7 +6,7 @@ public interface IHosteleriaRepository
 {
     Task<List<Hosteleria>> GetAllAsync();
     Task<Hosteleria> GetByIdAsync(int id);
-    Task AddAsync(Hosteleria hosteleria);
+    Task<int> AddAsync(Hosteleria hosteleria);
     Task UpdateAsync(Hosteleria hosteleria);
     Task DeleteAsync(int id);
 }
