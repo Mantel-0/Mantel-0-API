@@ -5,7 +5,7 @@ namespace Mantel0API.Repository;
 public interface IHosteleriaRepository
 {
     Task<List<Hosteleria>> GetAllAsync();
-    Task<Hosteleria> GetByIdAsync();
+    Task<Hosteleria> GetByIdAsync(int id);
     Task AddAsync(Hosteleria hosteleria);
     Task UpdateAsync(Hosteleria hosteleria);
     Task DeleteAsync(int id);
