@@ -172,8 +172,18 @@ public class HosteleriaRepository : IHosteleriaRepository
 
     public async Task DeleteAsync(int id)
     {
-        throw new NotImplementedException();
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"DELETE FROM Usuario WHERE Id_Usuario = 2Id";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", id);
+
+                await command.ExecuteNonQueryAsync();
+            }
+        }
     }
-
-
 }
