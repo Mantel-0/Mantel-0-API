@@ -4,7 +4,7 @@ namespace Mantel0API.Models;
 
 public abstract class Usuario
 {
-    public int Id { get; set; }
+    public int Id_Usuario { get; set; }
     public string Email { get; set; } //in y out
     public string Password { get; set; } // in
     public string Telefono { get; set; } // in y out

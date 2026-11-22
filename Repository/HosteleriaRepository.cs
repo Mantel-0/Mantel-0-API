@@ -36,7 +36,7 @@ public class HosteleriaRepository : IHosteleriaRepository
                     {
                         var hostelero = new Hosteleria
                         {
-                            Id = Convert.ToInt32(reader["Id_Usuario"]),
+                            Id_Usuario = Convert.ToInt32(reader["Id_Usuario"]),
                             Email = Convert.ToString(reader["Email"]) ?? "Null",
                             Password = Convert.ToString(reader["Contrasenia"]) ?? "Null",
                             Telefono = Convert.ToString(reader["Telefono"]) ?? "Null",
@@ -90,7 +90,7 @@ public class HosteleriaRepository : IHosteleriaRepository
                     {
                         hosteleria = new Hosteleria
                         {
-                            Id = Convert.ToInt32(reader["Id_Usuario"]),
+                            Id_Usuario = Convert.ToInt32(reader["Id_Usuario"]),
                             Email = Convert.ToString(reader["Email"]) ?? "Null",
                             Password = Convert.ToString(reader["Contrasenia"]) ?? "Null",
                             Telefono = Convert.ToString(reader["Telefono"]) ?? "Null",
@@ -124,9 +124,9 @@ public class HosteleriaRepository : IHosteleriaRepository
 
             string query = @"INSERT INTO Usuario 
                                 (Email, Contrasenia, Telefono, Fecha_Registro, Nombre_Comercial, CIF, Persona_Contacto, Direccion, Codigo_Postal, Ciudad, Provincia, Rol)
+                            OUTPUT INSERTED.Id_Usuario
                             VALUES 
-                                (@Email, @Contrasenia, @Telefono, @Fecha_Registro, @Nombre_Comercial, @CIF, @Persona_Contacto, @Direccion, @Codigo_Postal, @Ciudad, @Provincia, @Rol);
-                            SELECT SCOPE_IDENTITY();";
+                                (@Email, @Contrasenia, @Telefono, @Fecha_Registro, @Nombre_Comercial, @CIF, @Persona_Contacto, @Direccion, @Codigo_Postal, @Ciudad, @Provincia, @Rol);";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -189,7 +189,7 @@ public class HosteleriaRepository : IHosteleriaRepository
 
                 using (var command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@Id_Usuario", hosteleria.Id);
+                    command.Parameters.AddWithValue("@Id_Usuario", hosteleria.Id_Usuario);
                     command.Parameters.AddWithValue("@Email", hosteleria.Email);
                     command.Parameters.AddWithValue("@Contrasenia", hosteleria.Password);
                     command.Parameters.AddWithValue("@Telefono", hosteleria.Telefono);
@@ -215,7 +215,7 @@ public class HosteleriaRepository : IHosteleriaRepository
 
                 using (var commandHosteleria = new SqlCommand(queryHosteleria, connection))
                 {
-                    commandHosteleria.Parameters.AddWithValue("@Id_Usuario", hosteleria.Id);
+                    commandHosteleria.Parameters.AddWithValue("@Id_Usuario", hosteleria.Id_Usuario);
                     commandHosteleria.Parameters.AddWithValue("@Tipo_Establecimiento", hosteleria.Tipo_Establecimiento.ToString());
                     commandHosteleria.Parameters.AddWithValue("@Horario_Apertura", hosteleria.Horario_Apertura);
                     commandHosteleria.Parameters.AddWithValue("@Horario_Cierre", hosteleria.Horario_Cierre);
