@@ -167,7 +167,70 @@ public class HosteleriaRepository : IHosteleriaRepository
 
     public async Task UpdateAsync(Hosteleria hosteleria)
     {
-        throw new NotImplementedException();
+        try
+        {
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = @"UPDATE Usuario SET 
+                            Email = @Email,
+                            Contrasenia = @Contrasenia,
+                            Telefono = @Telefono,
+                            Nombre_Comercial = @Nombre_Comercial,
+                            CIF = @CIF,
+                            Persona_Contacto = @Persona_Contacto,
+                            Direccion = @Direccion,
+                            Codigo_Postal = @Codigo_Postal,
+                            Ciudad = @Ciudad,
+                            Provincia = @Provincia,
+                            Rol = @Rol
+                        WHERE Id_Usuario = @Id_Usuario";
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id_Usuario", hosteleria.Id);
+                    command.Parameters.AddWithValue("@Email", hosteleria.Email);
+                    command.Parameters.AddWithValue("@Contrasenia", hosteleria.Password);
+                    command.Parameters.AddWithValue("@Telefono", hosteleria.Telefono);
+                    command.Parameters.AddWithValue("@Nombre_Comercial", hosteleria.Nombre_Comercial);
+                    command.Parameters.AddWithValue("@CIF", hosteleria.CIF);
+                    command.Parameters.AddWithValue("@Persona_Contacto", hosteleria.Persona_Contacto);
+                    command.Parameters.AddWithValue("@Direccion", hosteleria.Direccion);
+                    command.Parameters.AddWithValue("@Codigo_Postal", hosteleria.Codigo_Postal);
+                    command.Parameters.AddWithValue("@Ciudad", hosteleria.Ciudad);
+                    command.Parameters.AddWithValue("@Provincia", hosteleria.Provincia);
+                    command.Parameters.AddWithValue("@Rol", hosteleria.Rol.ToString());
+
+                    await command.ExecuteNonQueryAsync();
+                }
+
+                string queryHosteleria = @"UPDATE Hosteleria SET
+                                            Tipo_Establecimiento = @Tipo_Establecimiento,
+                                            Horario_Apertura = @Horario_Apertura,
+                                            Horario_Cierre = @Horario_Cierre,
+                                            Latitud = @Latitud,
+                                            Longitud = @Longitud
+                                        WHERE Id_Usuario = @Id_Usuario";
+
+                using (var commandHosteleria = new SqlCommand(queryHosteleria, connection))
+                {
+                    commandHosteleria.Parameters.AddWithValue("@Id_Usuario", hosteleria.Id);
+                    commandHosteleria.Parameters.AddWithValue("@Tipo_Establecimiento", hosteleria.Tipo_Establecimiento.ToString());
+                    commandHosteleria.Parameters.AddWithValue("@Horario_Apertura", hosteleria.Horario_Apertura);
+                    commandHosteleria.Parameters.AddWithValue("@Horario_Cierre", hosteleria.Horario_Cierre);
+                    commandHosteleria.Parameters.AddWithValue("@Latitud", hosteleria.Latitud);
+                    commandHosteleria.Parameters.AddWithValue("@Longitud", hosteleria.Longitud);
+
+                    await commandHosteleria.ExecuteNonQueryAsync();
+                }
+            }
+
+        }
+        catch (SqlException ex)
+        {
+            Console.WriteLine($"Error Sql: {ex.Message}");
+        }
     }
 
     public async Task DeleteAsync(int id)
