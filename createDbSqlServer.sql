@@ -11,7 +11,7 @@ CREATE TABLE Usuario (
     Email NVARCHAR(100) NOT NULL,
     Contrasenia NVARCHAR(20) NOT NULL,
     Telefono NVARCHAR(15) NOT NULL,
-    Fecha_Registro DATETIME,
+    Fecha_Registro DATETIME NOT NULL DEFAULT GETDATE(),
     Nombre_Comercial NVARCHAR(100) NOT NULL,
     CIF NVARCHAR(9) NOT NULL,
     Persona_Contacto NVARCHAR(120) NOT NULL,
