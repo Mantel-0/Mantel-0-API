@@ -47,9 +47,6 @@ public class HosteleriaDtoIn
     [StringLength(100)]
     public string Provincia { get; set; }
 
-    [Required(ErrorMessage = "El rol es obligatorio.")]
-    public Rol Rol { get; set; }
-
     [Required(ErrorMessage = "El tipo de establecimiento es obligatorio.")]
     public TipoEstablecimiento Tipo_Establecimiento { get; set; }
 
@@ -67,7 +64,7 @@ public class HosteleriaDtoIn
 
     public HosteleriaDtoIn() { }
 
-    public HosteleriaDtoIn(string _email, string _password, string _telefono, string _nombre_Comercial, string _CIF, string _persona_Contacto, string _direccion, string _codigo_Postal, string _ciudad, string _provincia, Rol _rol, TipoEstablecimiento _tipo_Establecimiento, string _horario_Apertura, string _horario_Cierre, decimal _latitud, decimal _longitud)
+    public HosteleriaDtoIn(string _email, string _password, string _telefono, string _nombre_Comercial, string _CIF, string _persona_Contacto, string _direccion, string _codigo_Postal, string _ciudad, string _provincia, TipoEstablecimiento _tipo_Establecimiento, string _horario_Apertura, string _horario_Cierre, decimal _latitud, decimal _longitud)
     {
         this.Email = _email;
         this.Password = _password;
@@ -79,7 +76,6 @@ public class HosteleriaDtoIn
         this.Codigo_Postal = _codigo_Postal;
         this.Ciudad = _ciudad;
         this.Provincia = _provincia;
-        this.Rol = _rol;
         this.Tipo_Establecimiento = _tipo_Establecimiento;
         this.Horario_Apertura = _horario_Apertura;
         this.Horario_Cierre = _horario_Cierre;
