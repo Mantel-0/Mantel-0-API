@@ -52,8 +52,8 @@ public class HosteleriaRepository : IHosteleriaRepository
                             Tipo_Establecimiento = Enum.Parse<TipoEstablecimiento>(Convert.ToString(reader["Tipo_Establecimiento"])),
                             Horario_Apertura = Convert.ToString(reader["Horario_Apertura"]) ?? "Null",
                             Horario_Cierre = Convert.ToString(reader["Horario_Cierre"]) ?? "Null",
-                            Latitud = Convert.ToInt32(reader["Latitud"]),
-                            Longitud = Convert.ToInt32(reader["Longitud"])
+                            Latitud = Convert.ToDecimal(reader["Latitud"]),
+                            Longitud = Convert.ToDecimal(reader["Longitud"])
                         };
 
                         listaHosteleros.Add(hostelero);
@@ -106,8 +106,8 @@ public class HosteleriaRepository : IHosteleriaRepository
                             Tipo_Establecimiento = Enum.Parse<TipoEstablecimiento>(Convert.ToString(reader["Tipo_Establecimiento"])),
                             Horario_Apertura = Convert.ToString(reader["Horario_Apertura"]) ?? "Null",
                             Horario_Cierre = Convert.ToString(reader["Horario_Cierre"]) ?? "Null",
-                            Latitud = Convert.ToInt32(reader["Latitud"]),
-                            Longitud = Convert.ToInt32(reader["Longitud"])
+                            Latitud = Convert.ToDecimal(reader["Latitud"]),
+                            Longitud = Convert.ToDecimal(reader["Longitud"])
                         };
                     }
                 }
@@ -158,9 +158,10 @@ public class HosteleriaRepository : IHosteleriaRepository
                     commandHosteleria.Parameters.AddWithValue("@Horario_Cierre", hosteleria.Horario_Cierre);
                     commandHosteleria.Parameters.AddWithValue("@Latitud", hosteleria.Latitud);
                     commandHosteleria.Parameters.AddWithValue("@Longitud", hosteleria.Longitud);
-
-                    return (int)(await commandHosteleria.ExecuteScalarAsync() ?? 0);
+                    await commandHosteleria.ExecuteNonQueryAsync();
                 }
+
+                return newUserId;
             }
         }
     }
