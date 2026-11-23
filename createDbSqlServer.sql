@@ -36,6 +36,17 @@ CREATE TABLE Hosteleria (
     CONSTRAINT PK_Hosteleria PRIMARY KEY (Id_Usuario),
     CONSTRAINT FK_Hosteleria_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
 );
+
+CREATE TABLE Organizacion (
+    Id_Usuario INT,
+    Numero_Registro_Asociaciones NVARCHAR(30) NOT NULL,
+    Tipo_Entidad NVARCHAR(50) NOT NULL,
+    Numero_Beneficiarios INT,
+
+    CONSTRAINT PK_Organizacion PRIMARY KEY (Id_Usuario),
+    CONSTRAINT FK_Organizacion_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
+);
+
 CREATE TABLE alergeno(
     Id_Alergeno INT IDENTITY(1, 1) PRIMARY KEY,
     Nombre VARCHAR(50) NOT NULL,
