@@ -6,8 +6,8 @@ public interface IOrganizacionRepository
 {
     Task<IEnumerable<Organizacion>> GetAll();
     Task<Organizacion> GetById(int id);
-    Task<int> Add(OrganizacionDtoIn organizacion);
-    Task Update(OrganizacionDtoIn organizacion);
+    Task<int> Add(Organizacion organizacion);
+    Task Update(Organizacion organizacion);
     Task Delete(int id);
     Task InicializarDatos();
 }
