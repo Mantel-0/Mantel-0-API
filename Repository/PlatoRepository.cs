@@ -1,0 +1,178 @@
+using Mantel0Api.Models;
+using Mantel0API.Enums;
+using Microsoft.Data.SqlClient;
+using Microsoft.Identity.Client;
+
+namespace Mantel0Api.Repository;
+
+public class PlatoRepository : IPlatoRepository
+{
+    private readonly string _connectionString;
+
+    public async Task<IEnumerable<Plato>> GetAllAsync()
+    {
+        var listaPlatos = new List<Plato>();
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"SELECT p.Id_Plato, p.UsuarioHosteleria_Id, p.Nombre, p.Descripcion, 
+                            p.Imagen, p.Cantidad_Inicial, p.Cantidad_Stock, p.Fecha_Limite, p.Estado
+                        FROM Plato p";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        var plato = new Plato
+                        {
+                            Id_Plato = Convert.ToInt32(reader["Id_Plato"]),
+                            UsuarioHosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
+                            Nombre = Convert.ToString(reader["Nombre"]) ?? "Null",
+                            Descripcion = Convert.ToString(reader["Descripcion"]) ?? "Null",
+                            Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
+                            Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
+                            Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
+                            Fecha_Limite = Convert.ToDateTime(reader["Fecha_Limite"]),
+                            Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
+                        };
+
+                        listaPlatos.Add(plato);
+                    }
+                }
+            }
+        }
+
+        return listaPlatos;
+    }
+
+    public async Task<Plato> GetByIdAsync(int id)
+    {
+        Plato plato = null;
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"SELECT p.Id_Plato, p.UsuarioHosteleria_Id, p.Nombre, p.Descripcion, 
+                            p.Imagen, p.Cantidad_Inicial, p.Cantidad_Stock, p.Fecha_Limite, p.Estado
+                        FROM Plato p
+                        WHERE p.Id_Plato = @Id";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", id);
+
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    if (await reader.ReadAsync())
+                    {
+                        plato = new Plato
+                        {
+                            Id_Plato = Convert.ToInt32(reader["Id_Plato"]),
+                            UsuarioHosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
+                            Nombre = Convert.ToString(reader["Nombre"]) ?? "Null",
+                            Descripcion = Convert.ToString(reader["Descripcion"]) ?? "Null",
+                            Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
+                            Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
+                            Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
+                            Fecha_Limite = Convert.ToDateTime(reader["Fecha_Limite"]),
+                            Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
+                        };
+                    }
+                }
+            }
+        }
+
+        return plato;
+    }
+
+    public async Task<int> AddAsync(Plato plato)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"INSERT INTO Plato
+                                (Id_Plato, UsuarioHosteleria_Id, Nombre, Descripcion, Imagen, Cantidad_Inicial, Cantidad_Stock, Fecha_Limite, Estado)
+                            OUTPUT INSERTED.Id_Plato
+                            VALUES
+                                (@Id_Plato, @UsuarioHosteleria_Id, @Nombre, @Descripcion, @Imagen, @Cantidad_Inicial, @Cantidad_Stock, @Fecha_Limite, @Estado)";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id_Plato", plato.Id_Plato);
+                command.Parameters.AddWithValue("@UsuarioHosteleria_Id", plato.UsuarioHosteleria_Id);
+                command.Parameters.AddWithValue("@Nombre", plato.Nombre);
+                command.Parameters.AddWithValue("@Descripcion", plato.Descripcion);
+                command.Parameters.AddWithValue("@Imagen", plato.Imagen);
+                command.Parameters.AddWithValue("@Cantidad_Inicial", plato.Cantidad_Inicial);
+                command.Parameters.AddWithValue("@Cantidad_Stock", plato.Cantidad_Stock);
+                command.Parameters.AddWithValue("@Fecha_Limite", plato.Fecha_Limite);
+                command.Parameters.AddWithValue("@Estado", plato.Estado.ToString());
+
+                return (int)(await command.ExecuteScalarAsync() ?? 0);
+            }
+        }
+    }
+
+    public async Task UpdateAsync(Plato plato)
+    {
+        try
+        {
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = @"UPDATE Plato SET  
+                            UsuarioHosteleria_Id = @UsuarioHosteleria_Id, 
+                            Nombre = @Nombre, 
+                            Descripcion = @Descripcion, 
+                            Imagen = @Imagen, 
+                            Cantidad_Inicial = @Cantidad_Inicial, 
+                            Cantidad_Stock = @Cantidad_Stock, 
+                            Fecha_Limite = @Fecha_Limite, 
+                            Estado = @Estado
+                        WHERE Id_Plato = @Id_Plato";
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id_Plato", plato.Id_Plato);
+                    command.Parameters.AddWithValue("@UsuarioHosteleria_Id", plato.UsuarioHosteleria_Id);
+                    command.Parameters.AddWithValue("@Nombre", plato.Nombre);
+                    command.Parameters.AddWithValue("@Descripcion", plato.Descripcion);
+                    command.Parameters.AddWithValue("@Imagen", plato.Imagen);
+                    command.Parameters.AddWithValue("@Cantidad_Inicial", plato.Cantidad_Inicial);
+                    command.Parameters.AddWithValue("@Cantidad_Stock", plato.Cantidad_Stock);
+                    command.Parameters.AddWithValue("@Fecha_Limite", plato.Fecha_Limite);
+                    command.Parameters.AddWithValue("@Estado", plato.Estado.ToString());
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+        catch (SqlException ex)
+        {
+            Console.WriteLine($"Error Sql: {ex.Message}");
+        }
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"DELETE FROM Plato WHERE Id_Plato = @Id_Plato";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id_Plato", id);
+
+                await command.ExecuteNonQueryAsync();
+            }
+        }
+    }
+}
