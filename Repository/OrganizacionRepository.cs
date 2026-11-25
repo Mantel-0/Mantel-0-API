@@ -136,15 +136,16 @@ public class OrganizacionRepository : IOrganizacionRepository
                 var newUserId = Convert.ToInt32(await command.ExecuteScalarAsync());
 
                 string queryOrganizacion = @"Insert into Organizacion
-                                                (Numero_Registro_Asociaciones, Tipo_Entidad, Numero_Beneficiarios)
-                                            values (@Numero_Registro_Asociaciones, @Tipo_Entidad, @Numero_Beneficiarios)";
+                                                (Id_Usuario, Numero_Registro_Asociaciones, Tipo_Entidad, Numero_Beneficiarios)
+                                            values (@Id_Usuario, @Numero_Registro_Asociaciones, @Tipo_Entidad, @Numero_Beneficiarios)";
 
                 using (var commandOrganizacion = new SqlCommand(queryOrganizacion, connection))
                 {
-                    command.Parameters.AddWithValue("@Numero_Registro_Asociaciones", organizacion.NumeroRegistroAsociaciones);
-                    command.Parameters.AddWithValue("@Tipo_Entidad", organizacion.TipoEntidad.ToString());
-                    command.Parameters.AddWithValue("@Numero_Beneficiarios", organizacion.NumeroBeneficiarios);
-                    commandOrganizacion.ExecuteNonQuery();
+                    commandOrganizacion.Parameters.AddWithValue("@Id_Usuario", newUserId);
+                    commandOrganizacion.Parameters.AddWithValue("@Numero_Registro_Asociaciones", organizacion.NumeroRegistroAsociaciones);
+                    commandOrganizacion.Parameters.AddWithValue("@Tipo_Entidad", organizacion.TipoEntidad.ToString());
+                    commandOrganizacion.Parameters.AddWithValue("@Numero_Beneficiarios", organizacion.NumeroBeneficiarios);
+                    await commandOrganizacion.ExecuteNonQueryAsync();
                 }
 
                 return newUserId;

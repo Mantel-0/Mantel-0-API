@@ -47,9 +47,6 @@ public class OrganizacionDtoIn
     [StringLength(100)]
     public string Provincia { get; set; }
 
-    [Required(ErrorMessage = "El tipo de establecimiento es obligatorio.")]
-    public TipoEstablecimiento Tipo_Establecimiento { get; set; }
-
     [Required(ErrorMessage = "El número de registro de asociaciones es obligatorio.")]
     public string NumeroRegistroAsociaciones { get; set; }
 

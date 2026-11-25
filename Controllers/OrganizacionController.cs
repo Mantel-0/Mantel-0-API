@@ -8,9 +8,9 @@ namespace Mantel0API.Controllers
     [Route("api/[controller]")]
     [ApiController]
 
-    public class OrganizacionController: ControllerBase
+    public class OrganizacionController : ControllerBase
     {
-        private readonly IOrganizacionRepository  _respository;
+        private readonly IOrganizacionRepository _respository;
 
         public OrganizacionController(IOrganizacionRepository organizacionRepository)
         {
@@ -43,11 +43,11 @@ namespace Mantel0API.Controllers
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<OrganizacionDtoOut>> GetOrganizacion(int id)
+        public async Task<ActionResult<OrganizacionDtoOut>> GetByIdOrganizacion(int id)
         {
             Organizacion organizacion = await _respository.GetById(id);
 
-            if(organizacion == null)
+            if (organizacion == null)
             {
                 return NotFound($"Error: No se encuentra la Organización con id {id}");
             }
@@ -70,6 +70,77 @@ namespace Mantel0API.Controllers
             };
 
             return Ok(organizacionDtoOut);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<OrganizacionDtoOut>> CreateOrganizacion(OrganizacionDtoIn organizacionDtoIn)
+        {
+            Organizacion organizacion = new Organizacion
+            {
+                Email = organizacionDtoIn.Email,
+                Password = organizacionDtoIn.Password,
+                Telefono = organizacionDtoIn.Telefono,
+                Nombre_Comercial = organizacionDtoIn.Nombre_Comercial,
+                CIF = organizacionDtoIn.CIF,
+                Persona_Contacto = organizacionDtoIn.Persona_Contacto,
+                Direccion = organizacionDtoIn.Direccion,
+                Codigo_Postal = organizacionDtoIn.Codigo_Postal,
+                Ciudad = organizacionDtoIn.Ciudad,
+                Provincia = organizacionDtoIn.Provincia,
+                Rol = Rol.Organizacion,
+                NumeroRegistroAsociaciones = organizacionDtoIn.NumeroRegistroAsociaciones,
+                TipoEntidad = organizacionDtoIn.TipoEntidad,
+                NumeroBeneficiarios = organizacionDtoIn.NumeroBeneficiarios
+            };
+
+            int idOrganizacion = await _respository.Add(organizacion);
+
+            OrganizacionDtoOut organizacionDtoOut = new OrganizacionDtoOut
+            {
+                Id_Usuario = idOrganizacion,
+                Email = organizacion.Email,
+                Telefono = organizacion.Telefono,
+                Nombre_Comercial = organizacion.Nombre_Comercial,
+                CIF = organizacion.CIF,
+                Persona_Contacto = organizacion.Persona_Contacto,
+                Direccion = organizacion.Direccion,
+                Codigo_Postal = organizacion.Codigo_Postal,
+                Ciudad = organizacion.Ciudad,
+                Provincia = organizacion.Provincia,
+                Rol = organizacion.Rol,
+                NumeroRegistroAsociaciones = organizacion.NumeroRegistroAsociaciones,
+                TipoEntidad = organizacion.TipoEntidad,
+                NumeroBeneficiarios = organizacion.NumeroBeneficiarios
+            };
+
+            return CreatedAtAction(nameof(GetByIdOrganizacion), new { id = idOrganizacion }, organizacionDtoOut);
+        }
+
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult> UpdateOrganizacion(int id, OrganizacionDtoIn updateOrganizacionDtoIn)
+        {
+            var existingOrganizacion = await _respository.GetById(id);
+
+            if (existingOrganizacion == null)
+            {
+                return NotFound($"Error: No se encuentra la Organización con id {id}.");
+            }
+
+            existingOrganizacion.Email = updateOrganizacionDtoIn.Email;
+            existingOrganizacion.Telefono = updateOrganizacionDtoIn.Telefono;
+            existingOrganizacion.Nombre_Comercial = updateOrganizacionDtoIn.Nombre_Comercial;
+            existingOrganizacion.CIF = updateOrganizacionDtoIn.CIF;
+            existingOrganizacion.Persona_Contacto = updateOrganizacionDtoIn.Persona_Contacto;
+            existingOrganizacion.Direccion = updateOrganizacionDtoIn.Direccion;
+            existingOrganizacion.Codigo_Postal = updateOrganizacionDtoIn.Codigo_Postal;
+            existingOrganizacion.Ciudad = updateOrganizacionDtoIn.Ciudad;
+            existingOrganizacion.NumeroRegistroAsociaciones = updateOrganizacionDtoIn.NumeroRegistroAsociaciones;
+            existingOrganizacion.TipoEntidad = updateOrganizacionDtoIn.TipoEntidad;
+            existingOrganizacion.NumeroBeneficiarios = updateOrganizacionDtoIn.NumeroBeneficiarios;
+
+            await _respository.Update(existingOrganizacion);
+
+            return NoContent();
         }
     }
 }
