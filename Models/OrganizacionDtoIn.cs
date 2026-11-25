@@ -51,7 +51,7 @@ public class OrganizacionDtoIn
     public string NumeroRegistroAsociaciones { get; set; }
 
     [Required(ErrorMessage = "El tipo de entidad es obligatorio.")]
-    public TipoEntidad TipoEntidad { get; set; }
+    public TipoEntidadEnum TipoEntidad { get; set; }
 
     public int NumeroBeneficiarios{get;set;}
 }

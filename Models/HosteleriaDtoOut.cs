@@ -17,11 +17,11 @@ public class HosteleriaDtoOut
     public string Ciudad { get; set; }
     public string Provincia { get; set; }
     [JsonIgnore]
-    public Rol Rol { get; set; }
-    public string RolString => Rol == Rol.Hosteleria
+    public RolEnum RolEnum { get; set; }
+    public string Rol => RolEnum == RolEnum.Hosteleria
     ? "Hosteleria"
     : "Organización";
-    public TipoEstablecimiento Tipo_Establecimiento { get; set; }
+    public TipoEstablecimientoEnum Tipo_Establecimiento { get; set; }
     public string Horario_Apertura { get; set; }
     public string Horario_Cierre { get; set; }
     public decimal Latitud { get; set; }

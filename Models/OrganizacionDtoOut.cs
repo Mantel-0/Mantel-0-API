@@ -16,19 +16,19 @@ public class OrganizacionDtoOut
     public string Ciudad { get; set; }
     public string Provincia { get; set; }
     [JsonIgnore]
-    public Rol Rol { get; set; }
-    public string RolString => Rol == Rol.Organizacion
+    public RolEnum RolEnum { get; set; }
+    public string Rol => RolEnum == RolEnum.Organizacion
     ? "Organizacion"
     : "Hosteleria";
     public string NumeroRegistroAsociaciones{get;set;}
     [JsonIgnore]
-    public TipoEntidad TipoEntidad { get; set; }
+    public TipoEntidadEnum TipoEntidadEnum { get; set; }
 
-    public string TipoEntidadString => TipoEntidad == TipoEntidad.Asociacion ? "Asociacion" :
-    TipoEntidad == TipoEntidad.Fundacion ? "Fundación":
-    TipoEntidad == TipoEntidad.Federacion ? "Federación":
-    TipoEntidad == TipoEntidad.Confederacion ? "Condeferación":
-    TipoEntidad == TipoEntidad.ONG ? "ONG":
+    public string TipoEntidad => TipoEntidadEnum == TipoEntidadEnum.Asociacion ? "Asociacion" :
+    TipoEntidadEnum == TipoEntidadEnum.Fundacion ? "Fundación":
+    TipoEntidadEnum == TipoEntidadEnum.Federacion ? "Federación":
+    TipoEntidadEnum == TipoEntidadEnum.Confederacion ? "Condeferación":
+    TipoEntidadEnum == TipoEntidadEnum.ONG ? "ONG":
     "Entidad Religiosa";    
     public int NumeroBeneficiarios{get;set;}
 }

@@ -16,11 +16,11 @@ public abstract class Usuario
     public string Codigo_Postal { get; set; } // in y out
     public string Ciudad { get; set; } // in y out
     public string Provincia { get; set; } // in y out
-    public Rol Rol { get; set; } // in
+    public RolEnum Rol { get; set; } // in
 
     public Usuario() {}
 
-    public Usuario(string _email, string _password, string _telefono, DateTime _fecha_Registro, string _nombre_Comercial, string _CIF, string _persona_Contacto, string _direccion, string _codigo_Postal, string _ciudad, string _provincia, Rol _rol)
+    public Usuario(string _email, string _password, string _telefono, DateTime _fecha_Registro, string _nombre_Comercial, string _CIF, string _persona_Contacto, string _direccion, string _codigo_Postal, string _ciudad, string _provincia, RolEnum _rol)
     {
         this.Email = _email;
         this.Password = _password;

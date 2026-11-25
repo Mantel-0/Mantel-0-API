@@ -1,6 +1,6 @@
 namespace Mantel0API.Enums;
 
-public enum TipoEntidad
+public enum TipoEntidadEnum
 {
     Asociacion, Fundacion, Federacion, Confederacion, ONG, Entidad_Religiosa
 }

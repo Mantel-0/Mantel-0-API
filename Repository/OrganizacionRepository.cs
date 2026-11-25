@@ -44,9 +44,9 @@ public class OrganizacionRepository : IOrganizacionRepository
                             Codigo_Postal = Convert.ToString(reader["Codigo_Postal"]) ?? "Null",
                             Ciudad = Convert.ToString(reader["Ciudad"]) ?? "Null",
                             Provincia = Convert.ToString(reader["Provincia"]) ?? "Null",
-                            Rol = Enum.Parse<Rol>(Convert.ToString(reader["Rol"])),
+                            Rol = Enum.Parse<RolEnum>(Convert.ToString(reader["Rol"])),
                             NumeroRegistroAsociaciones = Convert.ToString(reader["Numero_Registro_Asociaciones"]),
-                            TipoEntidad = Enum.Parse<TipoEntidad>(Convert.ToString(reader["Tipo_Entidad"])),
+                            TipoEntidad = Enum.Parse<TipoEntidadEnum>(Convert.ToString(reader["Tipo_Entidad"])),
                             NumeroBeneficiarios = Convert.ToInt32(reader["Numero_Beneficiarios"])
                         };
                         listaOrganizaciones.Add(organizacion);
@@ -94,9 +94,9 @@ public class OrganizacionRepository : IOrganizacionRepository
                             Codigo_Postal = Convert.ToString(reader["Codigo_Postal"]) ?? "Null",
                             Ciudad = Convert.ToString(reader["Ciudad"]) ?? "Null",
                             Provincia = Convert.ToString(reader["Provincia"]) ?? "Null",
-                            Rol = Enum.Parse<Rol>(Convert.ToString(reader["Rol"])),
+                            Rol = Enum.Parse<RolEnum>(Convert.ToString(reader["Rol"])),
                             NumeroRegistroAsociaciones = Convert.ToString(reader["Numero_Registro_Asociaciones"]),
-                            TipoEntidad = Enum.Parse<TipoEntidad>(Convert.ToString(reader["Tipo_Entidad"])),
+                            TipoEntidad = Enum.Parse<TipoEntidadEnum>(Convert.ToString(reader["Tipo_Entidad"])),
                             NumeroBeneficiarios = Convert.ToInt32(reader["Numero_Beneficiarios"])
                         };
                     }

@@ -33,9 +33,9 @@ namespace Mantel0API.Controllers
                 Direccion = organizacion.Direccion,
                 Codigo_Postal = organizacion.Codigo_Postal,
                 Ciudad = organizacion.Ciudad,
-                Rol = organizacion.Rol,
+                RolEnum = organizacion.Rol,
                 NumeroRegistroAsociaciones = organizacion.NumeroRegistroAsociaciones,
-                TipoEntidad = organizacion.TipoEntidad,
+                TipoEntidadEnum = organizacion.TipoEntidad,
                 NumeroBeneficiarios = organizacion.NumeroBeneficiarios,
             });
 
@@ -63,9 +63,9 @@ namespace Mantel0API.Controllers
                 Direccion = organizacion.Direccion,
                 Codigo_Postal = organizacion.Codigo_Postal,
                 Ciudad = organizacion.Ciudad,
-                Rol = organizacion.Rol,
+                RolEnum = organizacion.Rol,
                 NumeroRegistroAsociaciones = organizacion.NumeroRegistroAsociaciones,
-                TipoEntidad = organizacion.TipoEntidad,
+                TipoEntidadEnum = organizacion.TipoEntidad,
                 NumeroBeneficiarios = organizacion.NumeroBeneficiarios,
             };
 
@@ -87,7 +87,7 @@ namespace Mantel0API.Controllers
                 Codigo_Postal = organizacionDtoIn.Codigo_Postal,
                 Ciudad = organizacionDtoIn.Ciudad,
                 Provincia = organizacionDtoIn.Provincia,
-                Rol = Rol.Organizacion,
+                Rol = RolEnum.Organizacion,
                 NumeroRegistroAsociaciones = organizacionDtoIn.NumeroRegistroAsociaciones,
                 TipoEntidad = organizacionDtoIn.TipoEntidad,
                 NumeroBeneficiarios = organizacionDtoIn.NumeroBeneficiarios
@@ -107,9 +107,9 @@ namespace Mantel0API.Controllers
                 Codigo_Postal = organizacion.Codigo_Postal,
                 Ciudad = organizacion.Ciudad,
                 Provincia = organizacion.Provincia,
-                Rol = organizacion.Rol,
+                RolEnum = organizacion.Rol,
                 NumeroRegistroAsociaciones = organizacion.NumeroRegistroAsociaciones,
-                TipoEntidad = organizacion.TipoEntidad,
+                TipoEntidadEnum = organizacion.TipoEntidad,
                 NumeroBeneficiarios = organizacion.NumeroBeneficiarios
             };
 
