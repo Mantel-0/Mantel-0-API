@@ -177,6 +177,7 @@ public class OrganizacionRepository : IOrganizacionRepository
 
                 using (var command = new SqlCommand(query, connection))
                 {
+                    command.Parameters.AddWithValue("@Id_Usuario", organizacion.Id_Usuario);
                     command.Parameters.AddWithValue("@Email", organizacion.Email);
                     command.Parameters.AddWithValue("@Contrasenia", organizacion.Password);
                     command.Parameters.AddWithValue("@Telefono", organizacion.Telefono);
