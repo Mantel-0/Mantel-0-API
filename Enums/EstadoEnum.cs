@@ -1,6 +1,6 @@
 namespace Mantel0API.Enums;
 
-public enum Estado
+public enum EstadoEnum
 {
     Congelado,
     Disponible,

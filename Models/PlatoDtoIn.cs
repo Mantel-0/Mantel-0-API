@@ -25,14 +25,14 @@ public class PlatoDtoIn
 
     [Required(ErrorMessage = "El estado en el que se encuentra el plato es obligatorio.")]
     [StringLength(30)]
-    public Estado Estado { get; set; }
+    public EstadoEnum Estado { get; set; }
 
     public PlatoDtoIn()
     {
 
     }
 
-    public PlatoDtoIn(int _usuarioHosteleria_Id, string _nombre, string _descripcion, string _imagen, int _cantidad_Inicial, DateTime _fecha_Limite, Estado _estado)
+    public PlatoDtoIn(int _usuarioHosteleria_Id, string _nombre, string _descripcion, string _imagen, int _cantidad_Inicial, DateTime _fecha_Limite, EstadoEnum _estado)
     {
         this.UsuarioHosteleria_Id = _usuarioHosteleria_Id;
         this.Nombre = _nombre;
