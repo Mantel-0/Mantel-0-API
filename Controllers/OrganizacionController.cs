@@ -119,7 +119,7 @@ namespace Mantel0API.Controllers
         [HttpPut("{id:int}")]
         public async Task<ActionResult> UpdateOrganizacion(int id, OrganizacionDtoIn updateOrganizacionDtoIn)
         {
-            var existingOrganizacion = await _respository.GetById(id);
+            Organizacion existingOrganizacion = await _respository.GetById(id);
 
             if (existingOrganizacion == null)
             {
@@ -139,6 +139,21 @@ namespace Mantel0API.Controllers
             existingOrganizacion.NumeroBeneficiarios = updateOrganizacionDtoIn.NumeroBeneficiarios;
 
             await _respository.Update(existingOrganizacion);
+
+            return NoContent();
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<ActionResult> DeleteOrganizacion(int id)
+        {
+            Organizacion organizacion = await _respository.GetById(id);
+
+            if(organizacion == null)
+            {
+                return NotFound($"Error: No se encuentra la Organización con id {id}.");
+            }
+
+            await _respository.Delete(id);
 
             return NoContent();
         }
