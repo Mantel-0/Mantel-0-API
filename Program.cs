@@ -6,8 +6,12 @@ var connectionString = builder.Configuration.GetConnectionString("Mantel0");
 
 builder.Services.AddScoped<IHosteleriaRepository, HosteleriaRepository>(provider =>
 new HosteleriaRepository(connectionString));
+
 builder.Services.AddScoped<IAlergenoRepository, AlergenoRepository>(provider =>
 new AlergenoRepository(connectionString));
+
+builder.Services.AddScoped<IPlatoRepository, PlatoRepository>(provider =>
+new PlatoRepository(connectionString));
 
 // Add services to the container.
 

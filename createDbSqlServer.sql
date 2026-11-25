@@ -36,10 +36,11 @@ CREATE TABLE Hosteleria (
     CONSTRAINT PK_Hosteleria PRIMARY KEY (Id_Usuario),
     CONSTRAINT FK_Hosteleria_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
 );
+
 CREATE TABLE alergeno(
     Id_Alergeno INT IDENTITY(1, 1) PRIMARY KEY,
-    Nombre VARCHAR(50) NOT NULL,
-    Descripcion VARCHAR(MAX)
+    Nombre NVARCHAR(50) NOT NULL,
+    Descripcion NVARCHAR(MAX)
 );
 
 INSERT INTO alergeno (Nombre, Descripcion)
@@ -58,3 +59,17 @@ VALUES
     ('Dióxido de azufre y sulfitos', 'Sulfitos en concentraciones superiores a 10 mg/kg o 10 mg/litro, comunes en vinos, frutos secos y conservas.'),
     ('Altramuces', 'Altramuces y productos a base de altramuces, utilizados en harinas, panes y productos horneados.'),
     ('Moluscos', 'Moluscos y productos a base de moluscos como mejillones, almejas, calamares, pulpo, ostras o caracoles.');
+
+CREATE TABLE Plato(
+    Id_Plato INT IDENTITY(1, 1) PRIMARY KEY,
+    UsuarioHosteleria_Id INT,
+    Nombre NVARCHAR(50) NOT NULL,
+    Descripcion NVARCHAR(MAX),
+    Imagen NVARCHAR(MAX) NOT NULL,
+    Cantidad_Inicial INT NOT NULL,
+    Cantidad_Stock INT,
+    Fecha_Limite DATETIME NOT NULL DEFAULT GETDATE(),
+    Estado NVARCHAR(30) DEFAULT 'Disponible'
+
+    CONSTRAINT FK_Hosteleria_Plato FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
+);
