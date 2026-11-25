@@ -17,11 +17,25 @@ public class HosteleriaDtoOut
     public string Ciudad { get; set; }
     public string Provincia { get; set; }
     [JsonIgnore]
-    public Rol Rol { get; set; }
-    public string RolString => Rol == Rol.Hosteleria
+    public RolEnum Rol { get; set; }
+    public string RolString => Rol == RolEnum.Hosteleria
     ? "Hosteleria"
     : "Organización";
-    public TipoEstablecimiento Tipo_Establecimiento { get; set; }
+    [JsonIgnore]
+    public TipoEstablecimientoEnum Tipo_Establecimiento { get; set; }
+    public string TipoEstablecimientoString => Tipo_Establecimiento == TipoEstablecimientoEnum.Restaurante
+    ? "Restaurante"
+    : Tipo_Establecimiento == TipoEstablecimientoEnum.Bar
+    ? "Bar"
+    : Tipo_Establecimiento == TipoEstablecimientoEnum.Cafeteria
+    ? "Cafeteria"
+    : Tipo_Establecimiento == TipoEstablecimientoEnum.Pizzeria
+    ? "Pizzeria"
+    : Tipo_Establecimiento == TipoEstablecimientoEnum.Panaderia
+    ? "Panaderia"
+    : Tipo_Establecimiento == TipoEstablecimientoEnum.Pasteleria
+    ? "Pasteleria"
+    : "Comida Rapida";
     public string Horario_Apertura { get; set; }
     public string Horario_Cierre { get; set; }
     public decimal Latitud { get; set; }

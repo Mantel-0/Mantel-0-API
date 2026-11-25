@@ -95,7 +95,7 @@ namespace Mantel0API.Controllers
                 Codigo_Postal = hosteleriaDtoIn.Codigo_Postal,
                 Ciudad = hosteleriaDtoIn.Ciudad,
                 Provincia = hosteleriaDtoIn.Provincia,
-                Rol = Rol.Hosteleria,
+                Rol = RolEnum.Hosteleria,
                 Tipo_Establecimiento = hosteleriaDtoIn.Tipo_Establecimiento,
                 Horario_Apertura = hosteleriaDtoIn.Horario_Apertura,
                 Horario_Cierre = hosteleriaDtoIn.Horario_Cierre,
