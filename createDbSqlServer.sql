@@ -21,7 +21,6 @@ CREATE TABLE Usuario (
     Provincia NVARCHAR(100) NOT NULL,
     Rol NVARCHAR(20) NOT NULL
 
-    CONSTRAINT UQ_Usuario_CIF UNIQUE (CIF),
     CONSTRAINT Usuario_Email CHECK (Email LIKE '%_@_%._%')
 );
 
