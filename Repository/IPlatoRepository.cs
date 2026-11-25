@@ -1,6 +1,6 @@
-using Mantel0Api.Models;
+using Mantel0API.Models;
 
-namespace Mantel0Api.Repository;
+namespace Mantel0API.Repository;
 
 public interface IPlatoRepository
 {

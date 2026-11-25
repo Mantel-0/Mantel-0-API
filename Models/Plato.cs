@@ -2,7 +2,7 @@ using System.Data.Common;
 using Mantel0API.Enums;
 using Microsoft.AspNetCore.Identity;
 
-namespace Mantel0Api.Models;
+namespace Mantel0API.Models;
 
 public class Plato
 {

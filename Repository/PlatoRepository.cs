@@ -1,9 +1,9 @@
-using Mantel0Api.Models;
+using Mantel0API.Models;
 using Mantel0API.Enums;
 using Microsoft.Data.SqlClient;
 using Microsoft.Identity.Client;
 
-namespace Mantel0Api.Repository;
+namespace Mantel0API.Repository;
 
 public class PlatoRepository : IPlatoRepository
 {
