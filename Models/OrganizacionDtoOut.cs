@@ -21,6 +21,14 @@ public class OrganizacionDtoOut
     ? "Organizacion"
     : "Hosteleria";
     public string NumeroRegistroAsociaciones{get;set;}
+    [JsonIgnore]
     public TipoEntidad TipoEntidad { get; set; }
+
+    public string TipoEntidadString => TipoEntidad == TipoEntidad.Asociacion ? "Asociacion" :
+    TipoEntidad == TipoEntidad.Fundacion ? "Fundación":
+    TipoEntidad == TipoEntidad.Federacion ? "Federación":
+    TipoEntidad == TipoEntidad.Confederacion ? "Condeferación":
+    TipoEntidad == TipoEntidad.ONG ? "ONG":
+    "Entidad Religiosa";    
     public int NumeroBeneficiarios{get;set;}
 }

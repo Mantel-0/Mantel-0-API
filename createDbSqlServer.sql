@@ -69,3 +69,27 @@ VALUES
     ('Dióxido de azufre y sulfitos', 'Sulfitos en concentraciones superiores a 10 mg/kg o 10 mg/litro, comunes en vinos, frutos secos y conservas.'),
     ('Altramuces', 'Altramuces y productos a base de altramuces, utilizados en harinas, panes y productos horneados.'),
     ('Moluscos', 'Moluscos y productos a base de moluscos como mejillones, almejas, calamares, pulpo, ostras o caracoles.');
+
+
+INSERT INTO Usuario (
+    Email, Contrasenia, Telefono, Nombre_Comercial, CIF, 
+    Persona_Contacto, Direccion, Codigo_Postal, Ciudad, Provincia, Rol
+)
+VALUES 
+(
+    'contacto@bancoalimentoszgz.org', 'Banco2026!', '976123456', 
+    'Banco de Alimentos de Zaragoza', 'G50123456', 'María López García', 
+    'Calle Mercazaragoza, 14', '50014', 'Zaragoza', 'Zaragoza', 'Organizacion'
+),
+(
+    'info@comedorsanantonio.es', 'Comedor#26', '914567890', 
+    'Comedor Social San Antonio', 'G28987654', 'Carlos Martínez Ruiz', 
+    'Calle de la Solidaridad, 8', '28005', 'Madrid', 'Madrid', 'Organizacion'
+);
+
+INSERT INTO Organizacion (
+    Id_Usuario, Numero_Registro_Asociaciones, Tipo_Entidad, Numero_Beneficiarios
+)
+VALUES 
+(1, 'ASOC-AR-2010-0045', 'Asociacion', 1200),
+(2, 'ASOC-MD-2015-0892', 'Fundacion', 350);
