@@ -69,7 +69,8 @@ public class OrganizacionRepository : IOrganizacionRepository
                             u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios
                             FROM Usuario u
                             INNER JOIN Organizacion o
-                            ON u.Id_Usuario = o.Id_Usuario";
+                            ON u.Id_Usuario = o.Id_Usuario
+                            where u.Id_Usuario = @Id";
 
             using (var command = new SqlCommand(query, connection))
             {
