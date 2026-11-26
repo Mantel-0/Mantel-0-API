@@ -130,5 +130,25 @@ namespace Mantel0API.Controllers
 
             return NoContent();
         }
+
+        [HttpDelete("{id:int}")]
+        public async Task<ActionResult> DeletePlato(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest("El ID debe ser mayor que cero.");
+            }
+
+            Plato plato = await _platoRepository.GetByIdAsync(id);
+
+            if (plato == null)
+            {
+                return NotFound($"Error: No se encuentra un plato con id {id}.");
+            }
+
+            await _platoRepository.DeleteAsync(id);
+
+            return NoContent();
+        }
     }
 }
