@@ -50,7 +50,8 @@ public class OrganizacionDtoIn
     [Required(ErrorMessage = "El número de registro de asociaciones es obligatorio.")]
     public string NumeroRegistroAsociaciones { get; set; }
 
-    [Required(ErrorMessage = "El tipo de entidad es obligatorio.")]
+    [EnumDataType(typeof(TipoEntidadEnum),
+    ErrorMessage = "El numero de tipo de entidad introducido no es válido.")]
     public TipoEntidadEnum TipoEntidad { get; set; }
 
     public int NumeroBeneficiarios{get;set;}

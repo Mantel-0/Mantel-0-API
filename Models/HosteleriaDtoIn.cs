@@ -47,7 +47,8 @@ public class HosteleriaDtoIn
     [StringLength(100)]
     public string Provincia { get; set; }
 
-    [Required(ErrorMessage = "El tipo de establecimiento es obligatorio.")]
+    [EnumDataType(typeof(TipoEstablecimientoEnum),
+    ErrorMessage = "El numero de tipo de establecimiento introducido no es válido.")]
     public TipoEstablecimientoEnum Tipo_Establecimiento { get; set; }
 
     [Required(ErrorMessage = "El horario de apertura es obligatorio.")]

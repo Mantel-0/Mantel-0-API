@@ -33,6 +33,7 @@ namespace Mantel0API.Controllers
                 Direccion = organizacion.Direccion,
                 Codigo_Postal = organizacion.Codigo_Postal,
                 Ciudad = organizacion.Ciudad,
+                Provincia = organizacion.Provincia,
                 RolEnum = organizacion.Rol,
                 NumeroRegistroAsociaciones = organizacion.NumeroRegistroAsociaciones,
                 TipoEntidadEnum = organizacion.TipoEntidad,
@@ -63,6 +64,7 @@ namespace Mantel0API.Controllers
                 Direccion = organizacion.Direccion,
                 Codigo_Postal = organizacion.Codigo_Postal,
                 Ciudad = organizacion.Ciudad,
+                Provincia = organizacion.Provincia,
                 RolEnum = organizacion.Rol,
                 NumeroRegistroAsociaciones = organizacion.NumeroRegistroAsociaciones,
                 TipoEntidadEnum = organizacion.TipoEntidad,
@@ -134,6 +136,7 @@ namespace Mantel0API.Controllers
             existingOrganizacion.Direccion = updateOrganizacionDtoIn.Direccion;
             existingOrganizacion.Codigo_Postal = updateOrganizacionDtoIn.Codigo_Postal;
             existingOrganizacion.Ciudad = updateOrganizacionDtoIn.Ciudad;
+            existingOrganizacion.Provincia = updateOrganizacionDtoIn.Provincia;
             existingOrganizacion.NumeroRegistroAsociaciones = updateOrganizacionDtoIn.NumeroRegistroAsociaciones;
             existingOrganizacion.TipoEntidad = updateOrganizacionDtoIn.TipoEntidad;
             existingOrganizacion.NumeroBeneficiarios = updateOrganizacionDtoIn.NumeroBeneficiarios;
