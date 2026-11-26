@@ -74,11 +74,6 @@ namespace Mantel0API.Controllers
         [HttpPost]
         public async Task<ActionResult<PlatoDtoOut>> CreatePlato([FromBody] PlatoDtoIn platoDtoIn)
         {
-            if (platoDtoIn.Fecha_Limite < DateOnly.FromDateTime(DateTime.Today))
-            {
-                return BadRequest("La fecha límite no puede ser anterior a la fecha actual.");
-            }
-
             bool existeHosteleria = await _hosteleriaRepository.ExisteHosteleriaAsync(platoDtoIn.UsuarioHosteleria_Id);
 
             if (!existeHosteleria)
@@ -86,14 +81,14 @@ namespace Mantel0API.Controllers
                 return BadRequest($"Error: la hosteleria con id {platoDtoIn.UsuarioHosteleria_Id} no existe en nuestra base de datos.");
             }
 
-            DateOnly fecha = platoDtoIn.Fecha_Limite;
+            DateOnly fechaActual = DateOnly.FromDateTime(DateTime.Now); 
             if (platoDtoIn.Estado == EstadoEnum.Disponible)
             {
-                fecha = platoDtoIn.Fecha_Limite.AddDays(1);
+                fechaActual.AddDays(1);
             }
             else if (platoDtoIn.Estado == EstadoEnum.Congelado)
             {
-                fecha = platoDtoIn.Fecha_Limite.AddDays(3);
+                fechaActual.AddDays(3);
             }
 
             Plato plato = new Plato
@@ -104,7 +99,7 @@ namespace Mantel0API.Controllers
                 Imagen = platoDtoIn.Imagen,
                 Cantidad_Inicial = platoDtoIn.Cantidad_Inicial,
                 Cantidad_Stock = platoDtoIn.Cantidad_Inicial,
-                Fecha_Limite = fecha,
+                Fecha_Limite = fechaActual,
                 Estado = platoDtoIn.Estado
             };
 
@@ -129,12 +124,6 @@ namespace Mantel0API.Controllers
         [HttpPut("{id:int}")]
         public async Task<ActionResult> UpdatePlato(int id, [FromBody] PlatoDtoIn platoDtoIn)
         {
-            if (platoDtoIn.Fecha_Limite < DateOnly.FromDateTime(DateTime.Today))
-            {
-                return BadRequest("La fecha límite no puede ser anterior a la fecha actual.");
-            }
-
-
             bool existeHosteleria = await _hosteleriaRepository.ExisteHosteleriaAsync(platoDtoIn.UsuarioHosteleria_Id);
 
             if (!existeHosteleria)
@@ -160,17 +149,17 @@ namespace Mantel0API.Controllers
             existingPlato.Imagen = platoDtoIn.Imagen;
             existingPlato.Cantidad_Inicial = platoDtoIn.Cantidad_Inicial;
 
-            DateOnly fecha = platoDtoIn.Fecha_Limite;
-            if (platoDtoIn.Estado == EstadoEnum.Disponible)
+            if (platoDtoIn.Estado == EstadoEnum.Disponible && existingPlato.Estado != EstadoEnum.Disponible)
             {
-                fecha = platoDtoIn.Fecha_Limite.AddDays(1);
-            }
-            else if (platoDtoIn.Estado == EstadoEnum.Congelado)
-            {
-                fecha = platoDtoIn.Fecha_Limite.AddDays(3);
+                return BadRequest($"Error: No se puede volver al estado Disponible si ya está Congelado");
             }
             
-            existingPlato.Fecha_Limite = fecha;
+            if (platoDtoIn.Estado == EstadoEnum.Congelado && existingPlato.Estado == EstadoEnum.Disponible)
+            {
+                existingPlato.Fecha_Limite.AddDays(3);
+            }
+            
+            existingPlato.Fecha_Limite = existingPlato.Fecha_Limite;
             existingPlato.Estado = platoDtoIn.Estado;
 
             await _platoRepository.UpdateAsync(existingPlato);
