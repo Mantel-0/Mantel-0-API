@@ -22,6 +22,7 @@ namespace Mantel0API.Controllers
             IEnumerable<Alergeno> alergenos = await _repository.GetAll();
             IEnumerable<AlergenoDtoOut> alergenoDtoOut = alergenos.Select(alergeno => new AlergenoDtoOut
             {
+                Id = alergeno.Id,
                 Nombre = alergeno.Nombre,
                 Descripcion = alergeno.Descripcion,
             });
@@ -40,6 +41,7 @@ namespace Mantel0API.Controllers
 
             AlergenoDtoOut alergenoDtoOut = new AlergenoDtoOut
             {
+                Id = alergeno.Id,
                 Nombre = alergeno.Nombre,
                 Descripcion = alergeno.Descripcion
             };
@@ -59,6 +61,7 @@ namespace Mantel0API.Controllers
 
             AlergenoDtoOut alergenoDtoOut = new AlergenoDtoOut
             {
+                Id = idAlergeno,
                 Nombre = alergeno.Nombre,
                 Descripcion = alergeno.Descripcion
             };
