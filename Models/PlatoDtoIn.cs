@@ -21,8 +21,8 @@ public class PlatoDtoIn
     public int Cantidad_Inicial { get; set; }
 
     [Required(ErrorMessage = "La fecha límite de consumo del plato es obligatoria.")]
-    public DateTime Fecha_Limite { get; set; }
-    
+    public DateOnly Fecha_Limite { get; set; }
+
     [EnumDataType(typeof(EstadoEnum), ErrorMessage = "El estado introducido no es válido.")]
     public EstadoEnum Estado { get; set; }
 
@@ -31,7 +31,7 @@ public class PlatoDtoIn
 
     }
 
-    public PlatoDtoIn(int _usuarioHosteleria_Id, string _nombre, string _descripcion, string _imagen, int _cantidad_Inicial, DateTime _fecha_Limite, EstadoEnum _estado)
+    public PlatoDtoIn(int _usuarioHosteleria_Id, string _nombre, string _descripcion, string _imagen, int _cantidad_Inicial, DateOnly _fecha_Limite, EstadoEnum _estado)
     {
         this.UsuarioHosteleria_Id = _usuarioHosteleria_Id;
         this.Nombre = _nombre;

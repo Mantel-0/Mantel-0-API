@@ -1,5 +1,3 @@
-using System.Security.Cryptography.X509Certificates;
-using Mantel0API.Enums;
 using Mantel0API.Models;
 using Mantel0API.Repository;
 using Microsoft.AspNetCore.Mvc;
@@ -12,10 +10,12 @@ namespace Mantel0API.Controllers
     public class PlatoController : ControllerBase
     {
         private readonly IPlatoRepository _platoRepository;
+        private readonly IHosteleriaRepository _hosteleriaRepository;
 
-        public PlatoController(IPlatoRepository platoRepository)
+        public PlatoController(IPlatoRepository platoRepository, IHosteleriaRepository hosteleriaRepository)
         {
             _platoRepository = platoRepository;
+            _hosteleriaRepository = hosteleriaRepository;
         }
 
         [HttpGet]
@@ -42,12 +42,12 @@ namespace Mantel0API.Controllers
         [HttpGet("{id:int}")]
         public async Task<ActionResult<PlatoDtoOut>> GetPlato(int id)
         {
-            Plato plato = await _platoRepository.GetByIdAsync(id);
-
             if (id <= 0)
             {
                 return BadRequest("El ID debe ser mayor que cero.");
             }
+
+            Plato plato = await _platoRepository.GetByIdAsync(id);
 
             if (plato == null)
             {
@@ -73,6 +73,13 @@ namespace Mantel0API.Controllers
         [HttpPost]
         public async Task<ActionResult<PlatoDtoOut>> CreatePlato([FromBody] PlatoDtoIn platoDtoIn)
         {
+            bool existeHosteleria = await _hosteleriaRepository.ExisteHosteleriaAsync(platoDtoIn.UsuarioHosteleria_Id);
+
+            if (!existeHosteleria)
+            {
+                return BadRequest($"Error: la hosteleria con id {platoDtoIn.UsuarioHosteleria_Id} no existe en nuestra base de datos.");
+            }
+
             Plato plato = new Plato
             {
                 UsuarioHosteleria_Id = platoDtoIn.UsuarioHosteleria_Id,
@@ -106,6 +113,13 @@ namespace Mantel0API.Controllers
         [HttpPut("{id:int}")]
         public async Task<ActionResult> UpdatePlato(int id, [FromBody] PlatoDtoIn platoDtoIn)
         {
+            bool existeHosteleria = await _hosteleriaRepository.ExisteHosteleriaAsync(platoDtoIn.UsuarioHosteleria_Id);
+
+            if (!existeHosteleria)
+            {
+                return BadRequest($"Error: la hosteleria con id {platoDtoIn.UsuarioHosteleria_Id} no existe en nuestra base de datos.");
+            }
+            
             if (id <= 0)
             {
                 return BadRequest("El ID debe ser mayor que cero.");

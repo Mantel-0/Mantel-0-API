@@ -39,7 +39,7 @@ public class PlatoRepository : IPlatoRepository
                             Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
                             Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
                             Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
-                            Fecha_Limite = Convert.ToDateTime(reader["Fecha_Limite"]),
+                            Fecha_Limite = DateOnly.FromDateTime(Convert.ToDateTime(reader["Fecha_Limite"])),
                             Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
                         };
 
@@ -82,7 +82,7 @@ public class PlatoRepository : IPlatoRepository
                             Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
                             Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
                             Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
-                            Fecha_Limite = Convert.ToDateTime(reader["Fecha_Limite"]),
+                            Fecha_Limite = DateOnly.FromDateTime(Convert.ToDateTime(reader["Fecha_Limite"])),
                             Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
                         };
                     }

@@ -13,16 +13,16 @@ public class Plato
     public string Imagen { get; set; }
     public int Cantidad_Inicial { get; set; }
     public int Cantidad_Stock { get; set; }
-    public DateTime Fecha_Limite { get; set; }
+    public DateOnly Fecha_Limite { get; set; }
     public EstadoEnum Estado { get; set; }
 
     public Plato()
     {
-        Fecha_Limite = DateTime.Now.AddDays(1);
+        Fecha_Limite = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
         Estado = EstadoEnum.Disponible;
     }
 
-    public Plato(int _usuarioHosteleria_Id, string _nombre, string _descripcion, string _imagen, int _cantidad_Inicial, DateTime _fecha_Limite, EstadoEnum _estado)
+    public Plato(int _usuarioHosteleria_Id, string _nombre, string _descripcion, string _imagen, int _cantidad_Inicial, DateOnly _fecha_Limite, EstadoEnum _estado)
     {
         this.UsuarioHosteleria_Id = _usuarioHosteleria_Id;
         this.Nombre = _nombre;

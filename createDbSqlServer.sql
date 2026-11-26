@@ -70,5 +70,5 @@ CREATE TABLE Plato(
     Fecha_Limite DATETIME NOT NULL DEFAULT GETDATE(),
     Estado NVARCHAR(30) DEFAULT 'Disponible',
 
-    CONSTRAINT FK_Hosteleria_Plato FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
+    CONSTRAINT FK_Hosteleria_Plato FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Hosteleria(Id_Usuario) ON DELETE CASCADE
 );

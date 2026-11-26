@@ -9,4 +9,5 @@ public interface IHosteleriaRepository
     Task<int> AddAsync(Hosteleria hosteleria);
     Task UpdateAsync(Hosteleria hosteleria);
     Task DeleteAsync(int id);
+    Task<bool> ExisteHosteleriaAsync(int idUsuario);
 }

@@ -13,7 +13,7 @@ public class PlatoDtoOut
     public string Imagen { get; set; } = "";
     public int Cantidad_Inicial { get; set; }
     public int Cantidad_Stock { get; set; }
-    public DateTime Fecha_Limite { get; set; }
+    public DateOnly Fecha_Limite { get; set; }
     [JsonIgnore]
     public EstadoEnum EstadoEnum { get; set; }
     public string Estado => EstadoEnum == EstadoEnum.Disponible
