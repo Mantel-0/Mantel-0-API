@@ -44,9 +44,14 @@ namespace Mantel0API.Controllers
         {
             Plato plato = await _platoRepository.GetByIdAsync(id);
 
+            if (id <= 0)
+            {
+                return BadRequest("El ID debe ser mayor que cero.");
+            }
+
             if (plato == null)
             {
-                return NotFound($"Errpr: No se encuentra el plato con id {id}.");
+                return NotFound($"Error: No se encuentra el plato con id {id}.");
             }
 
             PlatoDtoOut platoDtoOut = new PlatoDtoOut
@@ -66,7 +71,7 @@ namespace Mantel0API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PlatoDtoOut>> CreatePlato(PlatoDtoIn platoDtoIn)
+        public async Task<ActionResult<PlatoDtoOut>> CreatePlato([FromBody] PlatoDtoIn platoDtoIn)
         {
             Plato plato = new Plato
             {
@@ -84,7 +89,7 @@ namespace Mantel0API.Controllers
 
             PlatoDtoOut platoDtoOut = new PlatoDtoOut
             {
-                Id_Plato = plato.Id_Plato,
+                Id_Plato = idPlato,
                 UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
                 Nombre = plato.Nombre,
                 Descripcion = plato.Descripcion,
@@ -96,6 +101,34 @@ namespace Mantel0API.Controllers
             };
 
             return CreatedAtAction(nameof(GetPlato), new { id = idPlato }, platoDtoOut);
+        }
+
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult> UpdatePlato(int id, [FromBody] PlatoDtoIn platoDtoIn)
+        {
+            if (id <= 0)
+            {
+                return BadRequest("El ID debe ser mayor que cero.");
+            }
+
+            Plato existingPlato = await _platoRepository.GetByIdAsync(id);
+
+            if (existingPlato == null)
+            {
+                return NotFound($"Error: No se encuentra un plato con id {id}.");
+            }
+
+            existingPlato.UsuarioHosteleria_Id = platoDtoIn.UsuarioHosteleria_Id;
+            existingPlato.Nombre = platoDtoIn.Nombre;
+            existingPlato.Descripcion = platoDtoIn.Descripcion;
+            existingPlato.Imagen = platoDtoIn.Imagen;
+            existingPlato.Cantidad_Inicial = platoDtoIn.Cantidad_Inicial;
+            existingPlato.Fecha_Limite = platoDtoIn.Fecha_Limite;
+            existingPlato.Estado = platoDtoIn.Estado;
+
+            await _platoRepository.UpdateAsync(existingPlato);
+
+            return NoContent();
         }
     }
 }
