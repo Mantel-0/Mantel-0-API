@@ -18,8 +18,6 @@ public class Plato
 
     public Plato()
     {
-        Fecha_Limite = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
-        Estado = EstadoEnum.Disponible;
     }
 
     public Plato(int _usuarioHosteleria_Id, string _nombre, string _descripcion, string _imagen, int _cantidad_Inicial, DateOnly _fecha_Limite, EstadoEnum _estado)
