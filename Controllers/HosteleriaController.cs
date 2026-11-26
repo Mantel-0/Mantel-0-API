@@ -18,11 +18,11 @@ namespace Mantel0API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<HosteleriaDtoOut>>> GetAllHostelerias()
+        public async Task<ActionResult<IEnumerable<HosteleriaDtoOut>>> GetAllHostelerias()
         {
-            List<Hosteleria> hosteleriaList = await _hosteleriaRepository.GetAllAsync();
+            IEnumerable<Hosteleria> hosteleriaList = await _hosteleriaRepository.GetAllAsync();
 
-            List<HosteleriaDtoOut> hosteleriaDtoList = hosteleriaList.Select(h => new HosteleriaDtoOut
+            IEnumerable<HosteleriaDtoOut> hosteleriaDtoList = hosteleriaList.Select(h => new HosteleriaDtoOut
             {
                 Id_Usuario = h.Id_Usuario,
                 Email = h.Email,
@@ -35,7 +35,7 @@ namespace Mantel0API.Controllers
                 Codigo_Postal = h.Codigo_Postal,
                 Ciudad = h.Ciudad,
                 Provincia = h.Provincia,
-                RolEnum = h.Rol,
+                Rol = h.Rol,
                 Tipo_Establecimiento = h.Tipo_Establecimiento,
                 Horario_Apertura = h.Horario_Apertura,
                 Horario_Cierre = h.Horario_Cierre,
@@ -69,7 +69,7 @@ namespace Mantel0API.Controllers
                 Codigo_Postal = hosteleria.Codigo_Postal,
                 Ciudad = hosteleria.Ciudad,
                 Provincia = hosteleria.Provincia,
-                RolEnum = hosteleria.Rol,
+                Rol = hosteleria.Rol,
                 Tipo_Establecimiento = hosteleria.Tipo_Establecimiento,
                 Horario_Apertura = hosteleria.Horario_Apertura,
                 Horario_Cierre = hosteleria.Horario_Cierre,
@@ -118,7 +118,7 @@ namespace Mantel0API.Controllers
                 Codigo_Postal = hosteleria.Codigo_Postal,
                 Ciudad = hosteleria.Ciudad,
                 Provincia = hosteleria.Provincia,
-                RolEnum = hosteleria.Rol,
+                Rol = hosteleria.Rol,
                 Tipo_Establecimiento = hosteleria.Tipo_Establecimiento,
                 Horario_Apertura = hosteleria.Horario_Apertura,
                 Horario_Cierre = hosteleria.Horario_Cierre,

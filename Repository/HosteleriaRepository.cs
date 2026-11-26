@@ -14,7 +14,7 @@ public class HosteleriaRepository : IHosteleriaRepository
         this._connectionString = connectionString;
     }
 
-    public async Task<List<Hosteleria>> GetAllAsync()
+    public async Task<IEnumerable<Hosteleria>> GetAllAsync()
     {
         var listaHosteleros = new List<Hosteleria>();
 
@@ -247,6 +247,26 @@ public class HosteleriaRepository : IHosteleriaRepository
                 command.Parameters.AddWithValue("@Id", id);
 
                 await command.ExecuteNonQueryAsync();
+            }
+        }
+    }
+
+    public async Task<bool> ExisteHosteleriaAsync(int idUsuario)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"SELECT COUNT(*)
+                                FROM Hosteleria
+                                WHERE Id_Usuario = @Id_Usuario";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("Id_Usuario", idUsuario);
+
+                int result = Convert.ToInt32(await command.ExecuteScalarAsync());
+                return result > 0;
             }
         }
     }

@@ -19,7 +19,7 @@ CREATE TABLE Usuario (
     Codigo_Postal NVARCHAR(5) NOT NULL,
     Ciudad NVARCHAR(100) NOT NULL,
     Provincia NVARCHAR(100) NOT NULL,
-    Rol NVARCHAR(20) NOT NULL
+    Rol NVARCHAR(20) NOT NULL,
 
     CONSTRAINT Usuario_Email CHECK (Email LIKE '%_@_%._%')
 );
@@ -30,7 +30,7 @@ CREATE TABLE Hosteleria (
     Horario_Apertura NVARCHAR(10) NOT NULL,
     Horario_Cierre NVARCHAR(10) NOT NULL,
     Latitud DECIMAL NOT NULL,
-    Longitud DECIMAL NOT NULL
+    Longitud DECIMAL NOT NULL,
 
     CONSTRAINT PK_Hosteleria PRIMARY KEY (Id_Usuario),
     CONSTRAINT FK_Hosteleria_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
@@ -48,8 +48,8 @@ CREATE TABLE Organizacion (
 
 CREATE TABLE alergeno(
     Id_Alergeno INT IDENTITY(1, 1) PRIMARY KEY,
-    Nombre VARCHAR(50) NOT NULL,
-    Descripcion VARCHAR(MAX)
+    Nombre NVARCHAR(50) NOT NULL,
+    Descripcion NVARCHAR(MAX)
 );
 
 INSERT INTO alergeno (Nombre, Descripcion)
@@ -69,6 +69,19 @@ VALUES
     ('Altramuces', 'Altramuces y productos a base de altramuces, utilizados en harinas, panes y productos horneados.'),
     ('Moluscos', 'Moluscos y productos a base de moluscos como mejillones, almejas, calamares, pulpo, ostras o caracoles.');
 
+CREATE TABLE Plato(
+    Id_Plato INT IDENTITY(1, 1) PRIMARY KEY,
+    UsuarioHosteleria_Id INT,
+    Nombre NVARCHAR(50) NOT NULL,
+    Descripcion NVARCHAR(MAX),
+    Imagen NVARCHAR(MAX) NOT NULL,
+    Cantidad_Inicial INT NOT NULL,
+    Cantidad_Stock INT,
+    Fecha_Limite DATE NOT NULL DEFAULT GETDATE(),
+    Estado NVARCHAR(30) DEFAULT 'Disponible',
+
+    CONSTRAINT FK_Hosteleria_Plato FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Hosteleria(Id_Usuario) ON DELETE CASCADE
+);
 
 INSERT INTO Usuario (
     Email, Contrasenia, Telefono, Nombre_Comercial, CIF, 
