@@ -1,13 +1,17 @@
 using Mantel0API.Models;
 using Mantel0API.Enums;
 using Microsoft.Data.SqlClient;
-using Microsoft.Identity.Client;
 
 namespace Mantel0API.Repository;
 
 public class PlatoRepository : IPlatoRepository
 {
     private readonly string _connectionString;
+
+    public PlatoRepository(string connectionString)
+    {
+        this._connectionString = connectionString;
+    }
 
     public async Task<IEnumerable<Plato>> GetAllAsync()
     {
@@ -96,14 +100,13 @@ public class PlatoRepository : IPlatoRepository
             await connection.OpenAsync();
 
             string query = @"INSERT INTO Plato
-                                (Id_Plato, UsuarioHosteleria_Id, Nombre, Descripcion, Imagen, Cantidad_Inicial, Cantidad_Stock, Fecha_Limite, Estado)
+                                (UsuarioHosteleria_Id, Nombre, Descripcion, Imagen, Cantidad_Inicial, Cantidad_Stock, Fecha_Limite, Estado)
                             OUTPUT INSERTED.Id_Plato
                             VALUES
-                                (@Id_Plato, @UsuarioHosteleria_Id, @Nombre, @Descripcion, @Imagen, @Cantidad_Inicial, @Cantidad_Stock, @Fecha_Limite, @Estado)";
+                                (@UsuarioHosteleria_Id, @Nombre, @Descripcion, @Imagen, @Cantidad_Inicial, @Cantidad_Stock, @Fecha_Limite, @Estado)";
 
             using (var command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue("@Id_Plato", plato.Id_Plato);
                 command.Parameters.AddWithValue("@UsuarioHosteleria_Id", plato.UsuarioHosteleria_Id);
                 command.Parameters.AddWithValue("@Nombre", plato.Nombre);
                 command.Parameters.AddWithValue("@Descripcion", plato.Descripcion);

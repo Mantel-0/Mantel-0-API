@@ -6,25 +6,27 @@ namespace Mantel0API.Models;
 public class PlatoDtoIn
 {
     [Required(ErrorMessage = "El Id del usuario hosteleria es obligatorio.")]
+    [Range(1, int.MaxValue)]
     public int UsuarioHosteleria_Id { get; set; }
 
     [Required(ErrorMessage = "El nombre del plato es obligatorio.")]
     [StringLength(50)]
-    public string Nombre { get; set; }  = "";
+    public string Nombre { get; set; } = "";
 
-    public string Descripcion { get; set; }  = "";
+    public string Descripcion { get; set; } = "";
 
     [Required(ErrorMessage = "La URL de la imagen del plato es obligatoria.")]
-    public string Imagen { get; set; }  = "";
+    public string Imagen { get; set; } = "";
 
-    [Required(ErrorMessage ="El valor de la cantidad inicial es obligatorio.")]
+    [Required(ErrorMessage = "El valor de la cantidad inicial es obligatorio.")]
+    [Range(1, int.MaxValue)]
     public int Cantidad_Inicial { get; set; }
 
     [Required(ErrorMessage = "La fecha límite de consumo del plato es obligatoria.")]
     public DateTime Fecha_Limite { get; set; }
 
     [Required(ErrorMessage = "El estado en el que se encuentra el plato es obligatorio.")]
-    [StringLength(30)]
+    [EnumDataType(typeof(EstadoEnum), ErrorMessage = "El estado introducido no es válido.")]
     public EstadoEnum Estado { get; set; }
 
     public PlatoDtoIn()
