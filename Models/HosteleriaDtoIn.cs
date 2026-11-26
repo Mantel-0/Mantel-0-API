@@ -47,8 +47,9 @@ public class HosteleriaDtoIn
     [StringLength(100)]
     public string Provincia { get; set; }
 
-    [Required(ErrorMessage = "El tipo de establecimiento es obligatorio.")]
-    public TipoEstablecimiento Tipo_Establecimiento { get; set; }
+    [EnumDataType(typeof(TipoEstablecimientoEnum),
+    ErrorMessage = "El numero de tipo de establecimiento introducido no es válido.")]
+    public TipoEstablecimientoEnum Tipo_Establecimiento { get; set; }
 
     [Required(ErrorMessage = "El horario de apertura es obligatorio.")]
     public string Horario_Apertura { get; set; }
@@ -64,7 +65,7 @@ public class HosteleriaDtoIn
 
     public HosteleriaDtoIn() { }
 
-    public HosteleriaDtoIn(string _email, string _password, string _telefono, string _nombre_Comercial, string _CIF, string _persona_Contacto, string _direccion, string _codigo_Postal, string _ciudad, string _provincia, TipoEstablecimiento _tipo_Establecimiento, string _horario_Apertura, string _horario_Cierre, decimal _latitud, decimal _longitud)
+    public HosteleriaDtoIn(string _email, string _password, string _telefono, string _nombre_Comercial, string _CIF, string _persona_Contacto, string _direccion, string _codigo_Postal, string _ciudad, string _provincia, TipoEstablecimientoEnum _tipo_Establecimiento, string _horario_Apertura, string _horario_Cierre, decimal _latitud, decimal _longitud)
     {
         this.Email = _email;
         this.Password = _password;

@@ -8,6 +8,8 @@ builder.Services.AddScoped<IHosteleriaRepository, HosteleriaRepository>(provider
 new HosteleriaRepository(connectionString));
 builder.Services.AddScoped<IAlergenoRepository, AlergenoRepository>(provider =>
 new AlergenoRepository(connectionString));
+builder.Services.AddScoped<IOrganizacionRepository, OrganizacionRepository>(provider =>
+new OrganizacionRepository(connectionString));
 
 // Add services to the container.
 

@@ -1,6 +1,6 @@
 namespace Mantel0API.Enums;
 
-public enum Rol
+public enum RolEnum
 {
     Hosteleria,
     Organizacion,
