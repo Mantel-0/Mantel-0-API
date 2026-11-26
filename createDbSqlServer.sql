@@ -19,7 +19,7 @@ CREATE TABLE Usuario (
     Codigo_Postal NVARCHAR(5) NOT NULL,
     Ciudad NVARCHAR(100) NOT NULL,
     Provincia NVARCHAR(100) NOT NULL,
-    Rol NVARCHAR(20) NOT NULL
+    Rol NVARCHAR(20) NOT NULL,
 
     CONSTRAINT Usuario_Email CHECK (Email LIKE '%_@_%._%')
 );
@@ -30,7 +30,7 @@ CREATE TABLE Hosteleria (
     Horario_Apertura NVARCHAR(10) NOT NULL,
     Horario_Cierre NVARCHAR(10) NOT NULL,
     Latitud DECIMAL NOT NULL,
-    Longitud DECIMAL NOT NULL
+    Longitud DECIMAL NOT NULL,
 
     CONSTRAINT PK_Hosteleria PRIMARY KEY (Id_Usuario),
     CONSTRAINT FK_Hosteleria_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
@@ -68,7 +68,7 @@ CREATE TABLE Plato(
     Cantidad_Inicial INT NOT NULL,
     Cantidad_Stock INT,
     Fecha_Limite DATETIME NOT NULL DEFAULT GETDATE(),
-    Estado NVARCHAR(30) DEFAULT 'Disponible'
+    Estado NVARCHAR(30) DEFAULT 'Disponible',
 
     CONSTRAINT FK_Hosteleria_Plato FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
 );
