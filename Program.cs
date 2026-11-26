@@ -9,6 +9,8 @@ new HosteleriaRepository(connectionString));
 
 builder.Services.AddScoped<IAlergenoRepository, AlergenoRepository>(provider =>
 new AlergenoRepository(connectionString));
+builder.Services.AddScoped<IOrganizacionRepository, OrganizacionRepository>(provider =>
+new OrganizacionRepository(connectionString));
 
 builder.Services.AddScoped<IPlatoRepository, PlatoRepository>(provider =>
 new PlatoRepository(connectionString));

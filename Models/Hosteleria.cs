@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Mantel0API.Enums;
 using Microsoft.AspNetCore.Identity;
 
