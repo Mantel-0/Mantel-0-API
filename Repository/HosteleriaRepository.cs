@@ -14,7 +14,7 @@ public class HosteleriaRepository : IHosteleriaRepository
         this._connectionString = connectionString;
     }
 
-    public async Task<List<Hosteleria>> GetAllAsync()
+    public async Task<IEnumerable<Hosteleria>> GetAllAsync()
     {
         var listaHosteleros = new List<Hosteleria>();
 

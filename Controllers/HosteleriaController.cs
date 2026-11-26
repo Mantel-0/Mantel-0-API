@@ -18,11 +18,11 @@ namespace Mantel0API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<HosteleriaDtoOut>>> GetAllHostelerias()
+        public async Task<ActionResult<IEnumerable<HosteleriaDtoOut>>> GetAllHostelerias()
         {
-            List<Hosteleria> hosteleriaList = await _hosteleriaRepository.GetAllAsync();
+            IEnumerable<Hosteleria> hosteleriaList = await _hosteleriaRepository.GetAllAsync();
 
-            List<HosteleriaDtoOut> hosteleriaDtoList = hosteleriaList.Select(h => new HosteleriaDtoOut
+            IEnumerable<HosteleriaDtoOut> hosteleriaDtoList = hosteleriaList.Select(h => new HosteleriaDtoOut
             {
                 Id_Usuario = h.Id_Usuario,
                 Email = h.Email,
