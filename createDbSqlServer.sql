@@ -77,7 +77,7 @@ CREATE TABLE Plato(
     Imagen NVARCHAR(MAX) NOT NULL,
     Cantidad_Inicial INT NOT NULL,
     Cantidad_Stock INT,
-    Fecha_Limite DATETIME NOT NULL DEFAULT GETDATE(),
+    Fecha_Limite DATE NOT NULL DEFAULT GETDATE(),
     Estado NVARCHAR(30) DEFAULT 'Disponible',
 
     CONSTRAINT FK_Hosteleria_Plato FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Hosteleria(Id_Usuario) ON DELETE CASCADE

@@ -86,7 +86,7 @@ namespace Mantel0API.Controllers
                 return BadRequest($"Error: la hosteleria con id {platoDtoIn.UsuarioHosteleria_Id} no existe en nuestra base de datos.");
             }
 
-            DateOnly fecha = new DateOnly();
+            DateOnly fecha = platoDtoIn.Fecha_Limite;
             if (platoDtoIn.Estado == EstadoEnum.Disponible)
             {
                 fecha = platoDtoIn.Fecha_Limite.AddDays(1);
@@ -159,14 +159,18 @@ namespace Mantel0API.Controllers
             existingPlato.Descripcion = platoDtoIn.Descripcion;
             existingPlato.Imagen = platoDtoIn.Imagen;
             existingPlato.Cantidad_Inicial = platoDtoIn.Cantidad_Inicial;
-            if (existingPlato.Estado == platoDtoIn.Estado)
+
+            DateOnly fecha = platoDtoIn.Fecha_Limite;
+            if (platoDtoIn.Estado == EstadoEnum.Disponible)
             {
-                existingPlato.Fecha_Limite = platoDtoIn.Fecha_Limite;
+                fecha = platoDtoIn.Fecha_Limite.AddDays(1);
             }
-            else if (existingPlato.Estado == EstadoEnum.Congelado)
+            else if (platoDtoIn.Estado == EstadoEnum.Congelado)
             {
-                existingPlato.Fecha_Limite = platoDtoIn.Fecha_Limite.AddDays(3);
+                fecha = platoDtoIn.Fecha_Limite.AddDays(3);
             }
+            
+            existingPlato.Fecha_Limite = fecha;
             existingPlato.Estado = platoDtoIn.Estado;
 
             await _platoRepository.UpdateAsync(existingPlato);
