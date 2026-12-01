@@ -36,6 +36,32 @@ namespace Mantel0API.Controllers
 
             return Ok(ingredienteDtoOut);
         }
-        
+
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult<Ingrediente>> GetIngrediente(int id)
+        {
+            Ingrediente ingrediente = await _repository.GetById(id);
+
+            if(ingrediente == null)
+            {
+                return NotFound($"Error: No se encuentra el ingrediente con id {id}");
+            }
+
+            IngredienteDtoOut ingredienteDtoOut = new IngredienteDtoOut
+            {
+                Id = ingrediente.Id,
+                Nombre = ingrediente.Nombre,
+                Descripcion = ingrediente.Descripcion,
+                Imagen = ingrediente.Imagen,
+                Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                {
+                    Id = alergeno.Id,
+                    Nombre = alergeno.Nombre,
+                    Descripcion = alergeno.Descripcion,
+                }).ToList()
+            };
+
+            return Ok(ingredienteDtoOut);
+        }
     }
 }
