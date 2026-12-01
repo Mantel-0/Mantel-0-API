@@ -105,3 +105,54 @@ INSERT INTO Organizacion (
 VALUES 
 (1, 'ASOC-AR-2010-0045', 'Asociacion', 1200),
 (2, 'ASOC-MD-2015-0892', 'Fundacion', 350);
+
+
+CREATE TABLE Ingrediente (
+    Id_Ingrediente INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre NVARCHAR(100) NOT NULL,
+    Descripcion NVARCHAR(MAX),
+    Imagen NVARCHAR(MAX)
+);
+
+CREATE TABLE Tener_Alergenos(
+    Id_TenerAlimentos INT IDENTITY(1,1) PRIMARY KEY,
+    Ingrediente_Id INT NOT NULL,
+    Alergeno_Id INT NOT NULL,
+
+    CONSTRAINT FK_TenerAlergenos_Ingrediente
+        FOREIGN KEY (Ingrediente_Id) REFERENCES Ingrediente(Id_Ingrediente)
+        ON DELETE CASCADE,
+
+    CONSTRAINT FK_TenerAlergenos_Alergeno
+        FOREIGN KEY (Alergeno_Id) REFERENCES Alergeno(Id_Alergeno)
+        ON DELETE CASCADE
+);
+
+INSERT INTO Ingrediente (Nombre, Descripcion, Imagen)
+VALUES
+    ('Pan de hamburguesa brioche', 'Pan tierno de proveedor con sésamo', 'https://ejemplo.com/img/pan-brioche.jpg'), -- ID 1
+    ('Queso Cheddar', 'Queso cheddar curado en lonchas', 'https://ejemplo.com/img/cheddar.jpg'),                    -- ID 2
+    ('Salsa Pesto', 'Salsa de albahaca, piñones y queso parmesano', 'https://ejemplo.com/img/pesto.jpg'),          -- ID 3
+    ('Salsa César', 'Salsa cremosa con anchoas, huevo, queso y mostaza', 'https://ejemplo.com/img/cesar.jpg'),     -- ID 4
+    ('Salsa de Soja', 'Salsa de soja fermentada tradicional', 'https://ejemplo.com/img/soja.jpg'),                 -- ID 5
+    ('Gambas peladas', 'Gambas congeladas listas para plancha', 'https://ejemplo.com/img/gambas.jpg'),             -- ID 6
+    ('Tomate natural', 'Tomate de huerta fresco en rodajas', 'https://ejemplo.com/img/tomate.jpg'),                -- ID 7 (Sin alérgenos)
+    ('Aceite de oliva virgen extra', 'AOVE primera prensada en frío', 'https://ejemplo.com/img/aove.jpg');         -- ID 8 (Sin alérgenos)
+
+INSERT INTO Tener_Alergenos (Ingrediente_Id, Alergeno_Id)
+VALUES
+    (1, 1),
+    (1, 3),
+    (1, 7),
+    (1, 11),
+    (2, 7),
+    (3, 7),
+    (3, 8),
+    (4, 3),
+    (4, 4),
+    (4, 7),
+    (4, 10),
+    (5, 1),
+    (5, 6),
+    (6, 2),
+    (6, 12);
