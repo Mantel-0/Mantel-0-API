@@ -18,7 +18,7 @@ namespace Mantel0API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Ingrediente>>> GetIngredientes()
+        public async Task<ActionResult<IEnumerable<IngredienteDtoOut>>> GetIngredientes()
         {
             IEnumerable<Ingrediente> ingredientes = await _repository.GetAll();
             IEnumerable<IngredienteDtoOut> ingredienteDtoOut = ingredientes.Select(ingrediente => new IngredienteDtoOut
@@ -38,7 +38,7 @@ namespace Mantel0API.Controllers
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<Ingrediente>> GetIngrediente(int id)
+        public async Task<ActionResult<IngredienteDtoOut>> GetIngrediente(int id)
         {
             Ingrediente ingrediente = await _repository.GetById(id);
 
@@ -62,6 +62,30 @@ namespace Mantel0API.Controllers
             };
 
             return Ok(ingredienteDtoOut);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<IngredienteDtoOut>> CreateIngrediente(IngredienteDtoIn ingredienteDtoIn)
+        {
+            int idIngrediente = await _repository.Add(ingredienteDtoIn);
+
+            Ingrediente ingrediente = await _repository.GetById(idIngrediente);
+
+            IngredienteDtoOut ingredienteDtoOut = new IngredienteDtoOut
+            {
+                Id = idIngrediente,
+                Nombre = ingrediente.Nombre,
+                Descripcion = ingrediente.Descripcion,
+                Imagen = ingrediente.Imagen,
+                Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                {
+                    Id = alergeno.Id,
+                    Nombre = alergeno.Nombre,
+                    Descripcion = alergeno.Descripcion,
+                }).ToList()
+            };
+
+            return CreatedAtAction(nameof(GetIngrediente), new { id = idIngrediente}, ingredienteDtoOut);
         }
     }
 }

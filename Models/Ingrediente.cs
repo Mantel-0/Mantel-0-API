@@ -14,9 +14,8 @@ public class Ingrediente
         
     }
 
-    public Ingrediente(int _id, string _nombre, string _descripcion, string _imagen)
+    public Ingrediente(string _nombre, string _descripcion, string _imagen)
     {
-        this.Id = _id;
         this.Nombre = _nombre;
         this.Descripcion = _descripcion;
         this.Imagen = _imagen;
