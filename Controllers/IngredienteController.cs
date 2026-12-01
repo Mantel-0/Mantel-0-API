@@ -26,6 +26,7 @@ namespace Mantel0API.Controllers
                 Id = ingrediente.Id,
                 Nombre = ingrediente.Nombre,
                 Descripcion = ingrediente.Descripcion,
+                Imagen = ingrediente.Imagen,
                 Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                 {
                     Id = alergeno.Id,
