@@ -22,8 +22,8 @@ public class IngredienteRepository : IIngredienteRepository
             string query = @"Select i.Id_Ingrediente, i.Nombre, i.Descripcion, i.Imagen, 
                             a.Id_Alergeno as AlergenoId, a.Nombre as AlergenoNombre, a.Descripcion as AlergenoDescripcion
                             from Ingrediente i
-                            left join Tener_Alergenos ta on i.Id = ta.Ingrediente_Id
-                            left join Alergeno a on ta.Alergeno_Id = a.Id";
+                            left join Tener_Alergenos ta on i.Id_Ingrediente = ta.Ingrediente_Id
+                            left join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -78,9 +78,9 @@ public class IngredienteRepository : IIngredienteRepository
             string query = @"Select i.Id_Ingrediente, i.Nombre, i.Descripcion, i.Imagen, 
                             a.Id_Alergeno as AlergenoId, a.Nombre as AlergenoNombre, a.Descripcion as AlergenoDescripcion
                             from Ingrediente i
-                            left join Tener_Alergenos ta on i.Id = ta.Ingrediente_Id
-                            left join Alergeno a on ta.Alergeno_Id = a.Id
-                            where i.Id = @Id";
+                            left join Tener_Alergenos ta on i.Id_Ingrediente = ta.Ingrediente_Id
+                            left join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno
+                            where i.Id_Ingrediente = @Id";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -88,7 +88,7 @@ public class IngredienteRepository : IIngredienteRepository
 
                 using (var reader = await command.ExecuteReaderAsync())
                 {
-                    if (await reader.ReadAsync())
+                    while (await reader.ReadAsync())
                     {
                         if (ingrediente == null)
                         {
@@ -124,12 +124,12 @@ public class IngredienteRepository : IIngredienteRepository
     {
         using (var connection = new SqlConnection(_connectionString))
         {
-            connection.OpenAsync();
+            await connection.OpenAsync();
 
             string queryIngrediente = @"Insert into Ingrediente (Nombre, Descripcion, Imagen)
-                                        output inserted.Id
+                                        output inserted.Id_Ingrediente
                                         values (@Nombre, @Descripcion, @Imagen)";
-            
+
             using (var command = new SqlCommand(queryIngrediente, connection))
             {
                 command.Parameters.AddWithValue("@Nombre", ingrediente.Nombre);
@@ -145,11 +145,12 @@ public class IngredienteRepository : IIngredienteRepository
                                             Values
                                             (@Ingrediente_Id, @Alergeno_Id)";
 
-                    using (var commandAlergeno = new SqlCommand(queryAlergeno, connection)){
+                    using (var commandAlergeno = new SqlCommand(queryAlergeno, connection))
+                    {
                         commandAlergeno.Parameters.AddWithValue("@Ingrediente_Id", newIngredienteId);
                         commandAlergeno.Parameters.AddWithValue("@Alergeno_Id", idAlergeno);
                         await commandAlergeno.ExecuteNonQueryAsync();
-                    }                   
+                    }
                 }
 
                 return newIngredienteId;
@@ -169,19 +170,44 @@ public class IngredienteRepository : IIngredienteRepository
                                 Nombre = @Nombre,
                                 Descripcion = @Descripcion
                                 Imagen = @Imagen
-                                where Id_Ingrediente = @Id_Ingrediente";
+                                where Id_Ingrediente = @Id";
 
                 using (var command = new SqlCommand(queryIngrediente, connection))
                 {
-                    command.Parameters.AddWithValue("@Id_Ingrediente", ingrediente.Id);
+                    command.Parameters.AddWithValue("@Id", ingrediente.Id);
                     command.Parameters.AddWithValue("@Nombre", ingrediente.Nombre);
                     command.Parameters.AddWithValue("@Descripcion", ingrediente.Descripcion);
                     command.Parameters.AddWithValue("@Imagen", ingrediente.Imagen);
 
                     await command.ExecuteNonQueryAsync();
                 }
+
+                string queryDeleteAlergenos = @"Delete from Tener_Alergenos 
+                                                where Ingrediente_Id = @Id_Ingrediente";
+
+                using (var commandDelete = new SqlCommand(queryDeleteAlergenos, connection))
+                {
+                    commandDelete.Parameters.AddWithValue("@Id_Ingrediente", ingrediente.Id);
+                    await commandDelete.ExecuteNonQueryAsync();
+                }
+
+                foreach (Alergeno alergeno in ingrediente.Alergenos)
+                {
+                    string queryAlergeno = @"Insert into Tener_Alergenos
+                                            (Ingrediente_Id, Alergeno_Id)
+                                            values
+                                            (@Ingrediente_Id, @Alergeno_Id)";
+
+                    using (var commandAlergeno = new SqlCommand(queryAlergeno, connection))
+                    {
+                        commandAlergeno.Parameters.AddWithValue("@Ingrediente_Id", ingrediente.Id);
+                        commandAlergeno.Parameters.AddWithValue("@Alergeno_Id", alergeno.Id);
+                        await commandAlergeno.ExecuteNonQueryAsync();
+                    }
+                }
             }
-        } catch(SqlException ex)
+        }
+        catch (SqlException ex)
         {
             Console.WriteLine($"Error Sql: {ex.Message}");
         }
