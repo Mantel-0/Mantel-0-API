@@ -1,6 +1,16 @@
-version: '3.9'
-
 services:
+  api:
+      build: .
+      ports:
+        - "9895:8080"
+      environment:
+        - ASPNETCORE_ENVIRONMENT=Development
+        - ConnectionStrings__Mantel0=Server=db,1433;Database=Mantel0;User Id=sa;Password=yourStrong(!)Password;TrustServerCertificate=True;
+      depends_on:
+        - db
+      networks:
+        - backend
+      restart: unless-stopped
 
   db:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -12,19 +22,6 @@ services:
       - MSSQL_PID=Express
     volumes:
       - db_data:/var/opt/mssql
-    networks:
-      - backend
-    restart: unless-stopped
-
-  api:
-    build: .
-    ports:
-      - "9895:8080"
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Server=db,1433;Database=Mantel0;User=sa;Password=yourStrong(!)Password;TrustServerCertificate=True;
-    depends_on:
-      - db
     networks:
       - backend
     restart: unless-stopped
