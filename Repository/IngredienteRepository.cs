@@ -158,7 +158,7 @@ public class IngredienteRepository : IIngredienteRepository
         }
     }
 
-    public async Task Update(Ingrediente ingrediente)
+    public async Task Update(int id, IngredienteDtoIn ingrediente)
     {
         try
         {
@@ -168,13 +168,13 @@ public class IngredienteRepository : IIngredienteRepository
 
                 string queryIngrediente = @"Update Ingrediente set
                                 Nombre = @Nombre,
-                                Descripcion = @Descripcion
+                                Descripcion = @Descripcion,
                                 Imagen = @Imagen
                                 where Id_Ingrediente = @Id";
 
                 using (var command = new SqlCommand(queryIngrediente, connection))
                 {
-                    command.Parameters.AddWithValue("@Id", ingrediente.Id);
+                    command.Parameters.AddWithValue("@Id", id);
                     command.Parameters.AddWithValue("@Nombre", ingrediente.Nombre);
                     command.Parameters.AddWithValue("@Descripcion", ingrediente.Descripcion);
                     command.Parameters.AddWithValue("@Imagen", ingrediente.Imagen);
@@ -187,11 +187,11 @@ public class IngredienteRepository : IIngredienteRepository
 
                 using (var commandDelete = new SqlCommand(queryDeleteAlergenos, connection))
                 {
-                    commandDelete.Parameters.AddWithValue("@Id_Ingrediente", ingrediente.Id);
+                    commandDelete.Parameters.AddWithValue("@Id_Ingrediente", id);
                     await commandDelete.ExecuteNonQueryAsync();
                 }
 
-                foreach (Alergeno alergeno in ingrediente.Alergenos)
+                foreach (int idAlergeno in ingrediente.Alergenos)
                 {
                     string queryAlergeno = @"Insert into Tener_Alergenos
                                             (Ingrediente_Id, Alergeno_Id)
@@ -200,8 +200,8 @@ public class IngredienteRepository : IIngredienteRepository
 
                     using (var commandAlergeno = new SqlCommand(queryAlergeno, connection))
                     {
-                        commandAlergeno.Parameters.AddWithValue("@Ingrediente_Id", ingrediente.Id);
-                        commandAlergeno.Parameters.AddWithValue("@Alergeno_Id", alergeno.Id);
+                        commandAlergeno.Parameters.AddWithValue("@Ingrediente_Id", id);
+                        commandAlergeno.Parameters.AddWithValue("@Alergeno_Id", idAlergeno);
                         await commandAlergeno.ExecuteNonQueryAsync();
                     }
                 }

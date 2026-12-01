@@ -14,7 +14,7 @@ namespace Mantel0API.Controllers
 
         public IngredienteController(IIngredienteRepository repository)
         {
-            _repository = repository; 
+            _repository = repository;
         }
 
         [HttpGet]
@@ -42,7 +42,7 @@ namespace Mantel0API.Controllers
         {
             Ingrediente ingrediente = await _repository.GetById(id);
 
-            if(ingrediente == null)
+            if (ingrediente == null)
             {
                 return NotFound($"Error: No se encuentra el ingrediente con id {id}");
             }
@@ -85,7 +85,33 @@ namespace Mantel0API.Controllers
                 }).ToList()
             };
 
-            return CreatedAtAction(nameof(GetIngrediente), new { id = idIngrediente}, ingredienteDtoOut);
+            return CreatedAtAction(nameof(GetIngrediente), new { id = idIngrediente }, ingredienteDtoOut);
+        }
+
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult> UpdateIngrediente(int id, IngredienteDtoIn updateIngrediente)
+        {
+            Ingrediente ingrediente = await _repository.GetById(id);
+            if (ingrediente == null)
+            {
+                return NotFound($"Error: No se encuentra el ingrediente con id {id}");
+            }
+
+            await _repository.Update(id, updateIngrediente);
+            return NoContent();
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<ActionResult> DeleteIngrediente(int id)
+        {
+            Ingrediente ingrediente = await _repository.GetById(id);
+            if (ingrediente == null)
+            {
+                return NotFound($"Error: No se encuentra el ingrediente con id {id}");
+            }
+
+            await _repository.Delete(id);
+            return NoContent();
         }
     }
 }

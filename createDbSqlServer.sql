@@ -130,14 +130,14 @@ CREATE TABLE Tener_Alergenos(
 
 INSERT INTO Ingrediente (Nombre, Descripcion, Imagen)
 VALUES
-    ('Pan de hamburguesa brioche', 'Pan tierno de proveedor con sésamo', 'https://ejemplo.com/img/pan-brioche.jpg'), -- ID 1
-    ('Queso Cheddar', 'Queso cheddar curado en lonchas', 'https://ejemplo.com/img/cheddar.jpg'),                    -- ID 2
-    ('Salsa Pesto', 'Salsa de albahaca, piñones y queso parmesano', 'https://ejemplo.com/img/pesto.jpg'),          -- ID 3
-    ('Salsa César', 'Salsa cremosa con anchoas, huevo, queso y mostaza', 'https://ejemplo.com/img/cesar.jpg'),     -- ID 4
-    ('Salsa de Soja', 'Salsa de soja fermentada tradicional', 'https://ejemplo.com/img/soja.jpg'),                 -- ID 5
-    ('Gambas peladas', 'Gambas congeladas listas para plancha', 'https://ejemplo.com/img/gambas.jpg'),             -- ID 6
-    ('Tomate natural', 'Tomate de huerta fresco en rodajas', 'https://ejemplo.com/img/tomate.jpg'),                -- ID 7 (Sin alérgenos)
-    ('Aceite de oliva virgen extra', 'AOVE primera prensada en frío', 'https://ejemplo.com/img/aove.jpg');         -- ID 8 (Sin alérgenos)
+    ('Pan de hamburguesa brioche', 'Pan tierno de proveedor con sésamo', 'https://ejemplo.com/img/pan-brioche.jpg'),
+    ('Queso Cheddar', 'Queso cheddar curado en lonchas', 'https://ejemplo.com/img/cheddar.jpg'),
+    ('Salsa Pesto', 'Salsa de albahaca, piñones y queso parmesano', 'https://ejemplo.com/img/pesto.jpg'),
+    ('Salsa César', 'Salsa cremosa con anchoas, huevo, queso y mostaza', 'https://ejemplo.com/img/cesar.jpg'),
+    ('Salsa de Soja', 'Salsa de soja fermentada tradicional', 'https://ejemplo.com/img/soja.jpg'),
+    ('Gambas peladas', 'Gambas congeladas listas para plancha', 'https://ejemplo.com/img/gambas.jpg'),
+    ('Tomate natural', 'Tomate de huerta fresco en rodajas', 'https://ejemplo.com/img/tomate.jpg'),
+    ('Aceite de oliva virgen extra', 'AOVE primera prensada en frío', 'https://ejemplo.com/img/aove.jpg');
 
 INSERT INTO Tener_Alergenos (Ingrediente_Id, Alergeno_Id)
 VALUES
