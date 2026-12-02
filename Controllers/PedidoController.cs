@@ -125,7 +125,7 @@ namespace Mantel0API.Controllers
                     TipoEntidad = organizacion.TipoEntidad,
                     NumeroBeneficiarios = organizacion.NumeroBeneficiarios
                 },
-                Fecha_Hora = pedidoDtoIn.Fecha_Hora,
+                Fecha_Hora = DateTime.Now,
                 Estado = pedidoDtoIn.Estado
             };
 
