@@ -93,5 +93,70 @@ namespace Mantel0API.Controllers
             return Ok(pedidoDtoOut);
         }
 
+        [HttpPost]
+        public async Task<ActionResult<PedidoDtoOut>> CreatePedido([FromBody] PedidoDtoIn pedidoDtoIn)
+        {
+            bool existeOrganizacion = await _organizacionRepository.ExisteOrganizacionAsync(pedidoDtoIn.UsuarioOrganizacion_Id);
+
+            if (!existeOrganizacion)
+            {
+                return BadRequest($"Error: la organización con id {pedidoDtoIn.UsuarioOrganizacion_Id} no existe en nuestra base de datos.");
+            }
+
+            Organizacion organizacion = await _organizacionRepository.GetById(pedidoDtoIn.UsuarioOrganizacion_Id);
+            Pedido pedido = new Pedido
+            {
+                UsuarioOrganizacion = new Organizacion
+                {
+                    Id_Usuario = organizacion.Id_Usuario,
+                    Email = organizacion.Email,
+                    Password = organizacion.Password,
+                    Telefono = organizacion.Telefono,
+                    Fecha_Registro = organizacion.Fecha_Registro,
+                    Nombre_Comercial = organizacion.Nombre_Comercial,
+                    CIF = organizacion.CIF,
+                    Persona_Contacto = organizacion.Persona_Contacto,
+                    Direccion = organizacion.Direccion,
+                    Codigo_Postal = organizacion.Codigo_Postal,
+                    Ciudad = organizacion.Ciudad,
+                    Provincia = organizacion.Provincia,
+                    Rol = organizacion.Rol,
+                    NumeroRegistroAsociaciones = organizacion.NumeroRegistroAsociaciones,
+                    TipoEntidad = organizacion.TipoEntidad,
+                    NumeroBeneficiarios = organizacion.NumeroBeneficiarios
+                },
+                Fecha_Hora = pedidoDtoIn.Fecha_Hora,
+                Estado = pedidoDtoIn.Estado
+            };
+
+            int idPedido = await _pedidoRepository.AddAsync(pedido);
+
+            PedidoDtoOut pedidoDtoOut = new PedidoDtoOut
+            {
+                Id_Pedido = idPedido,
+                UsuarioOrganizacion = new OrganizacionDtoOut
+                {
+                    Id_Usuario = pedido.UsuarioOrganizacion.Id_Usuario,
+                    Email = pedido.UsuarioOrganizacion.Email,
+                    Telefono = pedido.UsuarioOrganizacion.Telefono,
+                    Nombre_Comercial = pedido.UsuarioOrganizacion.Nombre_Comercial,
+                    CIF = pedido.UsuarioOrganizacion.CIF,
+                    Persona_Contacto = pedido.UsuarioOrganizacion.Persona_Contacto,
+                    Direccion = pedido.UsuarioOrganizacion.Direccion,
+                    Codigo_Postal = pedido.UsuarioOrganizacion.Codigo_Postal,
+                    Ciudad = pedido.UsuarioOrganizacion.Ciudad,
+                    Provincia = pedido.UsuarioOrganizacion.Provincia,
+                    RolEnum = pedido.UsuarioOrganizacion.Rol,
+                    NumeroRegistroAsociaciones = pedido.UsuarioOrganizacion.NumeroRegistroAsociaciones,
+                    TipoEntidadEnum = pedido.UsuarioOrganizacion.TipoEntidad,
+                    NumeroBeneficiarios = pedido.UsuarioOrganizacion.NumeroBeneficiarios
+                },
+                Fecha_Hora = pedido.Fecha_Hora,
+                EstadoPedidoEnum = pedido.Estado
+            };
+            
+            return CreatedAtAction(nameof(GetPedido), new { id = idPedido }, pedidoDtoOut);
+        }
+
     }
 }
