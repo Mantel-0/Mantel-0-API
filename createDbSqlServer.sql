@@ -191,7 +191,7 @@ INSERT INTO Hosteleria (
 )
 VALUES 
 (3, 'Restaurante', '12:00', '23:30', 41.6561, -0.8773),
-(4, 'Bistró', '13:00', '00:00', 40.4168, -3.7038);
+(4, 'Restaurante', '13:00', '00:00', 40.4168, -3.7038);
 
 INSERT INTO Plato (
     UsuarioHosteleria_Id, Nombre, Descripcion, Imagen, 

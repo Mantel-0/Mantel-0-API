@@ -203,7 +203,24 @@ public class PlatoRepository : IPlatoRepository
                 command.Parameters.AddWithValue("@Fecha_Limite", plato.Fecha_Limite);
                 command.Parameters.AddWithValue("@Estado", plato.Estado.ToString());
 
-                return (int)(await command.ExecuteScalarAsync() ?? 0);
+                var newPlatoId = Convert.ToInt32(await command.ExecuteScalarAsync());
+
+                foreach (Ingrediente ingrediente in plato.Ingredientes)
+                {
+                    string queryIngredientes = @"Insert into Tener_Ingredientes
+                                                (Plato_Id, Ingrediente_Id)
+                                                values
+                                                (@Plato_Id, @Ingrediente_Id)";
+
+                    using (var commandIngrediente = new SqlCommand(queryIngredientes, connection))
+                    {
+                        commandIngrediente.Parameters.AddWithValue("@Plato_Id", newPlatoId);
+                        commandIngrediente.Parameters.AddWithValue("@Ingrediente_Id", ingrediente.Id);
+                        await  commandIngrediente.ExecuteNonQueryAsync();
+                    }
+                }
+
+                return newPlatoId;
             }
         }
     }
