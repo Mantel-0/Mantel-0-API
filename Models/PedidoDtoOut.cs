@@ -1,0 +1,22 @@
+using System.Text.Json.Serialization;
+using Mantel0API.Enums;
+
+namespace Mantel0API.Models;
+
+public class PedidoDtoOut 
+{
+    public int Id { get; set; }
+    public OrganizacionDtoOut UsuarioOrganizacion { get; set; }
+    public DateTime Fecha_Hora { get; set; }
+    [JsonIgnore]
+    public EstadoPedidoEnum EstadoPedidoEnum { get; set; }
+    public string EstadoPedidoString => EstadoPedidoEnum == EstadoPedidoEnum.Recibido
+    ? "Recibido"
+    : EstadoPedidoEnum == EstadoPedidoEnum.Pendiente
+    ? "Pendiente"
+    : EstadoPedidoEnum == EstadoPedidoEnum.EnCurso
+    ? "En curso"
+    : EstadoPedidoEnum == EstadoPedidoEnum.Preparado
+    ? "Preparado"
+    : "Enviado";
+}
