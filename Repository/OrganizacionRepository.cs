@@ -284,4 +284,24 @@ public class OrganizacionRepository : IOrganizacionRepository
             }
         }
     }
+
+    public async Task<bool> ExisteOrganizacionAsync(int idUsuario)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"SELECT COUNT(*)
+                            FROM Organizacion
+                            WHERE Id_Usuario = @Id_Usuario";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id_Usuario", idUsuario);
+
+                int result = Convert.ToInt32(await command.ExecuteScalarAsync());
+                return result > 0;
+            }
+        }
+    }
 }
