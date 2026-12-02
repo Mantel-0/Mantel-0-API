@@ -78,7 +78,20 @@ namespace Mantel0API.Controllers
                 Cantidad_Inicial = plato.Cantidad_Inicial,
                 Cantidad_Stock = plato.Cantidad_Stock,
                 Fecha_Limite = plato.Fecha_Limite,
-                EstadoEnum = plato.Estado
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    Id = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        Id = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
             };
 
             return Ok(platoDtoOut);
