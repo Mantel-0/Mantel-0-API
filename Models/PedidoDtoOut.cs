@@ -5,7 +5,7 @@ namespace Mantel0API.Models;
 
 public class PedidoDtoOut 
 {
-    public int Id { get; set; }
+    public int Id_Pedido { get; set; }
     public OrganizacionDtoOut UsuarioOrganizacion { get; set; }
     public DateTime Fecha_Hora { get; set; }
     [JsonIgnore]
