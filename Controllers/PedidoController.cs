@@ -24,13 +24,14 @@ namespace Mantel0API.Controllers
         {
             IEnumerable<Pedido> pedidos = await _pedidoRepository.GetAllAsync();
 
-            IEnumerable<PedidoDtoOut> pedidsoDtoOuts = pedidos.Select(pedido => new PedidoDtoOut
+            IEnumerable<PedidoDtoOut> pedidosDtoOuts = pedidos.Select(pedido => new PedidoDtoOut
             {
                 Id_Pedido = pedido.Id_Pedido,
                 UsuarioOrganizacion = new OrganizacionDtoOut
                 {
                     Id_Usuario = pedido.UsuarioOrganizacion.Id_Usuario,
                     Email = pedido.UsuarioOrganizacion.Email,
+                    Telefono = pedido.UsuarioOrganizacion.Telefono,
                     Nombre_Comercial = pedido.UsuarioOrganizacion.Nombre_Comercial,
                     CIF = pedido.UsuarioOrganizacion.CIF,
                     Persona_Contacto = pedido.UsuarioOrganizacion.Persona_Contacto,
@@ -47,7 +48,7 @@ namespace Mantel0API.Controllers
                 EstadoPedidoEnum = pedido.Estado
             });
 
-            return Ok(pedidsoDtoOuts);
+            return Ok(pedidosDtoOuts);
         }
 
         [HttpGet("{id:int}")]
@@ -72,6 +73,7 @@ namespace Mantel0API.Controllers
                 {
                     Id_Usuario = pedido.UsuarioOrganizacion.Id_Usuario,
                     Email = pedido.UsuarioOrganizacion.Email,
+                    Telefono = pedido.UsuarioOrganizacion.Telefono,
                     Nombre_Comercial = pedido.UsuarioOrganizacion.Nombre_Comercial,
                     CIF = pedido.UsuarioOrganizacion.CIF,
                     Persona_Contacto = pedido.UsuarioOrganizacion.Persona_Contacto,

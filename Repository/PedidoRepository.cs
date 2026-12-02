@@ -1,7 +1,6 @@
 using Mantel0API.Models;
 using Mantel0API.Enums;
 using Microsoft.Data.SqlClient;
-using System.ComponentModel;
 
 namespace Mantel0API.Repository;
 
@@ -17,6 +16,7 @@ public class PedidoRepository : IPedidoRepository
     public async Task<IEnumerable<Pedido>> GetAllAsync()
     {
         var listaPedidos = new List<Pedido>();
+
         using (var connection = new SqlConnection(_connectionString))
         {
             await connection.OpenAsync();
@@ -25,10 +25,10 @@ public class PedidoRepository : IPedidoRepository
                             u.Id_Usuario, u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, 
                             o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios
                             FROM Pedido p
-                            LEFT JOIN Organizacion o 
-                                ON p.UsuarioOrganizacion_Id = o.Id_Organizacion
+                            INNER JOIN Organizacion o 
+                                ON p.UsuarioOrganizacion_Id = o.Id_Usuario
                             INNER JOIN Usuario u 
-                                ON o.Usuario_Id = u.Id_Usuario";
+                                ON o.Id_Usuario = u.Id_Usuario";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -60,8 +60,7 @@ public class PedidoRepository : IPedidoRepository
                             },
                             Fecha_Hora = Convert.ToDateTime(reader["Fecha_Hora"]),
                             Estado = Enum.Parse<EstadoPedidoEnum>(Convert.ToString(reader["Estado"]))
-                        }
-                    ;
+                        };
 
                     listaPedidos.Add(pedido);
                 }
@@ -84,10 +83,10 @@ public class PedidoRepository : IPedidoRepository
                             u.Id_Usuario, u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, 
                             o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios
                             FROM Pedido p
-                            LEFT JOIN Organizacion o 
-                                ON p.UsuarioOrganizacion_Id = o.Id_Organizacion
+                            INNER JOIN Organizacion o 
+                                ON p.UsuarioOrganizacion_Id = o.Id_Usuario
                             INNER JOIN Usuario u 
-                                ON o.Usuario_Id = u.Id_Usuario
+                                ON o.Id_Usuario = u.Id_Usuario
                             WHERE p.Id_Pedido = @Id";
 
             using (var command = new SqlCommand(query, connection))
@@ -173,7 +172,7 @@ public class PedidoRepository : IPedidoRepository
                     command.Parameters.AddWithValue("@Id_Pedido", pedido.Id_Pedido);
                     command.Parameters.AddWithValue("@UsuarioOrganizacion_Id", pedido.UsuarioOrganizacion.Id_Usuario);
                     command.Parameters.AddWithValue("@Fecha_Hora", pedido.Fecha_Hora);
-                    command.Parameters.AddWithValue("@Estado", pedido.Estado);
+                    command.Parameters.AddWithValue("@Estado", pedido.Estado.ToString());
 
                     await command.ExecuteNonQueryAsync();
                 }
