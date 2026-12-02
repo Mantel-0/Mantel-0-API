@@ -105,3 +105,25 @@ INSERT INTO Organizacion (
 VALUES 
 (1, 'ASOC-AR-2010-0045', 'Asociacion', 1200),
 (2, 'ASOC-MD-2015-0892', 'Fundacion', 350);
+
+
+CREATE TABLE Pedido (
+    Id_Pedido INT IDENTITY(1,1) PRIMARY KEY,
+    UsuarioOrganizacion_Id INT NOT NULL,
+    Fecha_Hora DATETIME NOT NULL DEFAULT GETDATE(),
+    Estado NVARCHAR(30) NOT NULL,
+
+    CONSTRAINT FK_Pedido_Organizacion
+    FOREIGN KEY (UsuarioOrganizacion_Id)
+    REFERENCES Organizacion(Id_Usuario)
+);
+
+INSERT INTO Pedido (
+    UsuarioOrganizacion_Id, Fecha_Hora, Estado
+)
+VALUES
+(1, '2026-12-01 10:30:00', 'Recibido'),
+(2, '2026-12-01 12:15:00', 'Pendiente'),
+(3, '2026-12-02 09:00:00', 'EnCurso'),
+(4, '2026-12-02 11:45:00', 'Preparado'),
+(1, '2026-12-02 16:20:00', 'Enviado');
