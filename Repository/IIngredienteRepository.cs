@@ -6,7 +6,7 @@ public interface IIngredienteRepository
 {
     Task<IEnumerable<Ingrediente>> GetAll();
     Task<Ingrediente> GetById(int id);
-    Task<int> Add(IngredienteDtoIn ingrediente);
-    Task Update(int id, IngredienteDtoIn ingrediente);
+    Task<int> Add(Ingrediente ingrediente);
+    Task Update(Ingrediente ingrediente);
     Task Delete(int id);
 }

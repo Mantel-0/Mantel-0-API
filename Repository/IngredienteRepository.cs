@@ -120,7 +120,7 @@ public class IngredienteRepository : IIngredienteRepository
         return ingrediente;
     }
 
-    public async Task<int> Add(IngredienteDtoIn ingrediente)
+    public async Task<int> Add(Ingrediente ingrediente)
     {
         using (var connection = new SqlConnection(_connectionString))
         {
@@ -138,7 +138,7 @@ public class IngredienteRepository : IIngredienteRepository
 
                 var newIngredienteId = Convert.ToInt32(await command.ExecuteScalarAsync());
 
-                foreach (int idAlergeno in ingrediente.Alergenos)
+                foreach (Alergeno alergeno in ingrediente.Alergenos)
                 {
                     string queryAlergeno = @"Insert into Tener_Alergenos 
                                             (Ingrediente_Id, Alergeno_Id)
@@ -148,7 +148,7 @@ public class IngredienteRepository : IIngredienteRepository
                     using (var commandAlergeno = new SqlCommand(queryAlergeno, connection))
                     {
                         commandAlergeno.Parameters.AddWithValue("@Ingrediente_Id", newIngredienteId);
-                        commandAlergeno.Parameters.AddWithValue("@Alergeno_Id", idAlergeno);
+                        commandAlergeno.Parameters.AddWithValue("@Alergeno_Id", alergeno.Id);
                         await commandAlergeno.ExecuteNonQueryAsync();
                     }
                 }
@@ -158,7 +158,7 @@ public class IngredienteRepository : IIngredienteRepository
         }
     }
 
-    public async Task Update(int id, IngredienteDtoIn ingrediente)
+    public async Task Update(Ingrediente ingrediente)
     {
         try
         {
@@ -174,7 +174,7 @@ public class IngredienteRepository : IIngredienteRepository
 
                 using (var command = new SqlCommand(queryIngrediente, connection))
                 {
-                    command.Parameters.AddWithValue("@Id", id);
+                    command.Parameters.AddWithValue("@Id", ingrediente.Id);
                     command.Parameters.AddWithValue("@Nombre", ingrediente.Nombre);
                     command.Parameters.AddWithValue("@Descripcion", ingrediente.Descripcion);
                     command.Parameters.AddWithValue("@Imagen", ingrediente.Imagen);
@@ -187,11 +187,11 @@ public class IngredienteRepository : IIngredienteRepository
 
                 using (var commandDelete = new SqlCommand(queryDeleteAlergenos, connection))
                 {
-                    commandDelete.Parameters.AddWithValue("@Id_Ingrediente", id);
+                    commandDelete.Parameters.AddWithValue("@Id_Ingrediente", ingrediente.Id);
                     await commandDelete.ExecuteNonQueryAsync();
                 }
 
-                foreach (int idAlergeno in ingrediente.Alergenos)
+                foreach (Alergeno alergeno in ingrediente.Alergenos)
                 {
                     string queryAlergeno = @"Insert into Tener_Alergenos
                                             (Ingrediente_Id, Alergeno_Id)
@@ -200,8 +200,8 @@ public class IngredienteRepository : IIngredienteRepository
 
                     using (var commandAlergeno = new SqlCommand(queryAlergeno, connection))
                     {
-                        commandAlergeno.Parameters.AddWithValue("@Ingrediente_Id", id);
-                        commandAlergeno.Parameters.AddWithValue("@Alergeno_Id", idAlergeno);
+                        commandAlergeno.Parameters.AddWithValue("@Ingrediente_Id", ingrediente.Id);
+                        commandAlergeno.Parameters.AddWithValue("@Alergeno_Id", alergeno.Id);
                         await commandAlergeno.ExecuteNonQueryAsync();
                     }
                 }

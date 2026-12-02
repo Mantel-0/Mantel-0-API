@@ -68,7 +68,18 @@ namespace Mantel0API.Controllers
         [HttpPost]
         public async Task<ActionResult<IngredienteDtoOut>> CreateIngrediente(IngredienteDtoIn ingredienteDtoIn)
         {
-            int idIngrediente = await _repository.Add(ingredienteDtoIn);
+            Ingrediente nuevoIngrediente = new Ingrediente
+            {
+                Nombre = ingredienteDtoIn.Nombre,
+                Descripcion = ingredienteDtoIn.Descripcion,
+                Imagen = ingredienteDtoIn.Imagen,
+                Alergenos = ingredienteDtoIn.Alergenos.Select(idAlergeno => new Alergeno
+                {
+                    Id = idAlergeno
+                }).ToList()
+            };
+
+            int idIngrediente = await _repository.Add(nuevoIngrediente);
 
             Ingrediente ingrediente = await _repository.GetById(idIngrediente);
 
@@ -98,7 +109,19 @@ namespace Mantel0API.Controllers
                 return NotFound($"Error: No se encuentra el ingrediente con id {id}");
             }
 
-            await _repository.Update(id, updateIngrediente);
+            ingrediente = new Ingrediente()
+            {
+                Id = id,
+                Nombre = updateIngrediente.Nombre,
+                Descripcion = updateIngrediente.Descripcion,
+                Imagen = updateIngrediente.Imagen,
+                Alergenos = updateIngrediente.Alergenos.Select(idAlergeno => new Alergeno
+                {
+                    Id = idAlergeno
+                }).ToList()
+            };
+
+            await _repository.Update(ingrediente);
             return NoContent();
         }
 
