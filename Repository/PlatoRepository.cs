@@ -246,7 +246,7 @@ public class PlatoRepository : IPlatoRepository
 
                 using (var command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@Id_Plato", plato.Id_Plato);
+                    command.Parameters.AddWithValue("@Id_Plato", id);
                     command.Parameters.AddWithValue("@UsuarioHosteleria_Id", plato.UsuarioHosteleria_Id);
                     command.Parameters.AddWithValue("@Nombre", plato.Nombre);
                     command.Parameters.AddWithValue("@Descripcion", plato.Descripcion);
@@ -257,6 +257,28 @@ public class PlatoRepository : IPlatoRepository
                     command.Parameters.AddWithValue("@Estado", plato.Estado.ToString());
 
                     await command.ExecuteNonQueryAsync();
+                }
+
+                string queryDeleteIngredientes = @"Delete from Tener_Ingredientes
+                                                    where Plato_Id = @Plato_Id";
+                
+                using (var commandDelete = new SqlCommand(queryDeleteIngredientes, connection)){
+                    commandDelete.Parameters.AddWithValue("@Plato_Id", id);
+                    await commandDelete.ExecuteNonQueryAsync();
+                }
+
+                foreach (Ingrediente ingrediente in plato.Ingredientes)
+                {
+                    string queryIngrediente = @"Insert into Tener_Ingredientes
+                                                (Plato_Id, Ingrediente_Id)
+                                                Values (@Plato_Id, @Ingrediente_Id)";
+                    
+                    using (var commandIngrediente = new SqlCommand(queryIngrediente, connection))
+                    {
+                        commandIngrediente.Parameters.AddWithValue("@Plato_Id", id);
+                        commandIngrediente.Parameters.AddWithValue("@Ingrediente_Id", ingrediente.Id);
+                        await commandIngrediente.ExecuteNonQueryAsync();
+                    }
                 }
             }
         }

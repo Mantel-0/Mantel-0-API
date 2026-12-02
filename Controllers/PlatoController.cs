@@ -193,6 +193,10 @@ namespace Mantel0API.Controllers
             existingPlato.Descripcion = platoDtoIn.Descripcion;
             existingPlato.Imagen = platoDtoIn.Imagen;
             existingPlato.Cantidad_Inicial = platoDtoIn.Cantidad_Inicial;
+            existingPlato.Ingredientes = platoDtoIn.Ingredientes.Select(idIngrediente => new Ingrediente
+            {
+                Id = idIngrediente
+            }).ToList();
 
             if (platoDtoIn.Estado == EstadoEnum.Disponible && existingPlato.Estado != EstadoEnum.Disponible)
             {
