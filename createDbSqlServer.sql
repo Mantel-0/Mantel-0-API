@@ -52,20 +52,6 @@ CREATE TABLE alergeno(
     Descripcion NVARCHAR(MAX)
 );
 
-CREATE TABLE Plato(
-    Id_Plato INT IDENTITY(1, 1) PRIMARY KEY,
-    UsuarioHosteleria_Id INT,
-    Nombre NVARCHAR(50) NOT NULL,
-    Descripcion NVARCHAR(MAX),
-    Imagen NVARCHAR(MAX) NOT NULL,
-    Cantidad_Inicial INT NOT NULL,
-    Cantidad_Stock INT,
-    Fecha_Limite DATE NOT NULL DEFAULT GETDATE(),
-    Estado NVARCHAR(30) DEFAULT 'Disponible',
-
-    CONSTRAINT FK_Hosteleria_Plato FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Hosteleria(Id_Usuario) ON DELETE CASCADE
-);
-
 CREATE TABLE Ingrediente (
     Id_Ingrediente INT IDENTITY(1,1) PRIMARY KEY,
     Nombre NVARCHAR(100) NOT NULL,
@@ -87,6 +73,20 @@ CREATE TABLE Tener_Alergenos(
         ON DELETE CASCADE
 );
 
+CREATE TABLE Plato(
+    Id_Plato INT IDENTITY(1, 1) PRIMARY KEY,
+    UsuarioHosteleria_Id INT,
+    Nombre NVARCHAR(50) NOT NULL,
+    Descripcion NVARCHAR(MAX),
+    Imagen NVARCHAR(MAX) NOT NULL,
+    Cantidad_Inicial INT NOT NULL,
+    Cantidad_Stock INT,
+    Fecha_Limite DATE NOT NULL DEFAULT GETDATE(),
+    Estado NVARCHAR(30) DEFAULT 'Disponible',
+
+    CONSTRAINT FK_Hosteleria_Plato FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Hosteleria(Id_Usuario) ON DELETE CASCADE
+);
+
 CREATE TABLE Tener_Ingredientes(
     Id_TenerIngredientes INT IDENTITY(1,1) PRIMARY KEY,
     Plato_Id INT NOT NULL,
@@ -100,6 +100,59 @@ CREATE TABLE Tener_Ingredientes(
         FOREIGN KEY (Ingrediente_Id) REFERENCES Ingrediente(Id_Ingrediente)
         ON DELETE CASCADE
 );
+
+CREATE TABLE Pedido (
+    Id_Pedido INT IDENTITY(1,1) PRIMARY KEY,
+    UsuarioOrganizacion_Id INT NOT NULL,
+    Fecha_Hora DATETIME NOT NULL DEFAULT GETDATE(),
+    Estado NVARCHAR(30) NOT NULL,
+
+    CONSTRAINT FK_Pedido_Organizacion
+    FOREIGN KEY (UsuarioOrganizacion_Id)
+    REFERENCES Organizacion(Id_Usuario)
+);
+
+--INSERTAR VALORES EN LAS TABLAS
+
+INSERT INTO Usuario (
+    Email, Contrasenia, Telefono, Nombre_Comercial, CIF, 
+    Persona_Contacto, Direccion, Codigo_Postal, Ciudad, Provincia, Rol
+)
+VALUES 
+(
+    'contacto@bancoalimentoszgz.org', 'Banco2026!', '976123456', 
+    'Banco de Alimentos de Zaragoza', 'G50123456', 'María López García', 
+    'Calle Mercazaragoza, 14', '50014', 'Zaragoza', 'Zaragoza', 'Organizacion'
+),
+(
+    'info@comedorsanantonio.es', 'Comedor#26', '914567890', 
+    'Comedor Social San Antonio', 'G28987654', 'Carlos Martínez Ruiz', 
+    'Calle de la Solidaridad, 8', '28005', 'Madrid', 'Madrid', 'Organizacion'
+),
+(
+    'hola@tabernaelpilar.es', 'Pilar2026!', '976987654', 
+    'Taberna El Pilar', 'B50987654', 'Javier Gómez Sanz', 
+    'Calle Alfonso I, 22', '50003', 'Zaragoza', 'Zaragoza', 'Hosteleria'
+),
+(
+    'reservas@bistrosol.es', 'Bistro#26', '915432109', 
+    'Bistró del Sol', 'B28123456', 'Laura Fernández Díaz', 
+    'Calle Mayor, 45', '28013', 'Madrid', 'Madrid', 'Hosteleria'
+);
+
+INSERT INTO Hosteleria (
+    Id_Usuario, Tipo_Establecimiento, Horario_Apertura, Horario_Cierre, Latitud, Longitud
+)
+VALUES 
+(3, 'Restaurante', '12:00', '23:30', 41.6561, -0.8773),
+(4, 'Restaurante', '13:00', '00:00', 40.4168, -3.7038);
+
+INSERT INTO Organizacion (
+    Id_Usuario, Numero_Registro_Asociaciones, Tipo_Entidad, Numero_Beneficiarios
+)
+VALUES 
+(1, 'ASOC-AR-2010-0045', 'Asociacion', 1200),
+(2, 'ASOC-MD-2015-0892', 'Fundacion', 350);
 
 INSERT INTO alergeno (Nombre, Descripcion)
 VALUES
@@ -118,50 +171,6 @@ VALUES
     ('Altramuces', 'Altramuces y productos a base de altramuces, utilizados en harinas, panes y productos horneados.'),
     ('Moluscos', 'Moluscos y productos a base de moluscos como mejillones, almejas, calamares, pulpo, ostras o caracoles.');
 
-INSERT INTO Usuario (
-    Email, Contrasenia, Telefono, Nombre_Comercial, CIF, 
-    Persona_Contacto, Direccion, Codigo_Postal, Ciudad, Provincia, Rol
-)
-VALUES 
-(
-    'contacto@bancoalimentoszgz.org', 'Banco2026!', '976123456', 
-    'Banco de Alimentos de Zaragoza', 'G50123456', 'María López García', 
-    'Calle Mercazaragoza, 14', '50014', 'Zaragoza', 'Zaragoza', 'Organizacion'
-),
-(
-    'info@comedorsanantonio.es', 'Comedor#26', '914567890', 
-    'Comedor Social San Antonio', 'G28987654', 'Carlos Martínez Ruiz', 
-    'Calle de la Solidaridad, 8', '28005', 'Madrid', 'Madrid', 'Organizacion'
-);
-
-INSERT INTO Organizacion (
-    Id_Usuario, Numero_Registro_Asociaciones, Tipo_Entidad, Numero_Beneficiarios
-)
-VALUES 
-(1, 'ASOC-AR-2010-0045', 'Asociacion', 1200),
-(2, 'ASOC-MD-2015-0892', 'Fundacion', 350);
-
-
-CREATE TABLE Pedido (
-    Id_Pedido INT IDENTITY(1,1) PRIMARY KEY,
-    UsuarioOrganizacion_Id INT NOT NULL,
-    Fecha_Hora DATETIME NOT NULL DEFAULT GETDATE(),
-    Estado NVARCHAR(30) NOT NULL,
-
-    CONSTRAINT FK_Pedido_Organizacion
-    FOREIGN KEY (UsuarioOrganizacion_Id)
-    REFERENCES Organizacion(Id_Usuario)
-);
-
-INSERT INTO Pedido (
-    UsuarioOrganizacion_Id, Fecha_Hora, Estado
-)
-VALUES
-(1, '2026-12-01 10:30:00', 'Recibido'),
-(2, '2026-12-01 12:15:00', 'EnCurso'),
-(3, '2026-12-02 09:00:00', 'EnCurso'),
-(4, '2026-12-02 11:45:00', 'Preparado'),
-(1, '2026-12-02 16:20:00', 'Enviado');
 INSERT INTO Ingrediente (Nombre, Descripcion, Imagen)
 VALUES
     ('Pan de hamburguesa brioche', 'Pan tierno de proveedor con sésamo', 'https://ejemplo.com/img/pan-brioche.jpg'),
@@ -190,29 +199,6 @@ VALUES
     (5, 6),
     (6, 2),
     (6, 12);
-
-INSERT INTO Usuario (
-    Email, Contrasenia, Telefono, Nombre_Comercial, CIF, 
-    Persona_Contacto, Direccion, Codigo_Postal, Ciudad, Provincia, Rol
-)
-VALUES 
-(
-    'hola@tabernaelpilar.es', 'Pilar2026!', '976987654', 
-    'Taberna El Pilar', 'B50987654', 'Javier Gómez Sanz', 
-    'Calle Alfonso I, 22', '50003', 'Zaragoza', 'Zaragoza', 'Hosteleria'
-),
-(
-    'reservas@bistrosol.es', 'Bistro#26', '915432109', 
-    'Bistró del Sol', 'B28123456', 'Laura Fernández Díaz', 
-    'Calle Mayor, 45', '28013', 'Madrid', 'Madrid', 'Hosteleria'
-);
-
-INSERT INTO Hosteleria (
-    Id_Usuario, Tipo_Establecimiento, Horario_Apertura, Horario_Cierre, Latitud, Longitud
-)
-VALUES 
-(3, 'Restaurante', '12:00', '23:30', 41.6561, -0.8773),
-(4, 'Restaurante', '13:00', '00:00', 40.4168, -3.7038);
 
 INSERT INTO Plato (
     UsuarioHosteleria_Id, Nombre, Descripcion, Imagen, 
@@ -268,3 +254,13 @@ VALUES
     (5, 2),
     (5, 3),
     (5, 7);
+
+INSERT INTO Pedido (
+    UsuarioOrganizacion_Id, Fecha_Hora, Estado
+)
+VALUES
+(1, '2026-12-01 10:30:00', 'Recibido'),
+(2, '2026-12-01 12:15:00', 'EnCurso'),
+(3, '2026-12-02 09:00:00', 'EnCurso'),
+(4, '2026-12-02 11:45:00', 'Preparado'),
+(1, '2026-12-02 16:20:00', 'Enviado');

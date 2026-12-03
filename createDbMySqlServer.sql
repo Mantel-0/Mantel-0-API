@@ -1,5 +1,0 @@
-CREATE DATABASE Mantel0;
-
-SHOW DATABASES;
-
-USE Mantel0;
