@@ -34,7 +34,20 @@ namespace Mantel0API.Controllers
                 Cantidad_Inicial = plato.Cantidad_Inicial,
                 Cantidad_Stock = plato.Cantidad_Stock,
                 Fecha_Limite = plato.Fecha_Limite,
-                EstadoEnum = plato.Estado
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    Id = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        Id = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
             });
 
             return Ok(platosDtoOut);
@@ -65,7 +78,20 @@ namespace Mantel0API.Controllers
                 Cantidad_Inicial = plato.Cantidad_Inicial,
                 Cantidad_Stock = plato.Cantidad_Stock,
                 Fecha_Limite = plato.Fecha_Limite,
-                EstadoEnum = plato.Estado
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    Id = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        Id = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
             };
 
             return Ok(platoDtoOut);
@@ -100,22 +126,41 @@ namespace Mantel0API.Controllers
                 Cantidad_Inicial = platoDtoIn.Cantidad_Inicial,
                 Cantidad_Stock = platoDtoIn.Cantidad_Inicial,
                 Fecha_Limite = fechaActual,
-                Estado = platoDtoIn.Estado
+                Estado = platoDtoIn.Estado,
+                Ingredientes = platoDtoIn.Ingredientes.Select(ingrediente => new Ingrediente
+                {
+                    Id = ingrediente
+                }).ToList()
             };
 
             int idPlato = await _platoRepository.AddAsync(plato);
 
+            Plato platoCreado = await _platoRepository.GetByIdAsync(idPlato);
+
             PlatoDtoOut platoDtoOut = new PlatoDtoOut
             {
                 Id_Plato = idPlato,
-                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
-                Nombre = plato.Nombre,
-                Descripcion = plato.Descripcion,
-                Imagen = plato.Imagen,
-                Cantidad_Inicial = plato.Cantidad_Inicial,
-                Cantidad_Stock = plato.Cantidad_Stock,
-                Fecha_Limite = plato.Fecha_Limite,
-                EstadoEnum = plato.Estado
+                UsuarioHosteleria_Id = platoCreado.UsuarioHosteleria_Id,
+                Nombre = platoCreado.Nombre,
+                Descripcion = platoCreado.Descripcion,
+                Imagen = platoCreado.Imagen,
+                Cantidad_Inicial = platoCreado.Cantidad_Inicial,
+                Cantidad_Stock = platoCreado.Cantidad_Stock,
+                Fecha_Limite = platoCreado.Fecha_Limite,
+                EstadoEnum = platoCreado.Estado,
+                Ingredientes = platoCreado.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    Id = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        Id = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
             };
 
             return CreatedAtAction(nameof(GetPlato), new { id = idPlato }, platoDtoOut);
@@ -148,6 +193,10 @@ namespace Mantel0API.Controllers
             existingPlato.Descripcion = platoDtoIn.Descripcion;
             existingPlato.Imagen = platoDtoIn.Imagen;
             existingPlato.Cantidad_Inicial = platoDtoIn.Cantidad_Inicial;
+            existingPlato.Ingredientes = platoDtoIn.Ingredientes.Select(idIngrediente => new Ingrediente
+            {
+                Id = idIngrediente
+            }).ToList();
 
             if (platoDtoIn.Estado == EstadoEnum.Disponible && existingPlato.Estado != EstadoEnum.Disponible)
             {
@@ -162,7 +211,7 @@ namespace Mantel0API.Controllers
             existingPlato.Fecha_Limite = existingPlato.Fecha_Limite;
             existingPlato.Estado = platoDtoIn.Estado;
 
-            await _platoRepository.UpdateAsync(existingPlato);
+            await _platoRepository.UpdateAsync(id, existingPlato);
 
             return NoContent();
         }

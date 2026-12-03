@@ -22,8 +22,15 @@ public class PlatoRepository : IPlatoRepository
             await connection.OpenAsync();
 
             string query = @"SELECT p.Id_Plato, p.UsuarioHosteleria_Id, p.Nombre, p.Descripcion, 
-                            p.Imagen, p.Cantidad_Inicial, p.Cantidad_Stock, p.Fecha_Limite, p.Estado
-                        FROM Plato p";
+                            p.Imagen, p.Cantidad_Inicial, p.Cantidad_Stock, p.Fecha_Limite, p.Estado,
+                            i.Id_Ingrediente as IngredienteId, i.Nombre as IngredienteNombre, i.Descripcion as IngredienteDescripcion,
+                            i.Imagen as IngredienteImagen,
+                            a.Id_Alergeno as AlergenoId, a.Nombre as AlergenoNombre, a.Descripcion as AlergenoDescripcion
+                        FROM Plato p
+                        LEFT JOIN Tener_Ingredientes ti ON p.Id_Plato = ti.Plato_Id
+                        LEFT JOIN Ingrediente i ON ti.Ingrediente_Id = i.Id_Ingrediente
+                        LEFT JOIN Tener_Alergenos ta ON i.Id_Ingrediente = ta.Ingrediente_Id
+                        LEFT JOIN Alergeno a on ta.Alergeno_Id = a.Id_Alergeno";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -31,20 +38,58 @@ public class PlatoRepository : IPlatoRepository
                 {
                     while (await reader.ReadAsync())
                     {
-                        var plato = new Plato
-                        {
-                            Id_Plato = Convert.ToInt32(reader["Id_Plato"]),
-                            UsuarioHosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
-                            Nombre = Convert.ToString(reader["Nombre"]) ?? "Null",
-                            Descripcion = Convert.ToString(reader["Descripcion"]) ?? "Null",
-                            Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
-                            Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
-                            Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
-                            Fecha_Limite = DateOnly.FromDateTime(Convert.ToDateTime(reader["Fecha_Limite"])),
-                            Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
-                        };
+                        int idPlato = Convert.ToInt32(reader["Id_Plato"]);
 
-                        listaPlatos.Add(plato);
+                        Plato plato = listaPlatos.FirstOrDefault(p => p.Id_Plato == idPlato);
+
+                        if (plato == null)
+                        {
+                            plato = new Plato
+                            {
+                                Id_Plato = Convert.ToInt32(reader["Id_Plato"]),
+                                UsuarioHosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
+                                Nombre = Convert.ToString(reader["Nombre"]) ?? "Null",
+                                Descripcion = Convert.ToString(reader["Descripcion"]) ?? "Null",
+                                Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
+                                Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
+                                Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
+                                Fecha_Limite = DateOnly.FromDateTime(Convert.ToDateTime(reader["Fecha_Limite"])),
+                                Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
+                            };
+
+                            listaPlatos.Add(plato);
+                        }
+
+                        if (reader["IngredienteId"] != DBNull.Value)
+                        {
+                            int idIngrediente = Convert.ToInt32(reader["IngredienteId"]);
+                            Ingrediente ingrediente = plato.Ingredientes.FirstOrDefault(i => i.Id == idIngrediente);
+
+                            if (ingrediente == null)
+                            {
+                                ingrediente = new Ingrediente
+                                {
+                                    Id = Convert.ToInt32(reader["IngredienteId"]),
+                                    Nombre = Convert.ToString(reader["IngredienteNombre"]),
+                                    Descripcion = Convert.ToString(reader["IngredienteDescripcion"]),
+                                    Imagen = Convert.ToString(reader["IngredienteImagen"])
+                                };
+
+                                plato.Ingredientes.Add(ingrediente);
+                            }
+
+                            if (reader["AlergenoId"] != DBNull.Value)
+                            {
+                                var alergeno = new Alergeno
+                                {
+                                    Id = Convert.ToInt32(reader["AlergenoId"]),
+                                    Nombre = Convert.ToString(reader["AlergenoNombre"]),
+                                    Descripcion = Convert.ToString(reader["AlergenoDescripcion"]),
+                                };
+
+                                ingrediente.Alergenos.Add(alergeno);
+                            }
+                        }
                     }
                 }
             }
@@ -62,8 +107,15 @@ public class PlatoRepository : IPlatoRepository
             await connection.OpenAsync();
 
             string query = @"SELECT p.Id_Plato, p.UsuarioHosteleria_Id, p.Nombre, p.Descripcion, 
-                            p.Imagen, p.Cantidad_Inicial, p.Cantidad_Stock, p.Fecha_Limite, p.Estado
+                            p.Imagen, p.Cantidad_Inicial, p.Cantidad_Stock, p.Fecha_Limite, p.Estado,
+                            i.Id_Ingrediente as IngredienteId, i.Nombre as IngredienteNombre, i.Descripcion as IngredienteDescripcion,
+                            i.Imagen as IngredienteImagen,
+                            a.Id_Alergeno as AlergenoId, a.Nombre as AlergenoNombre, a.Descripcion as AlergenoDescripcion
                         FROM Plato p
+                        LEFT JOIN Tener_Ingredientes ti ON p.Id_Plato = ti.Plato_Id
+                        LEFT JOIN Ingrediente i ON ti.Ingrediente_Id = i.Id_Ingrediente
+                        LEFT JOIN Tener_Alergenos ta ON i.Id_Ingrediente = ta.Ingrediente_Id
+                        LEFT JOIN Alergeno a on ta.Alergeno_Id = a.Id_Alergeno
                         WHERE p.Id_Plato = @Id";
 
             using (var command = new SqlCommand(query, connection))
@@ -72,20 +124,54 @@ public class PlatoRepository : IPlatoRepository
 
                 using (var reader = await command.ExecuteReaderAsync())
                 {
-                    if (await reader.ReadAsync())
+                    while (await reader.ReadAsync())
                     {
-                        plato = new Plato
+                        if (plato == null)
                         {
-                            Id_Plato = Convert.ToInt32(reader["Id_Plato"]),
-                            UsuarioHosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
-                            Nombre = Convert.ToString(reader["Nombre"]) ?? "Null",
-                            Descripcion = Convert.ToString(reader["Descripcion"]) ?? "Null",
-                            Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
-                            Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
-                            Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
-                            Fecha_Limite = DateOnly.FromDateTime(Convert.ToDateTime(reader["Fecha_Limite"])),
-                            Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
-                        };
+                            plato = new Plato
+                            {
+                                Id_Plato = Convert.ToInt32(reader["Id_Plato"]),
+                                UsuarioHosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
+                                Nombre = Convert.ToString(reader["Nombre"]) ?? "Null",
+                                Descripcion = Convert.ToString(reader["Descripcion"]) ?? "Null",
+                                Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
+                                Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
+                                Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
+                                Fecha_Limite = DateOnly.FromDateTime(Convert.ToDateTime(reader["Fecha_Limite"])),
+                                Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
+                            };
+                        }
+
+                        if (reader["IngredienteId"] != DBNull.Value)
+                        {
+                            int idIngrediente = Convert.ToInt32(reader["IngredienteId"]);
+                            Ingrediente ingrediente = plato.Ingredientes.FirstOrDefault(i => i.Id == idIngrediente);
+
+                            if (ingrediente == null)
+                            {
+                                ingrediente = new Ingrediente
+                                {
+                                    Id = Convert.ToInt32(reader["IngredienteId"]),
+                                    Nombre = Convert.ToString(reader["IngredienteNombre"]),
+                                    Descripcion = Convert.ToString(reader["IngredienteDescripcion"]),
+                                    Imagen = Convert.ToString(reader["IngredienteImagen"])
+                                };
+
+                                plato.Ingredientes.Add(ingrediente);
+                            }
+
+                            if (reader["AlergenoId"] != DBNull.Value)
+                            {
+                                var alergeno = new Alergeno
+                                {
+                                    Id = Convert.ToInt32(reader["AlergenoId"]),
+                                    Nombre = Convert.ToString(reader["AlergenoNombre"]),
+                                    Descripcion = Convert.ToString(reader["AlergenoDescripcion"]),
+                                };
+
+                                ingrediente.Alergenos.Add(alergeno);
+                            }
+                        }
                     }
                 }
             }
@@ -117,12 +203,29 @@ public class PlatoRepository : IPlatoRepository
                 command.Parameters.AddWithValue("@Fecha_Limite", plato.Fecha_Limite);
                 command.Parameters.AddWithValue("@Estado", plato.Estado.ToString());
 
-                return (int)(await command.ExecuteScalarAsync() ?? 0);
+                var newPlatoId = Convert.ToInt32(await command.ExecuteScalarAsync());
+
+                foreach (Ingrediente ingrediente in plato.Ingredientes)
+                {
+                    string queryIngredientes = @"Insert into Tener_Ingredientes
+                                                (Plato_Id, Ingrediente_Id)
+                                                values
+                                                (@Plato_Id, @Ingrediente_Id)";
+
+                    using (var commandIngrediente = new SqlCommand(queryIngredientes, connection))
+                    {
+                        commandIngrediente.Parameters.AddWithValue("@Plato_Id", newPlatoId);
+                        commandIngrediente.Parameters.AddWithValue("@Ingrediente_Id", ingrediente.Id);
+                        await  commandIngrediente.ExecuteNonQueryAsync();
+                    }
+                }
+
+                return newPlatoId;
             }
         }
     }
 
-    public async Task UpdateAsync(Plato plato)
+    public async Task UpdateAsync(int id, Plato plato)
     {
         try
         {
@@ -143,7 +246,7 @@ public class PlatoRepository : IPlatoRepository
 
                 using (var command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@Id_Plato", plato.Id_Plato);
+                    command.Parameters.AddWithValue("@Id_Plato", id);
                     command.Parameters.AddWithValue("@UsuarioHosteleria_Id", plato.UsuarioHosteleria_Id);
                     command.Parameters.AddWithValue("@Nombre", plato.Nombre);
                     command.Parameters.AddWithValue("@Descripcion", plato.Descripcion);
@@ -154,6 +257,28 @@ public class PlatoRepository : IPlatoRepository
                     command.Parameters.AddWithValue("@Estado", plato.Estado.ToString());
 
                     await command.ExecuteNonQueryAsync();
+                }
+
+                string queryDeleteIngredientes = @"Delete from Tener_Ingredientes
+                                                    where Plato_Id = @Plato_Id";
+                
+                using (var commandDelete = new SqlCommand(queryDeleteIngredientes, connection)){
+                    commandDelete.Parameters.AddWithValue("@Plato_Id", id);
+                    await commandDelete.ExecuteNonQueryAsync();
+                }
+
+                foreach (Ingrediente ingrediente in plato.Ingredientes)
+                {
+                    string queryIngrediente = @"Insert into Tener_Ingredientes
+                                                (Plato_Id, Ingrediente_Id)
+                                                Values (@Plato_Id, @Ingrediente_Id)";
+                    
+                    using (var commandIngrediente = new SqlCommand(queryIngrediente, connection))
+                    {
+                        commandIngrediente.Parameters.AddWithValue("@Plato_Id", id);
+                        commandIngrediente.Parameters.AddWithValue("@Ingrediente_Id", ingrediente.Id);
+                        await commandIngrediente.ExecuteNonQueryAsync();
+                    }
                 }
             }
         }

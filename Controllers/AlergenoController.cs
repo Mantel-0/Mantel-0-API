@@ -52,10 +52,11 @@ namespace Mantel0API.Controllers
         [HttpPost]
         public async Task<ActionResult<AlergenoDtoOut>> CreateAlergeno(AlergenoDtoIn alergenoDtoIn)
         {
-            AlergenoDtoIn alergeno = new AlergenoDtoIn(
-                alergenoDtoIn.Nombre,
-                alergenoDtoIn.Descripcion
-            );
+            Alergeno alergeno = new Alergeno()
+            {
+                Nombre = alergenoDtoIn.Nombre,
+                Descripcion = alergenoDtoIn.Descripcion
+            };
 
             int idAlergeno = await _repository.Add(alergeno);
 

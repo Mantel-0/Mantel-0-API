@@ -1,0 +1,634 @@
+{
+  "info": {
+    "_postman_id": "b2aa332e-e6c1-473e-8b56-c09e6a1d5dbd",
+    "name": "Mantel-0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49087939",
+    "_collection_link": "https://go.postman.co/collection/49087939-b2aa332e-e6c1-473e-8b56-c09e6a1d5dbd?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "api/Alergeno",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Alergeno",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Alergeno"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Alergeno/id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Alergeno/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Alergeno",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Alergeno",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Alergeno",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Alergeno"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Alergeno/id",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Alergeno/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Alergeno",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Alergeno/id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Alergeno/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Alergeno",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Hosteleria",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Hosteleria",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Hosteleria"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Hosteleria/id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Hosteleria/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Hosteleria",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Hosteleria",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"tipo_Establecimiento\": 1,\r\n  \"horario_Apertura\": \"\",\r\n  \"horario_Cierre\": \"\",\r\n  \"latitud\": -90,\r\n  \"longitud\": -180\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Hosteleria",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Hosteleria"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Hosteleria/id",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"tipo_Establecimiento\": 1,\r\n  \"horario_Apertura\": \"\",\r\n  \"horario_Cierre\": \"\",\r\n  \"latitud\": -90,\r\n  \"longitud\": -180\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Hosteleria/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Hosteleria",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Hosteleria/id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Hosteleria/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Hosteleria",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Ingrediente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Ingrediente",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Ingrediente"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Ingrediente/id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Ingrediente/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Ingrediente",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Ingrediente",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\",\r\n  \"imagen\": \"\",\r\n  \"alergenos\": [\r\n    1\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Ingrediente",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Ingrediente"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Ingrediente/id",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\",\r\n  \"imagen\": \"\",\r\n  \"alergenos\": [\r\n    1\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Ingrediente/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Ingrediente",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Ingrediente/id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Ingrediente/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Ingrediente",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Organizacion",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Organizacion",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Organizacion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Organizacion/id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Organizacion/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Organizacion",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Organizacion",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"numeroRegistroAsociaciones\": \"\",\r\n  \"tipoEntidad\": 1,\r\n  \"numeroBeneficiarios\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Organizacion",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Organizacion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Organizacion/id",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"numeroRegistroAsociaciones\": \"\",\r\n  \"tipoEntidad\": 1,\r\n  \"numeroBeneficiarios\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Organizacion/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Organizacion",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Organizacion/id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Organizacion/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Organizacion",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Plato",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Plato",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Plato"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Plato/id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Plato/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Plato",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Plato",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"usuarioHosteleria_Id\": 1,\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\",\r\n  \"imagen\": \"\",\r\n  \"cantidad_Inicial\": 1,\r\n  \"estado\": 1,\r\n  \"ingredientes\": [\r\n    1\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Plato",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Plato"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Plato/id",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"usuarioHosteleria_Id\": 1,\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\",\r\n  \"imagen\": \"\",\r\n  \"cantidad_Inicial\": 1,\r\n  \"estado\": 1,\r\n  \"ingredientes\": [\r\n    1\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5022/api/Plato/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Plato",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "api/Plato/id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5022/api/Plato/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5022",
+          "path": [
+            "api",
+            "Plato",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

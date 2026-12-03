@@ -15,6 +15,7 @@ public class Plato
     public int Cantidad_Stock { get; set; }
     public DateOnly Fecha_Limite { get; set; }
     public EstadoEnum Estado { get; set; }
+    public List<Ingrediente> Ingredientes { get; set; } = new List<Ingrediente>();
 
     public Plato()
     {

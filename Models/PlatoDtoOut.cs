@@ -21,4 +21,6 @@ public class PlatoDtoOut
     : EstadoEnum == EstadoEnum.Congelado
     ? "Congelado"
     : "Agotado";
+
+    public List<IngredienteDtoOut> Ingredientes { get; set; } = new List<IngredienteDtoOut>();
 }

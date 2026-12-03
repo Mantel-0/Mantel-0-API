@@ -23,6 +23,8 @@ public class PlatoDtoIn
     [EnumDataType(typeof(EstadoEnum), ErrorMessage = "El estado introducido no es válido.")]
     public EstadoEnum Estado { get; set; }
 
+    public List<int> Ingredientes {get; set;} = new List<int>();
+
     public PlatoDtoIn()
     {
 
