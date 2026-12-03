@@ -12,8 +12,6 @@ public class PedidoDtoOut
     public EstadoPedidoEnum EstadoPedidoEnum { get; set; }
     public string EstadoPedidoString => EstadoPedidoEnum == EstadoPedidoEnum.Recibido
     ? "Recibido"
-    : EstadoPedidoEnum == EstadoPedidoEnum.Pendiente
-    ? "Pendiente"
     : EstadoPedidoEnum == EstadoPedidoEnum.EnCurso
     ? "En curso"
     : EstadoPedidoEnum == EstadoPedidoEnum.Preparado
