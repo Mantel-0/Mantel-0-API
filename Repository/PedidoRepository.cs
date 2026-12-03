@@ -1,0 +1,203 @@
+using Mantel0API.Models;
+using Mantel0API.Enums;
+using Microsoft.Data.SqlClient;
+
+namespace Mantel0API.Repository;
+
+public class PedidoRepository : IPedidoRepository
+{
+    private readonly string _connectionString;
+
+    public PedidoRepository(string connectionString)
+    {
+        this._connectionString = connectionString;
+    }
+
+    public async Task<IEnumerable<Pedido>> GetAllAsync()
+    {
+        var listaPedidos = new List<Pedido>();
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"SELECT p.Id_Pedido, p.UsuarioOrganizacion_Id, p.Fecha_Hora, p.Estado, 
+                            u.Id_Usuario, u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, 
+                            o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios
+                            FROM Pedido p
+                            INNER JOIN Organizacion o 
+                                ON p.UsuarioOrganizacion_Id = o.Id_Usuario
+                            INNER JOIN Usuario u 
+                                ON o.Id_Usuario = u.Id_Usuario";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        var pedido = new Pedido
+                        {
+                            Id_Pedido = Convert.ToInt32(reader["Id_Pedido"]),
+                            UsuarioOrganizacion = new Organizacion
+                            {
+                                Id_Usuario = Convert.ToInt32(reader["Id_Usuario"]),
+                                Email = Convert.ToString(reader["Email"]) ?? "Null",
+                                Password = Convert.ToString(reader["Contrasenia"]) ?? "Null",
+                                Telefono = Convert.ToString(reader["Telefono"]) ?? "Null",
+                                Fecha_Registro = Convert.ToDateTime(reader["Fecha_Registro"]),
+                                Nombre_Comercial = Convert.ToString(reader["Nombre_Comercial"]) ?? "Null",
+                                CIF = Convert.ToString(reader["CIF"]) ?? "Null",
+                                Persona_Contacto = Convert.ToString(reader["Persona_Contacto"]) ?? "Null",
+                                Direccion = Convert.ToString(reader["Direccion"]) ?? "Null",
+                                Codigo_Postal = Convert.ToString(reader["Codigo_Postal"]) ?? "Null",
+                                Ciudad = Convert.ToString(reader["Ciudad"]) ?? "Null",
+                                Provincia = Convert.ToString(reader["Provincia"]) ?? "Null",
+                                Rol = Enum.Parse<RolEnum>(Convert.ToString(reader["Rol"])),
+                                NumeroRegistroAsociaciones = Convert.ToString(reader["Numero_Registro_Asociaciones"]) ?? "Null",
+                                TipoEntidad = Enum.Parse<TipoEntidadEnum>(Convert.ToString(reader["Tipo_Entidad"])),
+                                NumeroBeneficiarios = Convert.ToInt32(reader["Numero_Beneficiarios"])
+                            },
+                            Fecha_Hora = Convert.ToDateTime(reader["Fecha_Hora"]),
+                            Estado = Enum.Parse<EstadoPedidoEnum>(Convert.ToString(reader["Estado"]))
+                        };
+
+                    listaPedidos.Add(pedido);
+                }
+            }
+        }
+    }
+
+        return listaPedidos;
+    }
+
+    public async Task<Pedido> GetByIdAsync(int id)
+    {
+        Pedido pedido = null;
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"SELECT p.Id_Pedido, p.UsuarioOrganizacion_Id, p.Fecha_Hora, p.Estado, 
+                            u.Id_Usuario, u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, 
+                            o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios
+                            FROM Pedido p
+                            INNER JOIN Organizacion o 
+                                ON p.UsuarioOrganizacion_Id = o.Id_Usuario
+                            INNER JOIN Usuario u 
+                                ON o.Id_Usuario = u.Id_Usuario
+                            WHERE p.Id_Pedido = @Id";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", id);
+
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    if (await reader.ReadAsync())
+                    {
+                        pedido = new Pedido
+                        {
+                            Id_Pedido = Convert.ToInt32(reader["Id_Pedido"]),
+                            UsuarioOrganizacion = new Organizacion
+                            {
+                                Id_Usuario = Convert.ToInt32(reader["Id_Usuario"]),
+                                Email = Convert.ToString(reader["Email"]) ?? "Null",
+                                Password = Convert.ToString(reader["Contrasenia"]) ?? "Null",
+                                Telefono = Convert.ToString(reader["Telefono"]) ?? "Null",
+                                Fecha_Registro = Convert.ToDateTime(reader["Fecha_Registro"]),
+                                Nombre_Comercial = Convert.ToString(reader["Nombre_Comercial"]) ?? "Null",
+                                CIF = Convert.ToString(reader["CIF"]) ?? "Null",
+                                Persona_Contacto = Convert.ToString(reader["Persona_Contacto"]) ?? "Null",
+                                Direccion = Convert.ToString(reader["Direccion"]) ?? "Null",
+                                Codigo_Postal = Convert.ToString(reader["Codigo_Postal"]) ?? "Null",
+                                Ciudad = Convert.ToString(reader["Ciudad"]) ?? "Null",
+                                Provincia = Convert.ToString(reader["Provincia"]) ?? "Null",
+                                Rol = Enum.Parse<RolEnum>(Convert.ToString(reader["Rol"])),
+                                NumeroRegistroAsociaciones = Convert.ToString(reader["Numero_Registro_Asociaciones"]) ?? "Null",
+                                TipoEntidad = Enum.Parse<TipoEntidadEnum>(Convert.ToString(reader["Tipo_Entidad"])),
+                                NumeroBeneficiarios = Convert.ToInt32(reader["Numero_Beneficiarios"])
+                            },
+                            Fecha_Hora = Convert.ToDateTime(reader["Fecha_Hora"]),
+                            Estado = Enum.Parse<EstadoPedidoEnum>(Convert.ToString(reader["Estado"]))
+                        };
+                    }
+                }
+            }
+        }
+
+        return pedido;
+    }
+
+    public async Task<int> AddAsync(Pedido pedido)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"INSERT INTO Pedido
+                                (UsuarioOrganizacion_Id, Fecha_Hora, Estado)
+                            OUTPUT INSERTED.Id_Pedido
+                            VALUES
+                                (@UsuarioOrganizacion_Id, @Fecha_Hora, @Estado)";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@UsuarioOrganizacion_Id", pedido.UsuarioOrganizacion.Id_Usuario);
+                command.Parameters.AddWithValue("@Fecha_Hora", pedido.Fecha_Hora);
+                command.Parameters.AddWithValue("@Estado", pedido.Estado.ToString());
+
+                return (int)(await command.ExecuteScalarAsync() ?? 0);
+            }
+        }
+    }
+
+    public async Task UpdateAsync(Pedido pedido)
+    {
+        try
+        {
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = @"UPDATE Pedido SET
+                                    UsuarioOrganizacion_Id = @UsuarioOrganizacion_Id,
+                                    Fecha_Hora = @Fecha_Hora,
+                                    Estado = @Estado
+                                WHERE Id_Pedido = @Id_Pedido";
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id_Pedido", pedido.Id_Pedido);
+                    command.Parameters.AddWithValue("@UsuarioOrganizacion_Id", pedido.UsuarioOrganizacion.Id_Usuario);
+                    command.Parameters.AddWithValue("@Fecha_Hora", pedido.Fecha_Hora);
+                    command.Parameters.AddWithValue("@Estado", pedido.Estado.ToString());
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+        catch (SqlException ex)
+        {
+            Console.WriteLine($"Error Sql: {ex.Message}");
+        }
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"DELETE FROM Pedido WHERE Id_Pedido = @Id_Pedido";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id_Pedido", id);
+
+                await command.ExecuteNonQueryAsync();
+            }
+        }
+    }
+}

@@ -10,4 +10,5 @@ public interface IOrganizacionRepository
     Task Update(Organizacion organizacion);
     Task Delete(int id);
     Task InicializarDatos();
+    Task<bool> ExisteOrganizacionAsync(int idUsuario);
 }
