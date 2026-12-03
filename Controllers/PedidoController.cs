@@ -126,7 +126,7 @@ namespace Mantel0API.Controllers
                     NumeroBeneficiarios = organizacion.NumeroBeneficiarios
                 },
                 Fecha_Hora = DateTime.Now,
-                Estado = pedidoDtoIn.Estado
+                Estado = EstadoPedidoEnum.Recibido
             };
 
             int idPedido = await _pedidoRepository.AddAsync(pedido);
@@ -154,8 +154,58 @@ namespace Mantel0API.Controllers
                 Fecha_Hora = pedido.Fecha_Hora,
                 EstadoPedidoEnum = pedido.Estado
             };
-            
+
             return CreatedAtAction(nameof(GetPedido), new { id = idPedido }, pedidoDtoOut);
+        }
+
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult> UpdatePedido(int id, [FromBody] PedidoDtoIn pedidoDtoIn)
+        {
+            bool existeOrganizacion = await _organizacionRepository.ExisteOrganizacionAsync(pedidoDtoIn.UsuarioOrganizacion_Id);
+
+            if (!existeOrganizacion)
+            {
+                return BadRequest($"Error: la organización con id {pedidoDtoIn.UsuarioOrganizacion_Id} no existe en nuestra base de datos.");
+            }
+
+            if (id <= 0)
+            {
+                return BadRequest("El ID debe ser mayor que cero.");
+            }
+
+            Pedido existingPedido = await _pedidoRepository.GetByIdAsync(id);
+            Organizacion existingOrganizacion = await _organizacionRepository.GetById(pedidoDtoIn.UsuarioOrganizacion_Id);
+
+            if (existingPedido == null)
+            {
+                return NotFound($"Error: No se encuentra un pedido con id {id}.");
+            }
+
+            existingPedido.UsuarioOrganizacion = new Organizacion
+            {
+                Id_Usuario = existingOrganizacion.Id_Usuario,
+                Email = existingOrganizacion.Email,
+                Password = existingOrganizacion.Password,
+                Telefono = existingOrganizacion.Telefono,
+                Fecha_Registro = existingOrganizacion.Fecha_Registro,
+                Nombre_Comercial = existingOrganizacion.Nombre_Comercial,
+                CIF = existingOrganizacion.CIF,
+                Persona_Contacto = existingOrganizacion.Persona_Contacto,
+                Direccion = existingOrganizacion.Direccion,
+                Codigo_Postal = existingOrganizacion.Codigo_Postal,
+                Ciudad = existingOrganizacion.Ciudad,
+                Provincia = existingOrganizacion.Provincia,
+                Rol = existingOrganizacion.Rol,
+                NumeroRegistroAsociaciones = existingOrganizacion.NumeroRegistroAsociaciones,
+                TipoEntidad = existingOrganizacion.TipoEntidad,
+                NumeroBeneficiarios = existingOrganizacion.NumeroBeneficiarios
+            };
+            existingPedido.Fecha_Hora = existingPedido.Fecha_Hora;
+            existingPedido.Estado = existingPedido.Estado;
+
+            await _pedidoRepository.UpdateAsync(existingPedido);
+
+            return NoContent();
         }
 
     }

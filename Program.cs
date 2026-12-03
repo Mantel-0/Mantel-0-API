@@ -15,6 +15,10 @@ new OrganizacionRepository(connectionString));
 builder.Services.AddScoped<IPlatoRepository, PlatoRepository>(provider =>
 new PlatoRepository(connectionString));
 
+builder.Services.AddScoped<IPedidoRepository, PedidoRepository>(provider =>
+new PedidoRepository(connectionString));
+
+
 // Add services to the container.
 
 builder.Services.AddControllers();
