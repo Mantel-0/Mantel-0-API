@@ -181,32 +181,31 @@ namespace Mantel0API.Controllers
                 return NotFound($"Error: No se encuentra un pedido con id {id}.");
             }
 
-            existingPedido.UsuarioOrganizacion = new Organizacion
-            {
-                Id_Usuario = existingOrganizacion.Id_Usuario,
-                Email = existingOrganizacion.Email,
-                Password = existingOrganizacion.Password,
-                Telefono = existingOrganizacion.Telefono,
-                Fecha_Registro = existingOrganizacion.Fecha_Registro,
-                Nombre_Comercial = existingOrganizacion.Nombre_Comercial,
-                CIF = existingOrganizacion.CIF,
-                Persona_Contacto = existingOrganizacion.Persona_Contacto,
-                Direccion = existingOrganizacion.Direccion,
-                Codigo_Postal = existingOrganizacion.Codigo_Postal,
-                Ciudad = existingOrganizacion.Ciudad,
-                Provincia = existingOrganizacion.Provincia,
-                Rol = existingOrganizacion.Rol,
-                NumeroRegistroAsociaciones = existingOrganizacion.NumeroRegistroAsociaciones,
-                TipoEntidad = existingOrganizacion.TipoEntidad,
-                NumeroBeneficiarios = existingOrganizacion.NumeroBeneficiarios
-            };
-            existingPedido.Fecha_Hora = existingPedido.Fecha_Hora;
-            existingPedido.Estado = existingPedido.Estado;
+            existingPedido.UsuarioOrganizacion = existingOrganizacion;
 
             await _pedidoRepository.UpdateAsync(existingPedido);
 
             return NoContent();
         }
 
+        [HttpDelete("{id:int}")]
+        public async Task<ActionResult> DeletePedido(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest("El ID debe ser mayor que cero.");
+            }
+
+            Pedido pedido = await _pedidoRepository.GetByIdAsync(id);
+
+            if (pedido == null)
+            {
+                return NotFound($"Error: No se encuentra un pedido con id {id}.");
+            }
+
+            await _pedidoRepository.DeleteAsync(id);
+
+            return NoContent();
+        }
     }
 }
