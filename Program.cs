@@ -19,6 +19,8 @@ builder.Services.AddScoped<IPedidoRepository, PedidoRepository>(provider =>
 new PedidoRepository(connectionString));
 
 
+builder.Services.AddScoped<IIngredienteRepository, IngredienteRepository>(provider =>
+new IngredienteRepository(connectionString));
 // Add services to the container.
 
 builder.Services.AddControllers();

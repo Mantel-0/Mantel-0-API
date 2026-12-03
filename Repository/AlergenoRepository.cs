@@ -71,7 +71,7 @@ public class AlergenoRepository : IAlergenoRepository
         return alergeno;
     }
 
-    public async Task<int> Add(AlergenoDtoIn alergeno)
+    public async Task<int> Add(Alergeno alergeno)
     {
         using (var connection = new SqlConnection(_connectionString))
         {
