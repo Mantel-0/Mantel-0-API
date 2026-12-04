@@ -45,7 +45,12 @@ namespace Mantel0API.Controllers
                     NumeroBeneficiarios = pedido.UsuarioOrganizacion.NumeroBeneficiarios
                 },
                 Fecha_Hora = pedido.Fecha_Hora,
-                EstadoPedidoEnum = pedido.Estado
+                EstadoPedidoEnum = pedido.Estado,
+                ListaPedidosPlatos = pedido.ListaPedidosPlatos.Select(linea => new LineaPedidoPlatoDtoOut
+                {
+                    Plato_Id = linea.Plato_Id,
+                    Cantidad = linea.Cantidad
+                }).ToList()
             });
 
             return Ok(pedidosDtoOuts);
@@ -94,7 +99,7 @@ namespace Mantel0API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PedidoDtoOut>> CreatePedido([FromBody] PedidoDtoIn pedidoDtoIn)
+        public async Task<ActionResult<PedidoDtoOut>> CreatePedido([FromBody] PedidoPostDtoIn pedidoDtoIn)
         {
             bool existeOrganizacion = await _organizacionRepository.ExisteOrganizacionAsync(pedidoDtoIn.UsuarioOrganizacion_Id);
 
@@ -159,14 +164,8 @@ namespace Mantel0API.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<ActionResult> UpdatePedido(int id, [FromBody] PedidoDtoIn pedidoDtoIn)
+        public async Task<ActionResult> UpdatePedido(int id, [FromBody] PedidoPutDtoIn pedidoDtoIn)
         {
-            bool existeOrganizacion = await _organizacionRepository.ExisteOrganizacionAsync(pedidoDtoIn.UsuarioOrganizacion_Id);
-
-            if (!existeOrganizacion)
-            {
-                return BadRequest($"Error: la organización con id {pedidoDtoIn.UsuarioOrganizacion_Id} no existe en nuestra base de datos.");
-            }
 
             if (id <= 0)
             {
@@ -174,14 +173,11 @@ namespace Mantel0API.Controllers
             }
 
             Pedido existingPedido = await _pedidoRepository.GetByIdAsync(id);
-            Organizacion existingOrganizacion = await _organizacionRepository.GetById(pedidoDtoIn.UsuarioOrganizacion_Id);
 
             if (existingPedido == null)
             {
                 return NotFound($"Error: No se encuentra un pedido con id {id}.");
             }
-
-            existingPedido.UsuarioOrganizacion = existingOrganizacion;
 
             await _pedidoRepository.UpdateAsync(existingPedido);
 
