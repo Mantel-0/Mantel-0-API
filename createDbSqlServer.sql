@@ -293,12 +293,12 @@ INSERT INTO Lote_Despensa (
     UsuarioHosteleria_Id, Ingrediente_Id, Nombre, Cantidad_Inicial, Cantidad_Stock, Fecha_Limite, Estado
 )
 VALUES
-(1, 1, 'Tomates maduros (Caja 10kg)', 20, 10, '2026-12-08', 'Disponible'),
-(1, 2, 'Pan del día (Barras)', 30, 0, '2026-12-04', 'Agotado'),
-(2, 3, 'Leche entera (Briks 1L)', 40, 20, '2026-12-15', 'Disponible'),
-(2, 4, 'Patatas de guarnición (Sacos 5kg)', 15, 5, '2026-12-20', 'Disponible'),
+(3, 1, 'Tomates maduros (Caja 10kg)', 20, 10, '2026-12-08', 'Disponible'),
+(3, 2, 'Pan del día (Barras)', 30, 0, '2026-12-04', 'Agotado'),
+(4, 3, 'Leche entera (Briks 1L)', 40, 20, '2026-12-15', 'Disponible'),
+(4, 4, 'Patatas de guarnición (Sacos 5kg)', 15, 5, '2026-12-20', 'Disponible'),
 (3, 5, 'Yogures naturales (Packs x4)', 25, 0, '2026-12-10', 'Agotado'),
-(3, 6, 'Manzanas Golden (Cajas 8kg)', 12, 8, '2026-12-18', 'Disponible');
+(4, 6, 'Manzanas Golden (Cajas 8kg)', 12, 8, '2026-12-18', 'Disponible');
 
 INSERT INTO Linea_Pedido_Lote (
     Pedido_Id, LoteDespensa_Id, Cantidad
