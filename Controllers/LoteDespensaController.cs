@@ -46,6 +46,19 @@ namespace Mantel0API.Controllers
                     Latitud = lote.UsuarioHosteleria.Latitud,
                     Longitud = lote.UsuarioHosteleria.Longitud
                 },
+                Ingrediente = new IngredienteDtoOut
+                {
+                    Id = lote.Ingrediente_Id,
+                    Nombre = lote.Ingrediente.Nombre,
+                    Descripcion = lote.Ingrediente.Descripcion,
+                    Imagen = lote.Ingrediente.Imagen,
+                    Alergenos = lote.Ingrediente.Alergenos.Select(a => new AlergenoDtoOut
+                    {
+                        Id = a.Id,
+                        Nombre = a.Nombre,
+                        Descripcion = a.Descripcion
+                    }).ToList()
+                },
                 Nombre = lote.Nombre,
                 Cantidad_Inicial = lote.Cantidad_Inicial,
                 Cantidad_Stock = lote.Cantidad_Stock,
