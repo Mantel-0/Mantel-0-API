@@ -106,18 +106,18 @@ public class PedidoRepository : IPedidoRepository
             await connection.OpenAsync();
 
             string query = @"SELECT p.Id_Pedido, p.UsuarioOrganizacion_Id, p.Fecha_Hora, p.Estado, 
-                            u.Id_Usuario, u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, 
-                            o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios,
-                            l.Pedido_Id, l.Plato_Id, l.Cantidad
-                            FROM Pedido p
-                            INNER JOIN Organizacion o 
-                                ON p.UsuarioOrganizacion_Id = o.Id_Usuario
-                            INNER JOIN Usuario u 
-                                ON o.Id_Usuario = u.Id_Usuario
-                            LEFT JOIN Linea_Pedido_Plato l
-                                ON p.Id_Pedido = l.Pedido_Id
-                            WHERE p.Id_Pedido = @Id
-                            ORDER BY p.Id_Pedido";
+                        u.Id_Usuario, u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, 
+                        o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios,
+                        l.Pedido_Id, l.Plato_Id, l.Cantidad
+                        FROM Pedido p
+                        INNER JOIN Organizacion o 
+                            ON p.UsuarioOrganizacion_Id = o.Id_Usuario
+                        INNER JOIN Usuario u 
+                            ON o.Id_Usuario = u.Id_Usuario
+                        LEFT JOIN Linea_Pedido_Plato l
+                            ON p.Id_Pedido = l.Pedido_Id
+                        WHERE p.Id_Pedido = @Id
+                        ORDER BY p.Id_Pedido";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -126,6 +126,7 @@ public class PedidoRepository : IPedidoRepository
                 using (var reader = await command.ExecuteReaderAsync())
                 {
                     while (await reader.ReadAsync())
+                    {
                         if (pedido == null)
                         {
                             pedido = new Pedido
@@ -148,7 +149,9 @@ public class PedidoRepository : IPedidoRepository
                                     Rol = Enum.Parse<RolEnum>(Convert.ToString(reader["Rol"])),
                                     NumeroRegistroAsociaciones = Convert.ToString(reader["Numero_Registro_Asociaciones"]) ?? "Null",
                                     TipoEntidad = Enum.Parse<TipoEntidadEnum>(Convert.ToString(reader["Tipo_Entidad"])),
-                                    NumeroBeneficiarios = Convert.ToInt32(reader["Numero_Beneficiarios"])
+                                    NumeroBeneficiarios = reader["Numero_Beneficiarios"] == DBNull.Value
+                                        ? 0
+                                        : Convert.ToInt32(reader["Numero_Beneficiarios"])
                                 },
                                 Fecha_Hora = Convert.ToDateTime(reader["Fecha_Hora"]),
                                 Estado = Enum.Parse<EstadoPedidoEnum>(Convert.ToString(reader["Estado"])),
@@ -156,16 +159,17 @@ public class PedidoRepository : IPedidoRepository
                             };
                         }
 
-                    if (reader["Pedido_Id"] != DBNull.Value)
-                    {
-                        var lineaPedido = new LineaPedidoPlato
+                        if (reader["Pedido_Id"] != DBNull.Value)
                         {
-                            Pedido_Id = Convert.ToInt32(reader["Pedido_Id"]),
-                            Plato_Id = Convert.ToInt32(reader["Plato_Id"]),
-                            Cantidad = Convert.ToInt32(reader["Cantidad"])
-                        };
+                            var lineaPedido = new LineaPedidoPlato
+                            {
+                                Pedido_Id = Convert.ToInt32(reader["Pedido_Id"]),
+                                Plato_Id = Convert.ToInt32(reader["Plato_Id"]),
+                                Cantidad = Convert.ToInt32(reader["Cantidad"])
+                            };
 
-                        pedido.ListaPedidosPlatos.Add(lineaPedido);
+                            pedido.ListaPedidosPlatos.Add(lineaPedido);
+                        }
                     }
                 }
             }
@@ -242,7 +246,7 @@ public class PedidoRepository : IPedidoRepository
 
                 string queryDeleteLineas = @"DELETE FROM Linea_Pedido_Plato
                                             WHERE Pedido_Id = @Pedido_Id";
-                
+
                 using (var commandDelete = new SqlCommand(queryDeleteLineas, connection))
                 {
                     commandDelete.Parameters.AddWithValue("@Pedido_Id", pedido.Id_Pedido);
@@ -256,7 +260,7 @@ public class PedidoRepository : IPedidoRepository
                                             (Pedido_Id, Plato_Id, Cantidad)
                                         VALUES
                                             (@Pedido_Id, @Plato_Id, @Cantidad)";
-                    
+
                     using (var commandLinea = new SqlCommand(queryLinea, connection))
                     {
                         commandLinea.Parameters.AddWithValue("@Pedido_Id", pedido.Id_Pedido);
