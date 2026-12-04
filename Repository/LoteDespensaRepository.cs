@@ -12,19 +12,21 @@ public class LoteDespensaRepository : ILoteDespensaRepository
     {
         _connectionString = connectionString;
     }
-    public async Task<IEnumerable<Mantel0API.Models.LoteDespensa>> GetAll()
+    public async Task<IEnumerable<LoteDespensa>> GetAll()
     {
         List<LoteDespensa> listaLoteDespensa = new List<LoteDespensa>();
         using (var connection = new SqlConnection(_connectionString))
         {
             await connection.OpenAsync();
 
-            string query = @"Select ld.UsuarioHosteleria_Id, ld.Ingrediente_Id, ld.Nombre, ld.Cantidad_Inicial,
-                            ld.Cantidad_Stock, ld.Fecha_Limite, ld.Estado, h.Tipo_Establecimiento, h.Horario_Apertura, h.Horario_Cierre, h.Latitud, h.Longitud,
-                            u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol
+            string query = @"Select ld.UsuarioHosteleria_Id, ld.Ingrediente_Id, ld.Nombre, ld.Cantidad_Inicial, ld.Cantidad_Stock, ld.Fecha_Limite, ld.Estado, 
+                            h.Tipo_Establecimiento, h.Horario_Apertura, h.Horario_Cierre, h.Latitud, h.Longitud,
+                            u.Email, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol,
+                            i.Nombre as NombreIngrediente, i.Descripcion as DescripcionIngrediente, i.Imagen as ImagenIngrediente
                             from Lote_Despensa ld
-                            right join Hosteleria h ld.UsuarioHosteleria_Id = h.Id_Usuario
-                            right join Usuario u h.Id_Usuario = u.Id_Usuario";
+                            inner join Hosteleria h on ld.UsuarioHosteleria_Id = h.Id_Usuario
+                            inner join Usuario u on h.Id_Usuario = u.Id_Usuario
+                            inner join Ingrediente on i ld.Ingrediente_Id = i.Id_Ingrediente";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -72,23 +74,21 @@ public class LoteDespensaRepository : ILoteDespensaRepository
         return listaLoteDespensa;
     }
 
-    public Task<Mantel0API.Models.LoteDespensa> GetById(int id)
+    public Task<LoteDespensa> GetById(int id)
     {
         throw new NotImplementedException();
     }
-    public Task<int> Add(Mantel0API.Models.LoteDespensa loteDespensa)
+    public Task<int> Add(LoteDespensa loteDespensa)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task Update(LoteDespensa loteDespensa)
     {
         throw new NotImplementedException();
     }
 
     public Task Delete(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    
-
-    public Task Update(Mantel0API.Models.LoteDespensa loteDespensa)
     {
         throw new NotImplementedException();
     }

@@ -8,7 +8,7 @@ public class LoteDespensa
     public int Hosteleria_Id {get; set;}
     public HosteleriaDtoOut UsuarioHosteleria {get; set;}
     public int Ingrediente_Id {get; set;}
-    //public IngredienteDtoOut Ingrediente {get; set;}
+    public IngredienteDtoOut Ingrediente {get; set;}
     public string Nombre {get; set;}
     public int Cantidad_Inicial {get; set;}
     public int Cantidad_Stock {get; set;}
