@@ -12,46 +12,99 @@ namespace Mantel0API.Controllers
     {
         private readonly IPedidoRepository _pedidoRepository;
         private readonly IOrganizacionRepository _organizacionRepository;
+        private readonly IPlatoRepository _platoRepository;
 
-        public PedidoController(IPedidoRepository pedidoRepository, IOrganizacionRepository organizacionRepository)
+        public PedidoController(IPedidoRepository pedidoRepository, IOrganizacionRepository organizacionRepository, IPlatoRepository platoRepository)
         {
             this._pedidoRepository = pedidoRepository;
             this._organizacionRepository = organizacionRepository;
+            this._platoRepository = platoRepository;
         }
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<PedidoDtoOut>>> GetAllPedidos()
         {
             IEnumerable<Pedido> pedidos = await _pedidoRepository.GetAllAsync();
+            List<PedidoDtoOut> pedidosDtoOuts = new List<PedidoDtoOut>();
 
-            IEnumerable<PedidoDtoOut> pedidosDtoOuts = pedidos.Select(pedido => new PedidoDtoOut
+            foreach (Pedido pedido in pedidos)
             {
-                Id_Pedido = pedido.Id_Pedido,
-                UsuarioOrganizacion = new OrganizacionDtoOut
+                PedidoDtoOut pedidoDtoOut = new PedidoDtoOut
                 {
-                    Id_Usuario = pedido.UsuarioOrganizacion.Id_Usuario,
-                    Email = pedido.UsuarioOrganizacion.Email,
-                    Telefono = pedido.UsuarioOrganizacion.Telefono,
-                    Nombre_Comercial = pedido.UsuarioOrganizacion.Nombre_Comercial,
-                    CIF = pedido.UsuarioOrganizacion.CIF,
-                    Persona_Contacto = pedido.UsuarioOrganizacion.Persona_Contacto,
-                    Direccion = pedido.UsuarioOrganizacion.Direccion,
-                    Codigo_Postal = pedido.UsuarioOrganizacion.Codigo_Postal,
-                    Ciudad = pedido.UsuarioOrganizacion.Ciudad,
-                    Provincia = pedido.UsuarioOrganizacion.Provincia,
-                    RolEnum = pedido.UsuarioOrganizacion.Rol,
-                    NumeroRegistroAsociaciones = pedido.UsuarioOrganizacion.NumeroRegistroAsociaciones,
-                    TipoEntidadEnum = pedido.UsuarioOrganizacion.TipoEntidad,
-                    NumeroBeneficiarios = pedido.UsuarioOrganizacion.NumeroBeneficiarios
-                },
-                Fecha_Hora = pedido.Fecha_Hora,
-                EstadoPedidoEnum = pedido.Estado,
-                ListaPedidosPlatos = pedido.ListaPedidosPlatos.Select(linea => new LineaPedidoPlatoDtoOut
+                    Id_Pedido = pedido.Id_Pedido,
+                    UsuarioOrganizacion = new OrganizacionDtoOut
+                    {
+                        Id_Usuario = pedido.UsuarioOrganizacion.Id_Usuario,
+                        Email = pedido.UsuarioOrganizacion.Email,
+                        Telefono = pedido.UsuarioOrganizacion.Telefono,
+                        Nombre_Comercial = pedido.UsuarioOrganizacion.Nombre_Comercial,
+                        CIF = pedido.UsuarioOrganizacion.CIF,
+                        Persona_Contacto = pedido.UsuarioOrganizacion.Persona_Contacto,
+                        Direccion = pedido.UsuarioOrganizacion.Direccion,
+                        Codigo_Postal = pedido.UsuarioOrganizacion.Codigo_Postal,
+                        Ciudad = pedido.UsuarioOrganizacion.Ciudad,
+                        Provincia = pedido.UsuarioOrganizacion.Provincia,
+                        RolEnum = pedido.UsuarioOrganizacion.Rol,
+                        NumeroRegistroAsociaciones = pedido.UsuarioOrganizacion.NumeroRegistroAsociaciones,
+                        TipoEntidadEnum = pedido.UsuarioOrganizacion.TipoEntidad,
+                        NumeroBeneficiarios = pedido.UsuarioOrganizacion.NumeroBeneficiarios
+                    },
+                    Fecha_Hora = pedido.Fecha_Hora,
+                    EstadoPedidoEnum = pedido.Estado,
+                    ListaPedidosPlatos = new List<LineaPedidoPlatoDtoOut>()
+                };
+
+                foreach (LineaPedidoPlato linea in pedido.ListaPedidosPlatos)
                 {
-                    Plato_Id = linea.Plato_Id,
-                    Cantidad = linea.Cantidad
-                }).ToList()
-            });
+                    Plato plato = await _platoRepository.GetByIdAsync(linea.Plato_Id);
+
+                    if (plato != null)
+                    {
+                        PlatoDtoOut platoDtoOut = new PlatoDtoOut
+                        {
+                            Id_Plato = plato.Id_Plato,
+                            UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                            Nombre = plato.Nombre,
+                            Descripcion = plato.Descripcion,
+                            Imagen = plato.Imagen,
+                            Cantidad_Inicial = plato.Cantidad_Inicial,
+                            Cantidad_Stock = plato.Cantidad_Stock,
+                            Fecha_Limite = plato.Fecha_Limite,
+                            EstadoEnum = plato.Estado,
+
+                            Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                            {
+                                Id = ingrediente.Id,
+                                Nombre = ingrediente.Nombre,
+                                Descripcion = ingrediente.Descripcion,
+                                Imagen = ingrediente.Imagen,
+
+                                Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                                {
+                                    Id = alergeno.Id,
+                                    Nombre = alergeno.Nombre,
+                                    Descripcion = alergeno.Descripcion
+                                }).ToList()
+
+                            }).ToList()
+                        };
+
+                        LineaPedidoPlatoDtoOut lineaDtoOut = new LineaPedidoPlatoDtoOut
+                        {
+                            Cantidad = linea.Cantidad,
+
+                            ListadoPlatos = new List<PlatoDtoOut>
+                            {
+                                platoDtoOut
+                            }
+                        };
+
+                        pedidoDtoOut.ListaPedidosPlatos.Add(lineaDtoOut);
+                    }
+                }
+
+                pedidosDtoOuts.Add(pedidoDtoOut);
+            }
 
             return Ok(pedidosDtoOuts);
         }
