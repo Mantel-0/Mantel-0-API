@@ -17,18 +17,24 @@ public class PedidoRepository : IPedidoRepository
     {
         var listaPedidos = new List<Pedido>();
 
+        var pedidos = new Dictionary<int, Pedido>();
+
         using (var connection = new SqlConnection(_connectionString))
         {
             await connection.OpenAsync();
 
             string query = @"SELECT p.Id_Pedido, p.UsuarioOrganizacion_Id, p.Fecha_Hora, p.Estado, 
                             u.Id_Usuario, u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, 
-                            o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios
+                            o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios,
+                            l.Pedido_Id, l.Plato_Id, l.Cantidad
                             FROM Pedido p
                             INNER JOIN Organizacion o 
                                 ON p.UsuarioOrganizacion_Id = o.Id_Usuario
                             INNER JOIN Usuario u 
-                                ON o.Id_Usuario = u.Id_Usuario";
+                                ON o.Id_Usuario = u.Id_Usuario
+                            LEFT JOIN Linea_Pedido_Plato l
+                                ON p.Id_Pedido = l.Pedido_Id
+                            ORDER BY p.Id_Pedido";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -36,37 +42,57 @@ public class PedidoRepository : IPedidoRepository
                 {
                     while (await reader.ReadAsync())
                     {
-                        var pedido = new Pedido
+                        int idPedido = Convert.ToInt32(reader["Id_Pedido"]);
+                        if (!pedidos.ContainsKey(idPedido))
                         {
-                            Id_Pedido = Convert.ToInt32(reader["Id_Pedido"]),
-                            UsuarioOrganizacion = new Organizacion
+                            var pedido = new Pedido
                             {
-                                Id_Usuario = Convert.ToInt32(reader["Id_Usuario"]),
-                                Email = Convert.ToString(reader["Email"]) ?? "Null",
-                                Password = Convert.ToString(reader["Contrasenia"]) ?? "Null",
-                                Telefono = Convert.ToString(reader["Telefono"]) ?? "Null",
-                                Fecha_Registro = Convert.ToDateTime(reader["Fecha_Registro"]),
-                                Nombre_Comercial = Convert.ToString(reader["Nombre_Comercial"]) ?? "Null",
-                                CIF = Convert.ToString(reader["CIF"]) ?? "Null",
-                                Persona_Contacto = Convert.ToString(reader["Persona_Contacto"]) ?? "Null",
-                                Direccion = Convert.ToString(reader["Direccion"]) ?? "Null",
-                                Codigo_Postal = Convert.ToString(reader["Codigo_Postal"]) ?? "Null",
-                                Ciudad = Convert.ToString(reader["Ciudad"]) ?? "Null",
-                                Provincia = Convert.ToString(reader["Provincia"]) ?? "Null",
-                                Rol = Enum.Parse<RolEnum>(Convert.ToString(reader["Rol"])),
-                                NumeroRegistroAsociaciones = Convert.ToString(reader["Numero_Registro_Asociaciones"]) ?? "Null",
-                                TipoEntidad = Enum.Parse<TipoEntidadEnum>(Convert.ToString(reader["Tipo_Entidad"])),
-                                NumeroBeneficiarios = Convert.ToInt32(reader["Numero_Beneficiarios"])
-                            },
-                            Fecha_Hora = Convert.ToDateTime(reader["Fecha_Hora"]),
-                            Estado = Enum.Parse<EstadoPedidoEnum>(Convert.ToString(reader["Estado"]))
-                        };
+                                Id_Pedido = Convert.ToInt32(reader["Id_Pedido"]),
+                                UsuarioOrganizacion = new Organizacion
+                                {
+                                    Id_Usuario = Convert.ToInt32(reader["Id_Usuario"]),
+                                    Email = Convert.ToString(reader["Email"]) ?? "Null",
+                                    Password = Convert.ToString(reader["Contrasenia"]) ?? "Null",
+                                    Telefono = Convert.ToString(reader["Telefono"]) ?? "Null",
+                                    Fecha_Registro = Convert.ToDateTime(reader["Fecha_Registro"]),
+                                    Nombre_Comercial = Convert.ToString(reader["Nombre_Comercial"]) ?? "Null",
+                                    CIF = Convert.ToString(reader["CIF"]) ?? "Null",
+                                    Persona_Contacto = Convert.ToString(reader["Persona_Contacto"]) ?? "Null",
+                                    Direccion = Convert.ToString(reader["Direccion"]) ?? "Null",
+                                    Codigo_Postal = Convert.ToString(reader["Codigo_Postal"]) ?? "Null",
+                                    Ciudad = Convert.ToString(reader["Ciudad"]) ?? "Null",
+                                    Provincia = Convert.ToString(reader["Provincia"]) ?? "Null",
+                                    Rol = Enum.Parse<RolEnum>(Convert.ToString(reader["Rol"])),
 
-                    listaPedidos.Add(pedido);
+                                    NumeroRegistroAsociaciones = Convert.ToString(reader["Numero_Registro_Asociaciones"]) ?? "Null",
+                                    TipoEntidad = Enum.Parse<TipoEntidadEnum>(Convert.ToString(reader["Tipo_Entidad"])),
+                                    NumeroBeneficiarios = Convert.ToInt32(reader["Numero_Beneficiarios"])
+                                },
+                                Fecha_Hora = Convert.ToDateTime(reader["Fecha_Hora"]),
+                                Estado = Enum.Parse<EstadoPedidoEnum>(Convert.ToString(reader["Estado"])),
+
+                                ListaPedidosPlatos = new List<LineaPedidoPlato>()
+                            };
+
+                            pedidos.Add(idPedido, pedido);
+                        }
+
+                        if (reader["Pedido_Id"] != DBNull.Value)
+                        {
+                            var lineaPedido = new LineaPedidoPlato
+                            {
+                                Pedido_Id = Convert.ToInt32(reader["Pedido_Id"]),
+                                Plato_Id = Convert.ToInt32(reader["Plato_Id"]),
+                                Cantidad = Convert.ToInt32(reader["Cantidad"])
+                            };
+
+                            pedidos[idPedido].ListaPedidosPlatos.Add(lineaPedido);
+                        }
+                    }
                 }
             }
         }
-    }
+        listaPedidos = pedidos.Values.ToList();
 
         return listaPedidos;
     }

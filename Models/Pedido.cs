@@ -8,7 +8,7 @@ public class Pedido
     public Organizacion UsuarioOrganizacion { get; set; }
     public DateTime Fecha_Hora { get; set; }
     public EstadoPedidoEnum Estado { get; set; }
-    public List<LineaPedidoPlato> ListaPedidosPlatos { get; set; }
+    public List<LineaPedidoPlato> ListaPedidosPlatos { get; set; } = new List<LineaPedidoPlato>();
 
     public Pedido()
     {
