@@ -29,8 +29,8 @@ public class LoteDespensaRepository : ILoteDespensaRepository
                             inner join Hosteleria h on ld.UsuarioHosteleria_Id = h.Id_Usuario
                             inner join Usuario u on h.Id_Usuario = u.Id_Usuario
                             inner join Ingrediente i on ld.Ingrediente_Id = i.Id_Ingrediente
-                            inner join Tener_Alergenos ta on i.Id_Ingrediente = ta.Ingrediente_Id
-                            inner join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno";
+                            left join Tener_Alergenos ta on i.Id_Ingrediente = ta.Ingrediente_Id
+                            left join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -121,8 +121,8 @@ public class LoteDespensaRepository : ILoteDespensaRepository
                             inner join Hosteleria h on ld.UsuarioHosteleria_Id = h.Id_Usuario
                             inner join Usuario u on h.Id_Usuario = u.Id_Usuario
                             inner join Ingrediente i on ld.Ingrediente_Id = i.Id_Ingrediente
-                            inner join Tener_Alergenos ta on i.Id_Ingrediente = ta.Ingrediente_Id
-                            inner join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno
+                            left join Tener_Alergenos ta on i.Id_Ingrediente = ta.Ingrediente_Id
+                            left join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno
                             where id_LoteDespensa = @Id";
 
             using (var command = new SqlCommand(query, connection))
@@ -193,18 +193,84 @@ public class LoteDespensaRepository : ILoteDespensaRepository
 
         return loteDespensa;
     }
-    public Task<int> Add(LoteDespensa loteDespensa)
+    public async Task<int> Add(LoteDespensa loteDespensa)
     {
-        throw new NotImplementedException();
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"Insert into Lote_Despensa
+                            (UsuarioHosteleria_Id, Ingrediente_Id, Nombre, Cantidad_Inicial, Cantidad_Stock, Fecha_Limite, Estado)
+                            OUTPUT INSERTED.Id_LoteDespensa
+                            values
+                            (@UsuarioHosteleria_Id, @Ingrediente_Id, @Nombre, @Cantidad_Inicial, @Cantidad_Stock, @Fecha_Limite, @Estado)";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@UsuarioHosteleria_Id", loteDespensa.Hosteleria_Id);
+                command.Parameters.AddWithValue("@Ingrediente_Id", loteDespensa.Ingrediente_Id);
+                command.Parameters.AddWithValue("@Nombre", loteDespensa.Nombre);
+                command.Parameters.AddWithValue("@Cantidad_Inicial", loteDespensa.Cantidad_Inicial);
+                command.Parameters.AddWithValue("@Cantidad_Stock", loteDespensa.Cantidad_Stock);
+                command.Parameters.AddWithValue("@Fecha_Limite", loteDespensa.Fecha_Limite);
+                command.Parameters.AddWithValue("@Estado", loteDespensa.Estado.ToString());
+
+                return (int)(await command.ExecuteScalarAsync() ?? 0);
+            }
+        }
     }
 
-    public Task Update(LoteDespensa loteDespensa)
+    public async Task Update(LoteDespensa loteDespensa)
     {
-        throw new NotImplementedException();
+        try
+        {
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = @"Update Lote_Despensa set
+                                UsuarioHosteleria_Id = @UsuarioHosteleria_Id,
+                                Ingrediente_Id = @Ingrediente_Id,
+                                Nombre = @Nombre,
+                                Cantidad_Inicial = @Cantidad_Inicial,
+                                Cantidad_Stock = @Cantidad_Stock,
+                                Fecha_Limite = @Fecha_Limite,
+                                Estado = @Estado
+                                where Id_LoteDespensa = @Id_LoteDespensa";
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id_LoteDespensa", loteDespensa.Id_LoteDespensa);
+                    command.Parameters.AddWithValue("@UsuarioHosteleria_Id", loteDespensa.Hosteleria_Id);
+                    command.Parameters.AddWithValue("@Ingrediente_Id", loteDespensa.Ingrediente_Id);
+                    command.Parameters.AddWithValue("@Nombre", loteDespensa.Nombre);
+                    command.Parameters.AddWithValue("@Cantidad_Inicial", loteDespensa.Cantidad_Inicial);
+                    command.Parameters.AddWithValue("@Cantidad_Stock", loteDespensa.Cantidad_Stock);
+                    command.Parameters.AddWithValue("@Fecha_Limite", loteDespensa.Fecha_Limite);
+                    command.Parameters.AddWithValue("@Estado", loteDespensa.Estado.ToString());
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        } catch(SqlException ex)
+        {
+            Console.WriteLine($"Error Sql: {ex.Message}");
+        }
     }
 
-    public Task Delete(int id)
+    public async Task Delete(int id)
     {
-        throw new NotImplementedException();
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+            
+            string query ="Delete from Lote_Despensa where Id_LoteDespensa = @Id";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", id);
+                await command.ExecuteNonQueryAsync();
+            }
+        }
     }
 }
