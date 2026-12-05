@@ -251,7 +251,7 @@ namespace Mantel0API.Controllers
                 Estado = EstadoPedidoEnum.Recibido,
                 ListaPedidosPlatos = new List<LineaPedidoPlato>()
             };
-            foreach (LineaPedidoPlato lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
+            foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
             {
                 if (lineaDtoIn.Plato_Id <= 0 || lineaDtoIn.Cantidad <= 0)
                 {
@@ -379,7 +379,7 @@ namespace Mantel0API.Controllers
                 return NotFound($"Error: No se encuentra un pedido con id {id}.");
             }
 
-            foreach (LineaPedidoPlato lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
+            foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
             {
                 if (lineaDtoIn.Plato_Id <= 0 || lineaDtoIn.Cantidad <= 0)
                 {
@@ -396,7 +396,7 @@ namespace Mantel0API.Controllers
 
             existingPedido.ListaPedidosPlatos = new List<LineaPedidoPlato>();
 
-            foreach (LineaPedidoPlato lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
+            foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
             {
                 LineaPedidoPlato linea = new LineaPedidoPlato
                 {

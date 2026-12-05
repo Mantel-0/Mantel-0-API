@@ -2,14 +2,14 @@ namespace Mantel0API.Models;
 
 public class PedidoPutDtoIn
 {
-    public List<LineaPedidoPlato> Lista_PedidoPlato { get; set; }
+    public List<LineaPedidoPlatoDtoIn> Lista_PedidoPlato { get; set; }
 
     public PedidoPutDtoIn()
     {
 
     }
 
-    public PedidoPutDtoIn(List<LineaPedidoPlato> _lista_PedidoPlato)
+    public PedidoPutDtoIn(List<LineaPedidoPlatoDtoIn> _lista_PedidoPlato)
     {
         this.Lista_PedidoPlato = _lista_PedidoPlato;
     }
