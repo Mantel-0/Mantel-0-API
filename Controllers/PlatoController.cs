@@ -12,11 +12,13 @@ namespace Mantel0API.Controllers
     {
         private readonly IPlatoRepository _platoRepository;
         private readonly IHosteleriaRepository _hosteleriaRepository;
+        private readonly IIngredienteRepository _ingredienteRepository;
 
-        public PlatoController(IPlatoRepository platoRepository, IHosteleriaRepository hosteleriaRepository)
+        public PlatoController(IPlatoRepository platoRepository, IHosteleriaRepository hosteleriaRepository, IIngredienteRepository ingredienteRepository)
         {
-            _platoRepository = platoRepository;
-            _hosteleriaRepository = hosteleriaRepository;
+            this._platoRepository = platoRepository;
+            this._hosteleriaRepository = hosteleriaRepository;
+            this._ingredienteRepository = ingredienteRepository;
         }
 
         [HttpGet]
@@ -100,6 +102,11 @@ namespace Mantel0API.Controllers
         [HttpPost]
         public async Task<ActionResult<PlatoDtoOut>> CreatePlato([FromBody] PlatoDtoIn platoDtoIn)
         {
+            if(platoDtoIn == null)
+            {
+                return BadRequest("Error: Los datos del plato son obligatorios");
+            }
+
             bool existeHosteleria = await _hosteleriaRepository.ExisteHosteleriaAsync(platoDtoIn.UsuarioHosteleria_Id);
 
             if (!existeHosteleria)
@@ -107,14 +114,36 @@ namespace Mantel0API.Controllers
                 return BadRequest($"Error: la hosteleria con id {platoDtoIn.UsuarioHosteleria_Id} no existe en nuestra base de datos.");
             }
 
+            if(platoDtoIn.Ingredientes.Count() == 0)
+            {
+                return BadRequest("Error: El plato debe contener minimo un ingrediente");
+            }
+
+            if(platoDtoIn.Ingredientes != null)
+            {
+                foreach (int idIngrediente in platoDtoIn.Ingredientes)
+                {
+                    if(idIngrediente <= 0)
+                    {
+                        return BadRequest("Error: El id del ingrediente debe ser mayor que 0");
+                    }
+
+                    Ingrediente ingrediente = await _ingredienteRepository.GetById(idIngrediente);
+                    if(ingrediente == null)
+                    {
+                        return BadRequest($"Error: No se encuentra el ingrediente con id {idIngrediente}");
+                    }
+                }
+            }
+
             DateOnly fechaActual = DateOnly.FromDateTime(DateTime.Now); 
             if (platoDtoIn.Estado == EstadoEnum.Disponible)
             {
-                fechaActual.AddDays(1);
+                fechaActual = fechaActual.AddDays(1);
             }
             else if (platoDtoIn.Estado == EstadoEnum.Congelado)
             {
-                fechaActual.AddDays(3);
+                fechaActual = fechaActual.AddDays(3);
             }
 
             Plato plato = new Plato
@@ -169,16 +198,20 @@ namespace Mantel0API.Controllers
         [HttpPut("{id:int}")]
         public async Task<ActionResult> UpdatePlato(int id, [FromBody] PlatoDtoIn platoDtoIn)
         {
+            if (id <= 0)
+            {
+                return BadRequest("Error: El id debe ser mayor que cero");
+            }
+            if(platoDtoIn == null)
+            {
+                return BadRequest("Error: Los datos del plato son obligatorios.");
+            }
+
             bool existeHosteleria = await _hosteleriaRepository.ExisteHosteleriaAsync(platoDtoIn.UsuarioHosteleria_Id);
 
             if (!existeHosteleria)
             {
                 return BadRequest($"Error: la hosteleria con id {platoDtoIn.UsuarioHosteleria_Id} no existe en nuestra base de datos.");
-            }
-
-            if (id <= 0)
-            {
-                return BadRequest("El ID debe ser mayor que cero.");
             }
 
             Plato existingPlato = await _platoRepository.GetByIdAsync(id);
@@ -188,15 +221,27 @@ namespace Mantel0API.Controllers
                 return NotFound($"Error: No se encuentra un plato con id {id}.");
             }
 
-            existingPlato.UsuarioHosteleria_Id = platoDtoIn.UsuarioHosteleria_Id;
-            existingPlato.Nombre = platoDtoIn.Nombre;
-            existingPlato.Descripcion = platoDtoIn.Descripcion;
-            existingPlato.Imagen = platoDtoIn.Imagen;
-            existingPlato.Cantidad_Inicial = platoDtoIn.Cantidad_Inicial;
-            existingPlato.Ingredientes = platoDtoIn.Ingredientes.Select(idIngrediente => new Ingrediente
+            if(platoDtoIn.Ingredientes.Count() == 0)
             {
-                Id = idIngrediente
-            }).ToList();
+                return BadRequest("Error: La lista de ingredientes no puede estar vacía.");
+            }
+
+            if(platoDtoIn.Ingredientes != null)
+            {
+                foreach (int idIngrediente in platoDtoIn.Ingredientes)
+                {
+                    if(idIngrediente <= 0)
+                    {
+                        return BadRequest("Error: El id del ingrediente debe ser mayor que 0");
+                    }
+
+                    Ingrediente ingrediente = await _ingredienteRepository.GetById(idIngrediente);
+                    if(ingrediente == null)
+                    {
+                        return BadRequest($"Error: No se encuentra el ingrediente con id {idIngrediente}");
+                    }
+                }
+            }
 
             if (platoDtoIn.Estado == EstadoEnum.Disponible && existingPlato.Estado != EstadoEnum.Disponible)
             {
@@ -207,11 +252,21 @@ namespace Mantel0API.Controllers
             {
                 existingPlato.Fecha_Limite.AddDays(3);
             }
-            
+
+            existingPlato.Id_Plato = id;
+            existingPlato.UsuarioHosteleria_Id = platoDtoIn.UsuarioHosteleria_Id;
+            existingPlato.Nombre = platoDtoIn.Nombre;
+            existingPlato.Descripcion = platoDtoIn.Descripcion;
+            existingPlato.Imagen = platoDtoIn.Imagen;
+            existingPlato.Cantidad_Inicial = platoDtoIn.Cantidad_Inicial;
             existingPlato.Fecha_Limite = existingPlato.Fecha_Limite;
             existingPlato.Estado = platoDtoIn.Estado;
+            existingPlato.Ingredientes = platoDtoIn.Ingredientes.Select(idIngrediente => new Ingrediente
+            {
+                Id = idIngrediente
+            }).ToList();
 
-            await _platoRepository.UpdateAsync(id, existingPlato);
+            await _platoRepository.UpdateAsync(existingPlato);
 
             return NoContent();
         }
