@@ -1,4 +1,3 @@
-using Mantel0.Repository;
 using Mantel0API.Repository;
 using Scalar.AspNetCore;
 

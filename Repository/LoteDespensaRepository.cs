@@ -1,9 +1,8 @@
 using Mantel0API.Enums;
 using Mantel0API.Models;
-using Mantel0API.Repository;
 using Microsoft.Data.SqlClient;
 
-namespace Mantel0.Repository;
+namespace Mantel0API.Repository;
 
 public class LoteDespensaRepository : ILoteDespensaRepository
 {
@@ -30,7 +29,8 @@ public class LoteDespensaRepository : ILoteDespensaRepository
                             inner join Usuario u on h.Id_Usuario = u.Id_Usuario
                             inner join Ingrediente i on ld.Ingrediente_Id = i.Id_Ingrediente
                             left join Tener_Alergenos ta on i.Id_Ingrediente = ta.Ingrediente_Id
-                            left join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno";
+                            left join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno
+                            order by ld.Id_LoteDespensa";
 
             using (var command = new SqlCommand(query, connection))
             {
@@ -47,7 +47,7 @@ public class LoteDespensaRepository : ILoteDespensaRepository
                             {
                                 Id_LoteDespensa = idLote,
                                 Hosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
-                                UsuarioHosteleria = new HosteleriaDtoOut
+                                UsuarioHosteleria = new Hosteleria
                                 {
                                     Id_Usuario = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
                                     Email = Convert.ToString(reader["Email"]) ?? "Null",
@@ -68,7 +68,7 @@ public class LoteDespensaRepository : ILoteDespensaRepository
                                     Longitud = Convert.ToDecimal(reader["Longitud"])
                                 },
                                 Ingrediente_Id = Convert.ToInt32(reader["Ingrediente_Id"]),
-                                Ingrediente = new IngredienteDtoOut
+                                Ingrediente = new Ingrediente
                                 {
                                     Id = Convert.ToInt32(reader["Ingrediente_Id"]),
                                     Nombre = Convert.ToString(reader["NombreIngrediente"]) ?? "Null",
@@ -87,7 +87,7 @@ public class LoteDespensaRepository : ILoteDespensaRepository
 
                         if (reader["Id_Alergeno"] != DBNull.Value)
                         {
-                            var alergeno = new AlergenoDtoOut
+                            var alergeno = new Alergeno
                             {
                                 Id = Convert.ToInt32(reader["Id_Alergeno"]),
                                 Nombre = Convert.ToString(reader["NombreAlergeno"]) ?? "Null",
@@ -139,7 +139,7 @@ public class LoteDespensaRepository : ILoteDespensaRepository
                             {
                                 Id_LoteDespensa = Convert.ToInt32(reader["Id_LoteDespensa"]),
                                 Hosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
-                                UsuarioHosteleria = new HosteleriaDtoOut
+                                UsuarioHosteleria = new Hosteleria
                                 {
                                     Id_Usuario = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
                                     Email = Convert.ToString(reader["Email"]) ?? "Null",
@@ -160,7 +160,7 @@ public class LoteDespensaRepository : ILoteDespensaRepository
                                     Longitud = Convert.ToDecimal(reader["Longitud"])
                                 },
                                 Ingrediente_Id = Convert.ToInt32(reader["Ingrediente_Id"]),
-                                Ingrediente = new IngredienteDtoOut
+                                Ingrediente = new Ingrediente
                                 {
                                     Id = Convert.ToInt32(reader["Ingrediente_Id"]),
                                     Nombre = Convert.ToString(reader["NombreIngrediente"]) ?? "Null",
@@ -177,7 +177,7 @@ public class LoteDespensaRepository : ILoteDespensaRepository
 
                         if (reader["Id_Alergeno"] != DBNull.Value)
                         {
-                            var alergeno = new AlergenoDtoOut
+                            var alergeno = new Alergeno
                             {
                                 Id = Convert.ToInt32(reader["Id_Alergeno"]),
                                 Nombre = Convert.ToString(reader["NombreAlergeno"]) ?? "Null",
@@ -215,7 +215,7 @@ public class LoteDespensaRepository : ILoteDespensaRepository
                 command.Parameters.AddWithValue("@Fecha_Limite", loteDespensa.Fecha_Limite);
                 command.Parameters.AddWithValue("@Estado", loteDespensa.Estado.ToString());
 
-                return (int)(await command.ExecuteScalarAsync() ?? 0);
+                return Convert.ToInt32(await command.ExecuteScalarAsync());
             }
         }
     }

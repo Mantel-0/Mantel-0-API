@@ -16,5 +16,6 @@ public class LoteDespensaDtoOut
     public EstadoLote EnumEstado { get; set; }
 
     public string Estado => EnumEstado == EstadoLote.Disponible ? "Disponible" 
+    : EnumEstado == EstadoLote.Agotado ? "Agotado"
     : "Caducado";
 }

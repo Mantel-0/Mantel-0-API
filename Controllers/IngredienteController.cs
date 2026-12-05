@@ -8,19 +8,19 @@ namespace Mantel0API.Controllers
     [ApiController]
     public class IngredienteController : ControllerBase
     {
-        private static List<Ingrediente> ingredientes = new List<Ingrediente>();
+        private readonly IIngredienteRepository _ingredienteRepository;
+        private readonly IAlergenoRepository _alergenoRepository;
 
-        private readonly IIngredienteRepository _repository;
-
-        public IngredienteController(IIngredienteRepository repository)
+        public IngredienteController(IIngredienteRepository ingredienteRepository, IAlergenoRepository alergenoRepository)
         {
-            _repository = repository;
+            this._ingredienteRepository = ingredienteRepository;
+            this._alergenoRepository = alergenoRepository;
         }
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<IngredienteDtoOut>>> GetIngredientes()
         {
-            IEnumerable<Ingrediente> ingredientes = await _repository.GetAll();
+            IEnumerable<Ingrediente> ingredientes = await _ingredienteRepository.GetAll();
             IEnumerable<IngredienteDtoOut> ingredienteDtoOut = ingredientes.Select(ingrediente => new IngredienteDtoOut
             {
                 Id = ingrediente.Id,
@@ -41,7 +41,12 @@ namespace Mantel0API.Controllers
         [HttpGet("{id:int}")]
         public async Task<ActionResult<IngredienteDtoOut>> GetIngrediente(int id)
         {
-            Ingrediente ingrediente = await _repository.GetById(id);
+            if (id <= 0)
+            {
+                return BadRequest("Error: El ID debe ser mayor que cero");
+            }
+
+            Ingrediente ingrediente = await _ingredienteRepository.GetById(id);
 
             if (ingrediente == null)
             {
@@ -66,8 +71,30 @@ namespace Mantel0API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<IngredienteDtoOut>> CreateIngrediente(IngredienteDtoIn ingredienteDtoIn)
+        public async Task<ActionResult<IngredienteDtoOut>> CreateIngrediente([FromBody] IngredienteDtoIn ingredienteDtoIn)
         {
+            if (ingredienteDtoIn == null)
+            {
+                return BadRequest("Error: Los datos del ingrediente son obligatorios.");
+            }
+
+            if (ingredienteDtoIn.Alergenos != null)
+            {
+                foreach (int idAlergeno in ingredienteDtoIn.Alergenos)
+                {
+                    if (idAlergeno <= 0)
+                    {
+                        return BadRequest("Error: El ID del alérgeno debe ser mayor que cero.");
+                    }
+
+                    Alergeno alergeno = await _alergenoRepository.GetById(idAlergeno);
+                    if (alergeno == null)
+                    {
+                        return BadRequest($"Error: El alérgeno con id {idAlergeno} no existe.");
+                    }
+                }
+            }
+
             Ingrediente nuevoIngrediente = new Ingrediente
             {
                 Nombre = ingredienteDtoIn.Nombre,
@@ -79,9 +106,9 @@ namespace Mantel0API.Controllers
                 }).ToList()
             };
 
-            int idIngrediente = await _repository.Add(nuevoIngrediente);
+            int idIngrediente = await _ingredienteRepository.Add(nuevoIngrediente);
 
-            Ingrediente ingrediente = await _repository.GetById(idIngrediente);
+            Ingrediente ingrediente = await _ingredienteRepository.GetById(idIngrediente);
 
             IngredienteDtoOut ingredienteDtoOut = new IngredienteDtoOut
             {
@@ -101,12 +128,34 @@ namespace Mantel0API.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<ActionResult> UpdateIngrediente(int id, IngredienteDtoIn updateIngrediente)
+        public async Task<ActionResult> UpdateIngrediente(int id, [FromBody] IngredienteDtoIn updateIngrediente)
         {
-            Ingrediente ingrediente = await _repository.GetById(id);
+            if (id <= 0)
+            {
+                return BadRequest("Error: El ID debe ser mayor que cero");
+            }
+
+            Ingrediente ingrediente = await _ingredienteRepository.GetById(id);
             if (ingrediente == null)
             {
                 return NotFound($"Error: No se encuentra el ingrediente con id {id}");
+            }
+
+            if (updateIngrediente.Alergenos != null)
+            {
+                foreach (int idAlergeno in updateIngrediente.Alergenos)
+                {
+                    if (idAlergeno <= 0)
+                    {
+                        return BadRequest("Error: El ID del alérgeno debe ser mayor que cero.");
+                    }
+
+                    Alergeno alergeno = await _alergenoRepository.GetById(idAlergeno);
+                    if (alergeno == null)
+                    {
+                        return BadRequest($"Error: El alérgeno con id {idAlergeno} no existe.");
+                    }
+                }
             }
 
             ingrediente = new Ingrediente()
@@ -121,20 +170,20 @@ namespace Mantel0API.Controllers
                 }).ToList()
             };
 
-            await _repository.Update(ingrediente);
+            await _ingredienteRepository.Update(ingrediente);
             return NoContent();
         }
 
         [HttpDelete("{id:int}")]
         public async Task<ActionResult> DeleteIngrediente(int id)
         {
-            Ingrediente ingrediente = await _repository.GetById(id);
+            Ingrediente ingrediente = await _ingredienteRepository.GetById(id);
             if (ingrediente == null)
             {
                 return NotFound($"Error: No se encuentra el ingrediente con id {id}");
             }
 
-            await _repository.Delete(id);
+            await _ingredienteRepository.Delete(id);
             return NoContent();
         }
     }

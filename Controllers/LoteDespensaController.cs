@@ -12,17 +12,21 @@ namespace Mantel0API.Controllers
     {
         private static List<LoteDespensa> loteDespensa = new List<LoteDespensa>();
 
-        private readonly ILoteDespensaRepository _repository;
+        private readonly ILoteDespensaRepository _loteDespensaRepository;
+        private readonly IHosteleriaRepository _hosteleriaRepository;
+        private readonly IIngredienteRepository _ingredienteRepository;
 
-        public LoteDespensaController(ILoteDespensaRepository repository)
+        public LoteDespensaController(ILoteDespensaRepository loteDespensaRepository, IHosteleriaRepository hosteleriaRepository, IIngredienteRepository ingredienteRepository)
         {
-            _repository = repository;
+            this._loteDespensaRepository = loteDespensaRepository;
+            this._hosteleriaRepository = hosteleriaRepository;
+            this._ingredienteRepository = ingredienteRepository;
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<LoteDespensa>>> GetLotesDespensa()
+        public async Task<ActionResult<IEnumerable<LoteDespensaDtoOut>>> GetLotesDespensa()
         {
-            IEnumerable<LoteDespensa> listaLotes = await _repository.GetAll();
+            IEnumerable<LoteDespensa> listaLotes = await _loteDespensaRepository.GetAll();
             IEnumerable<LoteDespensaDtoOut> loteDespensaDtoOut = listaLotes.Select(lote => new LoteDespensaDtoOut
             {
                 Id_LoteDespensa = lote.Id_LoteDespensa,
@@ -70,9 +74,14 @@ namespace Mantel0API.Controllers
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<LoteDespensa>> GetLoteById(int id)
+        public async Task<ActionResult<LoteDespensaDtoOut>> GetLoteById(int id)
         {
-            LoteDespensa lote = await _repository.GetById(id);
+            if(id <= 0)
+            {
+                return BadRequest("Error: El ID debe ser mayor que cero");
+            }
+
+            LoteDespensa lote = await _loteDespensaRepository.GetById(id);
 
             if (lote == null)
             {
@@ -126,8 +135,37 @@ namespace Mantel0API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<int>> CreateLoteDespensa(LoteDespensaDtoIn loteDespensaDtoIn)
+        public async Task<ActionResult<LoteDespensaDtoOut>> CreateLoteDespensa([FromBody] LoteDespensaDtoIn loteDespensaDtoIn)
         {
+            if(loteDespensaDtoIn == null)
+            {
+                return BadRequest("Error: Los datos del lote son obligatorios.");
+            }
+
+            if(loteDespensaDtoIn.Hosteleria_Id <= 0 || loteDespensaDtoIn.Ingrediente_Id <= 0)
+            {
+                return BadRequest("Error: Los IDs de hosteleria e ingrediente deben ser mayores que 0");
+            }
+
+            Hosteleria hosteleria = await _hosteleriaRepository.GetByIdAsync(loteDespensaDtoIn.Hosteleria_Id);
+
+            if(hosteleria == null)
+            {
+                return BadRequest($"Error: No se encuentra el establecimiento de hosteleria con Id {loteDespensaDtoIn.Hosteleria_Id}");
+            }
+
+            Ingrediente ingrediente = await _ingredienteRepository.GetById(loteDespensaDtoIn.Ingrediente_Id);
+
+            if(ingrediente == null)
+            {
+                return BadRequest($"Error: No se encuentra el ingrediente con Id {loteDespensaDtoIn.Ingrediente_Id}");
+            }
+
+            if(loteDespensaDtoIn.Fecha_Limite < DateTime.Now)
+            {
+                return BadRequest("Error: No se puede introducir una fecha anterior a la actual");
+            }
+
             LoteDespensa lote = new LoteDespensa
             {
                 Hosteleria_Id = loteDespensaDtoIn.Hosteleria_Id,
@@ -139,9 +177,9 @@ namespace Mantel0API.Controllers
                 Estado = EstadoLote.Disponible
             };
 
-            int idLote = await _repository.Add(lote);
+            int idLote = await _loteDespensaRepository.Add(lote);
 
-            LoteDespensa loteDespensaCreado = await _repository.GetById(idLote);
+            LoteDespensa loteDespensaCreado = await _loteDespensaRepository.GetById(idLote);
 
             LoteDespensaDtoOut loteDtoOut = new LoteDespensaDtoOut
             {
@@ -190,13 +228,37 @@ namespace Mantel0API.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<ActionResult> UpdateLoteDespensa(int id, LoteDespensaDtoIn loteDespensaDtoIn)
+        public async Task<ActionResult> UpdateLoteDespensa(int id, [FromBody] LoteDespensaDtoIn loteDespensaDtoIn)
         {
-            LoteDespensa existingLote = await _repository.GetById(id);
+            if(id <= 0)
+            {
+                return BadRequest("Error: El ID debe ser mayor que cero");
+            }
+
+            LoteDespensa existingLote = await _loteDespensaRepository.GetById(id);
 
             if (existingLote == null)
             {
                 return NotFound($"Error: No se encuentra el lote con el id {id}");
+            }
+
+            Hosteleria hosteleria = await _hosteleriaRepository.GetByIdAsync(loteDespensaDtoIn.Hosteleria_Id);
+
+            if(hosteleria == null)
+            {
+                return BadRequest($"Error: No se encuentra el establecimiento de hosteleria con Id {loteDespensaDtoIn.Hosteleria_Id}");
+            }
+
+            Ingrediente ingrediente = await _ingredienteRepository.GetById(loteDespensaDtoIn.Ingrediente_Id);
+
+            if(ingrediente == null)
+            {
+                return BadRequest($"Error: No se encuentra el ingrediente con Id {loteDespensaDtoIn.Ingrediente_Id}");
+            }
+
+            if(loteDespensaDtoIn.Fecha_Limite < DateTime.Now)
+            {
+                return BadRequest("Error: No se puede introducir una fecha anterior a la actual");
             }
 
             existingLote.Hosteleria_Id = loteDespensaDtoIn.Hosteleria_Id;
@@ -219,7 +281,7 @@ namespace Mantel0API.Controllers
                 existingLote.Estado = EstadoLote.Disponible;
             }
 
-            await _repository.Update(existingLote);
+            await _loteDespensaRepository.Update(existingLote);
 
             return NoContent();
         }
@@ -227,14 +289,19 @@ namespace Mantel0API.Controllers
         [HttpDelete("{id:int}")]
         public async Task<ActionResult> DeleteLote(int id)
         {
-            LoteDespensa loteDespensa = await _repository.GetById(id);
+            if(id <= 0)
+            {
+                return BadRequest("Error: El ID debe ser mayor que cero");
+            }
+
+            LoteDespensa loteDespensa = await _loteDespensaRepository.GetById(id);
 
             if(loteDespensa == null)
             {
                 return NotFound($"Error: No se encuentra el lote de la despensa con id {id}");
             }
 
-            await _repository.Delete(id);
+            await _loteDespensaRepository.Delete(id);
 
             return NoContent();
         }
