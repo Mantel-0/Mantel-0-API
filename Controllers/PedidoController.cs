@@ -13,12 +13,16 @@ namespace Mantel0API.Controllers
         private readonly IPedidoRepository _pedidoRepository;
         private readonly IOrganizacionRepository _organizacionRepository;
         private readonly IPlatoRepository _platoRepository;
+        private readonly ILoteDespensaRepository _loteRepository;
+        private readonly IHosteleriaRepository _hosteleriaRepository;
 
-        public PedidoController(IPedidoRepository pedidoRepository, IOrganizacionRepository organizacionRepository, IPlatoRepository platoRepository)
+        public PedidoController(IPedidoRepository pedidoRepository, IOrganizacionRepository organizacionRepository, IPlatoRepository platoRepository, ILoteDespensaRepository loteDespensaRepository, IHosteleriaRepository hosteleriaRepository)
         {
             this._pedidoRepository = pedidoRepository;
             this._organizacionRepository = organizacionRepository;
             this._platoRepository = platoRepository;
+            this._loteRepository = loteDespensaRepository;
+            this._hosteleriaRepository = hosteleriaRepository;
         }
 
         [HttpGet]
@@ -100,6 +104,72 @@ namespace Mantel0API.Controllers
                         };
 
                         pedidoDtoOut.ListaPedidosPlatos.Add(lineaDtoOut);
+                    }
+                }
+
+                foreach (LineaPedidoLote linea in pedido.ListaPedidosLoteDespensa)
+                {
+                    LoteDespensa loteDespensa = await _loteRepository.GetById(linea.LoteDespensa_Id);
+
+                    if (loteDespensa != null)
+                    {
+                        LoteDespensaDtoOut loteDespensaDtoOut = new LoteDespensaDtoOut
+                        {
+                            Id_LoteDespensa = loteDespensa.Id_LoteDespensa,
+                            UsuarioHosteleria = new HosteleriaDtoOut
+                            {
+                                Id_Usuario = loteDespensa.Hosteleria_Id,
+                                Email = loteDespensa.UsuarioHosteleria.Email,
+                                Telefono = loteDespensa.UsuarioHosteleria.Telefono,
+                                Fecha_Registro = loteDespensa.UsuarioHosteleria.Fecha_Registro,
+                                Nombre_Comercial = loteDespensa.UsuarioHosteleria.Nombre_Comercial,
+                                CIF = loteDespensa.UsuarioHosteleria.CIF,
+                                Persona_Contacto = loteDespensa.UsuarioHosteleria.Persona_Contacto,
+                                Direccion = loteDespensa.UsuarioHosteleria.Direccion,
+                                Codigo_Postal = loteDespensa.UsuarioHosteleria.Codigo_Postal,
+                                Ciudad = loteDespensa.UsuarioHosteleria.Ciudad,
+                                Provincia = loteDespensa.UsuarioHosteleria.Provincia,
+                                Rol = loteDespensa.UsuarioHosteleria.Rol,
+                                Tipo_Establecimiento = loteDespensa.UsuarioHosteleria.Tipo_Establecimiento,
+                                Horario_Apertura = loteDespensa.UsuarioHosteleria.Horario_Apertura,
+                                Horario_Cierre = loteDespensa.UsuarioHosteleria.Horario_Cierre,
+                                Latitud = loteDespensa.UsuarioHosteleria.Latitud,
+                                Longitud = loteDespensa.UsuarioHosteleria.Longitud
+                            },
+
+                            Ingrediente = new IngredienteDtoOut
+                            {
+                                Id = loteDespensa.Ingrediente_Id,
+                                Nombre = loteDespensa.Ingrediente.Nombre,
+                                Descripcion = loteDespensa.Ingrediente.Descripcion,
+                                Imagen = loteDespensa.Ingrediente.Imagen,
+
+                                Alergenos = loteDespensa.Ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                                {
+                                    Id = alergeno.Id,
+                                    Nombre = alergeno.Nombre,
+                                    Descripcion = alergeno.Descripcion
+                                }).ToList()
+                            },
+
+                            Nombre = loteDespensa.Nombre,
+                            Cantidad_Inicial = loteDespensa.Cantidad_Inicial,
+                            Cantidad_Stock = loteDespensa.Cantidad_Stock,
+                            Fecha_Limite = loteDespensa.Fecha_Limite,
+                            EnumEstado = loteDespensa.Estado
+                        };
+
+                        LineaPedidoLoteDtoOut lineaDtoOut = new LineaPedidoLoteDtoOut
+                        {
+                            Cantidad = linea.Cantidad,
+
+                            ListadoLotesDespensa = new List<LoteDespensaDtoOut>
+                            {
+                                loteDespensaDtoOut
+                            }
+                        };
+
+                        pedidoDtoOut.ListaPedidosLotes.Add(lineaDtoOut);
                     }
                 }
 
