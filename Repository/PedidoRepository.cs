@@ -132,7 +132,8 @@ public class PedidoRepository : IPedidoRepository
             string query = @"SELECT p.Id_Pedido, p.UsuarioOrganizacion_Id, p.Fecha_Hora, p.Estado, 
                         u.Id_Usuario, u.Email, u.Contrasenia, u.Telefono, u.Fecha_Registro, u.Nombre_Comercial, u.CIF, u.Persona_Contacto, u.Direccion, u.Codigo_Postal, u.Ciudad, u.Provincia, u.Rol, 
                         o.Numero_Registro_Asociaciones, o.Tipo_Entidad, o.Numero_Beneficiarios,
-                        l.Pedido_Id, l.Plato_Id, l.Cantidad
+                        l.Pedido_Id, l.Plato_Id, l.Cantidad,
+                        lpl.Pedido_Id PedidoIdLote, lpl.LoteDespensa_Id, lpl.Cantidad as CantidadLote
                         FROM Pedido p
                         INNER JOIN Organizacion o 
                             ON p.UsuarioOrganizacion_Id = o.Id_Usuario
@@ -140,6 +141,8 @@ public class PedidoRepository : IPedidoRepository
                             ON o.Id_Usuario = u.Id_Usuario
                         LEFT JOIN Linea_Pedido_Plato l
                             ON p.Id_Pedido = l.Pedido_Id
+                        LEFT JOIN Linea_Pedido_Lote lpl
+                                ON p.Id_Pedido = lpl.Pedido_Id
                         WHERE p.Id_Pedido = @Id
                         ORDER BY p.Id_Pedido";
 
@@ -185,14 +188,34 @@ public class PedidoRepository : IPedidoRepository
 
                         if (reader["Pedido_Id"] != DBNull.Value)
                         {
-                            var lineaPedido = new LineaPedidoPlato
+                            int platoId = Convert.ToInt32(reader["Plato_Id"]);
+                            if (!pedido.ListaPedidosPlatos.Any(plato => plato.Plato_Id == platoId))
                             {
-                                Pedido_Id = Convert.ToInt32(reader["Pedido_Id"]),
-                                Plato_Id = Convert.ToInt32(reader["Plato_Id"]),
-                                Cantidad = Convert.ToInt32(reader["Cantidad"])
-                            };
+                                LineaPedidoPlato lineaPedido = new LineaPedidoPlato
+                                {
+                                    Pedido_Id = Convert.ToInt32(reader["Pedido_Id"]),
+                                    Plato_Id = Convert.ToInt32(reader["Plato_Id"]),
+                                    Cantidad = Convert.ToInt32(reader["Cantidad"])
+                                };
 
-                            pedido.ListaPedidosPlatos.Add(lineaPedido);
+                                pedido.ListaPedidosPlatos.Add(lineaPedido);
+                            }
+                        }
+
+                        if (reader["PedidoIdLote"] != DBNull.Value)
+                        {
+                            int loteId = Convert.ToInt32(reader["LoteDespensa_Id"]);
+                            if (!pedido.ListaPedidosLoteDespensa.Any(lote => lote.LoteDespensa_Id == loteId))
+                            {
+                                LineaPedidoLote lineaPedidoLote = new LineaPedidoLote
+                                {
+                                    Pedido_Id = Convert.ToInt32(reader["PedidoIdLote"]),
+                                    LoteDespensa_Id = Convert.ToInt32(reader["LoteDespensa_Id"]),
+                                    Cantidad = Convert.ToInt32(reader["CantidadLote"])
+                                };
+
+                                pedido.ListaPedidosLoteDespensa.Add(lineaPedidoLote);
+                            }
                         }
                     }
                 }
