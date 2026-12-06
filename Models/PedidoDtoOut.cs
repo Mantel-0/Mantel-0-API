@@ -18,5 +18,6 @@ public class PedidoDtoOut
     ? "Preparado"
     : "Enviado";
     public List<LineaPedidoPlatoDtoOut> ListaPedidosPlatos { get; set; }
+    public List<LineaPedidoLoteDtoOut> ListaPedidosLotes {get; set;} 
 
 }
