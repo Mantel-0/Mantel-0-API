@@ -134,6 +134,8 @@ CREATE TABLE Linea_Pedido_Lote(
 
     CONSTRAINT FK_Linea_Pedido_Lote_Pedido FOREIGN KEY (Pedido_Id) REFERENCES Pedido(Id_Pedido) ON DELETE CASCADE,
     CONSTRAINT FK_Linea_Pedido_Lote_LoteDespensa FOREIGN KEY (LoteDespensa_Id) REFERENCES Lote_Despensa(Id_LoteDespensa) ON DELETE CASCADE   
+);
+
 CREATE TABLE Linea_Pedido_Plato(
     Id_Linea_Pedido_Plato INT IDENTITY(1,1) PRIMARY KEY,
     Pedido_Id INT NOT NULL,
@@ -327,9 +329,6 @@ VALUES
 (4, 5, 15),
 (5, 4, 5),
 (5, 6, 4);
-(2, '2026-12-02 09:00:00', 'EnCurso'),
-(1, '2026-12-02 11:45:00', 'Preparado'),
-(1, '2026-12-02 16:20:00', 'Enviado');
 
 INSERT INTO Linea_Pedido_Plato(Pedido_Id, Plato_Id, Cantidad)
 VALUES
