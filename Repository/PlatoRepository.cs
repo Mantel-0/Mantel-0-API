@@ -225,7 +225,7 @@ public class PlatoRepository : IPlatoRepository
         }
     }
 
-    public async Task UpdateAsync(int id, Plato plato)
+    public async Task UpdateAsync(Plato plato)
     {
         try
         {
@@ -246,7 +246,7 @@ public class PlatoRepository : IPlatoRepository
 
                 using (var command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@Id_Plato", id);
+                    command.Parameters.AddWithValue("@Id_Plato", plato.Id_Plato);
                     command.Parameters.AddWithValue("@UsuarioHosteleria_Id", plato.UsuarioHosteleria_Id);
                     command.Parameters.AddWithValue("@Nombre", plato.Nombre);
                     command.Parameters.AddWithValue("@Descripcion", plato.Descripcion);
@@ -263,7 +263,7 @@ public class PlatoRepository : IPlatoRepository
                                                     where Plato_Id = @Plato_Id";
                 
                 using (var commandDelete = new SqlCommand(queryDeleteIngredientes, connection)){
-                    commandDelete.Parameters.AddWithValue("@Plato_Id", id);
+                    commandDelete.Parameters.AddWithValue("@Plato_Id", plato.Id_Plato);
                     await commandDelete.ExecuteNonQueryAsync();
                 }
 
@@ -275,7 +275,7 @@ public class PlatoRepository : IPlatoRepository
                     
                     using (var commandIngrediente = new SqlCommand(queryIngrediente, connection))
                     {
-                        commandIngrediente.Parameters.AddWithValue("@Plato_Id", id);
+                        commandIngrediente.Parameters.AddWithValue("@Plato_Id", plato.Id_Plato);
                         commandIngrediente.Parameters.AddWithValue("@Ingrediente_Id", ingrediente.Id);
                         await commandIngrediente.ExecuteNonQueryAsync();
                     }

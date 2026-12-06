@@ -112,6 +112,30 @@ CREATE TABLE Pedido (
     REFERENCES Organizacion(Id_Usuario)
 );
 
+CREATE TABLE Lote_Despensa(
+    Id_LoteDespensa INT IDENTITY(1,1) PRIMARY KEY,
+    UsuarioHosteleria_Id INT NOT NULL,
+    Ingrediente_Id INT NOT NULL,
+    Nombre NVARCHAR(200) NOT NULL,
+    Cantidad_Inicial INT NOT NULL,
+    Cantidad_Stock INT NOT NULL,
+    Fecha_Limite DATE NOT NULL,
+    Estado NVARCHAR(50) NOT NULL,
+
+    CONSTRAINT FK_LoteDespensa_UsuarioHosteleria FOREIGN KEY (UsuarioHosteleria_Id) REFERENCES Hosteleria(Id_Usuario) ON DELETE CASCADE,
+    CONSTRAINT FK_LoteDespensa_Ingrediente FOREIGN KEY (Ingrediente_Id) REFERENCES Ingrediente(Id_Ingrediente) ON DELETE CASCADE
+);
+
+CREATE TABLE Linea_Pedido_Lote(
+    Id_PedidoLinea_Lote INT IDENTITY(1,1) PRIMARY KEY,
+    Pedido_Id INT NOT NULL,
+    LoteDespensa_Id INT NOT NULL,
+    Cantidad INT NOT NULL,
+
+    CONSTRAINT FK_Linea_Pedido_Lote_Pedido FOREIGN KEY (Pedido_Id) REFERENCES Pedido(Id_Pedido) ON DELETE CASCADE,
+    CONSTRAINT FK_Linea_Pedido_Lote_LoteDespensa FOREIGN KEY (LoteDespensa_Id) REFERENCES Lote_Despensa(Id_LoteDespensa) ON DELETE CASCADE   
+);
+
 CREATE TABLE Linea_Pedido_Plato(
     Id_Linea_Pedido_Plato INT IDENTITY(1,1) PRIMARY KEY,
     Pedido_Id INT NOT NULL,
@@ -276,9 +300,35 @@ INSERT INTO Pedido (
 VALUES
 (1, '2026-12-01 10:30:00', 'Recibido'),
 (2, '2026-12-01 12:15:00', 'EnCurso'),
-(2, '2026-12-02 09:00:00', 'EnCurso'),
-(1, '2026-12-02 11:45:00', 'Preparado'),
+(1, '2026-12-02 09:00:00', 'EnCurso'),
+(2, '2026-12-02 11:45:00', 'Preparado'),
 (1, '2026-12-02 16:20:00', 'Enviado');
+
+INSERT INTO Lote_Despensa (
+    UsuarioHosteleria_Id, Ingrediente_Id, Nombre, Cantidad_Inicial, Cantidad_Stock, Fecha_Limite, Estado
+)
+VALUES
+(3, 1, 'Tomates maduros (Caja 10kg)', 20, 10, '2026-12-08', 'Disponible'),
+(3, 2, 'Pan del día (Barras)', 30, 0, '2026-12-04', 'Agotado'),
+(4, 3, 'Leche entera (Briks 1L)', 40, 20, '2026-12-15', 'Disponible'),
+(4, 4, 'Patatas de guarnición (Sacos 5kg)', 15, 5, '2026-12-20', 'Disponible'),
+(3, 5, 'Yogures naturales (Packs x4)', 25, 0, '2026-12-10', 'Agotado'),
+(4, 6, 'Manzanas Golden (Cajas 8kg)', 12, 8, '2026-12-18', 'Disponible');
+
+INSERT INTO Linea_Pedido_Lote (
+    Pedido_Id, LoteDespensa_Id, Cantidad
+)
+VALUES
+(1, 1, 5),
+(1, 2, 30),
+(2, 3, 12),
+(2, 4, 5),
+(3, 1, 5),
+(3, 5, 10),
+(4, 3, 8),
+(4, 5, 15),
+(5, 4, 5),
+(5, 6, 4);
 
 INSERT INTO Linea_Pedido_Plato(Pedido_Id, Plato_Id, Cantidad)
 VALUES
