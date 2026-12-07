@@ -130,6 +130,7 @@ namespace Mantel0API.Controllers
 
             existingOrganizacion.Email = updateOrganizacionDtoIn.Email;
             existingOrganizacion.Telefono = updateOrganizacionDtoIn.Telefono;
+            existingOrganizacion.Password = updateOrganizacionDtoIn.Password;
             existingOrganizacion.Nombre_Comercial = updateOrganizacionDtoIn.Nombre_Comercial;
             existingOrganizacion.CIF = updateOrganizacionDtoIn.CIF;
             existingOrganizacion.Persona_Contacto = updateOrganizacionDtoIn.Persona_Contacto;

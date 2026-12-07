@@ -114,9 +114,9 @@ namespace Mantel0API.Controllers
                 return BadRequest($"Error: la hosteleria con id {platoDtoIn.UsuarioHosteleria_Id} no existe en nuestra base de datos.");
             }
 
-            if(platoDtoIn.Ingredientes.Count() == 0)
+            if(platoDtoIn.Ingredientes == null || !platoDtoIn.Ingredientes.Any())
             {
-                return BadRequest("Error: El plato debe contener minimo un ingrediente");
+                return BadRequest("Error: La lista de ingredientes no puede estar vacía.");
             }
 
             if(platoDtoIn.Ingredientes != null)
@@ -221,7 +221,7 @@ namespace Mantel0API.Controllers
                 return NotFound($"Error: No se encuentra un plato con id {id}.");
             }
 
-            if(platoDtoIn.Ingredientes.Count() == 0)
+            if(platoDtoIn.Ingredientes == null || !platoDtoIn.Ingredientes.Any())
             {
                 return BadRequest("Error: La lista de ingredientes no puede estar vacía.");
             }
@@ -250,7 +250,7 @@ namespace Mantel0API.Controllers
             
             if (platoDtoIn.Estado == EstadoEnum.Congelado && existingPlato.Estado == EstadoEnum.Disponible)
             {
-                existingPlato.Fecha_Limite.AddDays(3);
+                existingPlato.Fecha_Limite = existingPlato.Fecha_Limite.AddDays(3);
             }
 
             existingPlato.Id_Plato = id;
@@ -259,7 +259,6 @@ namespace Mantel0API.Controllers
             existingPlato.Descripcion = platoDtoIn.Descripcion;
             existingPlato.Imagen = platoDtoIn.Imagen;
             existingPlato.Cantidad_Inicial = platoDtoIn.Cantidad_Inicial;
-            existingPlato.Fecha_Limite = existingPlato.Fecha_Limite;
             existingPlato.Estado = platoDtoIn.Estado;
             existingPlato.Ingredientes = platoDtoIn.Ingredientes.Select(idIngrediente => new Ingrediente
             {

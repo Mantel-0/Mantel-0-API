@@ -55,7 +55,8 @@ namespace Mantel0API.Controllers
                     },
                     Fecha_Hora = pedido.Fecha_Hora,
                     EstadoPedidoEnum = pedido.Estado,
-                    ListaPedidosPlatos = new List<LineaPedidoPlatoDtoOut>()
+                    ListaPedidosPlatos = new List<LineaPedidoPlatoDtoOut>(),
+                    ListaPedidosLotes = new List<LineaPedidoLoteDtoOut>()
                 };
 
                 foreach (LineaPedidoPlato linea in pedido.ListaPedidosPlatos)
@@ -216,7 +217,8 @@ namespace Mantel0API.Controllers
                 },
                 Fecha_Hora = pedido.Fecha_Hora,
                 EstadoPedidoEnum = pedido.Estado,
-                ListaPedidosPlatos = new List<LineaPedidoPlatoDtoOut>()
+                ListaPedidosPlatos = new List<LineaPedidoPlatoDtoOut>(),
+                ListaPedidosLotes = new List<LineaPedidoLoteDtoOut>()
             };
 
             foreach (LineaPedidoPlato linea in pedido.ListaPedidosPlatos)
