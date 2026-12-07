@@ -384,5 +384,45 @@ namespace Mantel0API.Controllers
 
             return Ok(platosDtoOut);
         }
+
+        [HttpGet("estado/{estado}")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByEstado(string estado)
+        {
+            if (!Enum.TryParse<EstadoEnum>(estado, true, out EstadoEnum estadoEnum)
+                || !Enum.IsDefined(typeof(EstadoEnum), estadoEnum))
+            {
+                return BadRequest("Error: El estado indicado no es válido. Los estados permitidos son Disponible, Congelado y Agotado.");
+            }
+
+            IEnumerable<Plato> platos = await _platoRepository.GetByEstadoAsync(estadoEnum);
+
+            IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
+            {
+                Id_Plato = plato.Id_Plato,
+                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                Nombre = plato.Nombre,
+                Descripcion = plato.Descripcion,
+                Imagen = plato.Imagen,
+                Cantidad_Inicial = plato.Cantidad_Inicial,
+                Cantidad_Stock = plato.Cantidad_Stock,
+                Fecha_Limite = plato.Fecha_Limite,
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    IdIngrediente = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        IdAlergeno = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
+            });
+
+            return Ok(platosDtoOut);
+        }
     }
 }

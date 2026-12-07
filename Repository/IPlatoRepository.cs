@@ -1,3 +1,4 @@
+using Mantel0API.Enums;
 using Mantel0API.Models;
 
 namespace Mantel0API.Repository;
@@ -11,4 +12,5 @@ public interface IPlatoRepository
     Task DeleteAsync(int id);
     Task<IEnumerable<Plato>> GetByHosteleriaAsync(int idHosteleria);
     Task<IEnumerable<Plato>> GetByAlergenoAsync(int idAlergeno);
+    Task<IEnumerable<Plato>> GetByEstadoAsync(EstadoEnum estado);
 }
