@@ -13,12 +13,14 @@ namespace Mantel0API.Controllers
         private readonly IPlatoRepository _platoRepository;
         private readonly IHosteleriaRepository _hosteleriaRepository;
         private readonly IIngredienteRepository _ingredienteRepository;
+        private readonly IAlergenoRepository _alergenoRepository;
 
-        public PlatoController(IPlatoRepository platoRepository, IHosteleriaRepository hosteleriaRepository, IIngredienteRepository ingredienteRepository)
+        public PlatoController(IPlatoRepository platoRepository, IHosteleriaRepository hosteleriaRepository, IIngredienteRepository ingredienteRepository, IAlergenoRepository alergenoRepository)
         {
             this._platoRepository = platoRepository;
             this._hosteleriaRepository = hosteleriaRepository;
             this._ingredienteRepository = ingredienteRepository;
+            this._alergenoRepository = alergenoRepository;
         }
 
         [HttpGet]
@@ -39,13 +41,13 @@ namespace Mantel0API.Controllers
                 EstadoEnum = plato.Estado,
                 Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
                 {
-                    Id = ingrediente.Id,
+                    IdIngrediente = ingrediente.Id,
                     Nombre = ingrediente.Nombre,
                     Descripcion = ingrediente.Descripcion,
                     Imagen = ingrediente.Imagen,
                     Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                     {
-                        Id = alergeno.Id,
+                        IdAlergeno = alergeno.Id,
                         Nombre = alergeno.Nombre,
                         Descripcion = alergeno.Descripcion
                     }).ToList()
@@ -83,13 +85,13 @@ namespace Mantel0API.Controllers
                 EstadoEnum = plato.Estado,
                 Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
                 {
-                    Id = ingrediente.Id,
+                    IdIngrediente = ingrediente.Id,
                     Nombre = ingrediente.Nombre,
                     Descripcion = ingrediente.Descripcion,
                     Imagen = ingrediente.Imagen,
                     Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                     {
-                        Id = alergeno.Id,
+                        IdAlergeno = alergeno.Id,
                         Nombre = alergeno.Nombre,
                         Descripcion = alergeno.Descripcion
                     }).ToList()
@@ -102,7 +104,7 @@ namespace Mantel0API.Controllers
         [HttpPost]
         public async Task<ActionResult<PlatoDtoOut>> CreatePlato([FromBody] PlatoDtoIn platoDtoIn)
         {
-            if(platoDtoIn == null)
+            if (platoDtoIn == null)
             {
                 return BadRequest("Error: Los datos del plato son obligatorios");
             }
@@ -119,24 +121,24 @@ namespace Mantel0API.Controllers
                 return BadRequest("Error: La lista de ingredientes no puede estar vacía.");
             }
 
-            if(platoDtoIn.Ingredientes != null)
+            if (platoDtoIn.Ingredientes != null)
             {
                 foreach (int idIngrediente in platoDtoIn.Ingredientes)
                 {
-                    if(idIngrediente <= 0)
+                    if (idIngrediente <= 0)
                     {
                         return BadRequest("Error: El id del ingrediente debe ser mayor que 0");
                     }
 
                     Ingrediente ingrediente = await _ingredienteRepository.GetById(idIngrediente);
-                    if(ingrediente == null)
+                    if (ingrediente == null)
                     {
                         return BadRequest($"Error: No se encuentra el ingrediente con id {idIngrediente}");
                     }
                 }
             }
 
-            DateOnly fechaActual = DateOnly.FromDateTime(DateTime.Now); 
+            DateOnly fechaActual = DateOnly.FromDateTime(DateTime.Now);
             if (platoDtoIn.Estado == EstadoEnum.Disponible)
             {
                 fechaActual = fechaActual.AddDays(1);
@@ -179,13 +181,13 @@ namespace Mantel0API.Controllers
                 EstadoEnum = platoCreado.Estado,
                 Ingredientes = platoCreado.Ingredientes.Select(ingrediente => new IngredienteDtoOut
                 {
-                    Id = ingrediente.Id,
+                    IdIngrediente = ingrediente.Id,
                     Nombre = ingrediente.Nombre,
                     Descripcion = ingrediente.Descripcion,
                     Imagen = ingrediente.Imagen,
                     Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                     {
-                        Id = alergeno.Id,
+                        IdAlergeno = alergeno.Id,
                         Nombre = alergeno.Nombre,
                         Descripcion = alergeno.Descripcion
                     }).ToList()
@@ -202,7 +204,7 @@ namespace Mantel0API.Controllers
             {
                 return BadRequest("Error: El id debe ser mayor que cero");
             }
-            if(platoDtoIn == null)
+            if (platoDtoIn == null)
             {
                 return BadRequest("Error: Los datos del plato son obligatorios.");
             }
@@ -226,17 +228,17 @@ namespace Mantel0API.Controllers
                 return BadRequest("Error: La lista de ingredientes no puede estar vacía.");
             }
 
-            if(platoDtoIn.Ingredientes != null)
+            if (platoDtoIn.Ingredientes != null)
             {
                 foreach (int idIngrediente in platoDtoIn.Ingredientes)
                 {
-                    if(idIngrediente <= 0)
+                    if (idIngrediente <= 0)
                     {
                         return BadRequest("Error: El id del ingrediente debe ser mayor que 0");
                     }
 
                     Ingrediente ingrediente = await _ingredienteRepository.GetById(idIngrediente);
-                    if(ingrediente == null)
+                    if (ingrediente == null)
                     {
                         return BadRequest($"Error: No se encuentra el ingrediente con id {idIngrediente}");
                     }
@@ -247,7 +249,7 @@ namespace Mantel0API.Controllers
             {
                 return BadRequest($"Error: No se puede volver al estado Disponible si ya está Congelado");
             }
-            
+
             if (platoDtoIn.Estado == EstadoEnum.Congelado && existingPlato.Estado == EstadoEnum.Disponible)
             {
                 existingPlato.Fecha_Limite = existingPlato.Fecha_Limite.AddDays(3);
@@ -300,6 +302,214 @@ namespace Mantel0API.Controllers
 
             IEnumerable<PlatoEstadisticasDtoOut> topMasRescatados = await _platoRepository.GetTopPlatosMasRescatadosAsync(top);
             return Ok(topMasRescatados);
+        }
+        
+        [HttpGet("hosteleria/{idHosteleria:int}")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByHosteleria(int idHosteleria)
+        {
+            if (idHosteleria <= 0)
+            {
+                return BadRequest("El ID de la hostelería debe ser mayor que cero.");
+            }
+
+            bool existeHosteleria = await _hosteleriaRepository.ExisteHosteleriaAsync(idHosteleria);
+
+            if (!existeHosteleria)
+            {
+                return NotFound($"Error: No se encuentra la hostelería con id {idHosteleria}.");
+            }
+
+            IEnumerable<Plato> platos = await _platoRepository.GetByHosteleriaAsync(idHosteleria);
+
+            IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
+            {
+                Id_Plato = plato.Id_Plato,
+                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                Nombre = plato.Nombre,
+                Descripcion = plato.Descripcion,
+                Imagen = plato.Imagen,
+                Cantidad_Inicial = plato.Cantidad_Inicial,
+                Cantidad_Stock = plato.Cantidad_Stock,
+                Fecha_Limite = plato.Fecha_Limite,
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    IdIngrediente = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        IdAlergeno = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
+            });
+
+            return Ok(platosDtoOut);
+        }
+
+        [HttpGet("alergeno/{idAlergeno:int}")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByAlergeno(int idAlergeno)
+        {
+            if (idAlergeno <= 0)
+            {
+                return BadRequest("El ID del alérgeno debe ser mayor que cero.");
+            }
+
+            Alergeno alergeno = await _alergenoRepository.GetById(idAlergeno);
+
+            if (alergeno == null)
+            {
+                return NotFound($"Error: No se encuentra el alérgeno con id {idAlergeno}.");
+            }
+
+            IEnumerable<Plato> platos = await _platoRepository.GetByAlergenoAsync(idAlergeno);
+
+            IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
+            {
+                Id_Plato = plato.Id_Plato,
+                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                Nombre = plato.Nombre,
+                Descripcion = plato.Descripcion,
+                Imagen = plato.Imagen,
+                Cantidad_Inicial = plato.Cantidad_Inicial,
+                Cantidad_Stock = plato.Cantidad_Stock,
+                Fecha_Limite = plato.Fecha_Limite,
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    IdIngrediente = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        IdAlergeno = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
+            });
+
+            return Ok(platosDtoOut);
+        }
+
+        [HttpGet("estado/{estado}")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByEstado(string estado)
+        {
+            if (!Enum.TryParse<EstadoEnum>(estado, true, out EstadoEnum estadoEnum)
+                || !Enum.IsDefined(typeof(EstadoEnum), estadoEnum))
+            {
+                return BadRequest("Error: El estado indicado no es válido. Los estados permitidos son Disponible, Congelado y Agotado.");
+            }
+
+            IEnumerable<Plato> platos = await _platoRepository.GetByEstadoAsync(estadoEnum);
+
+            IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
+            {
+                Id_Plato = plato.Id_Plato,
+                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                Nombre = plato.Nombre,
+                Descripcion = plato.Descripcion,
+                Imagen = plato.Imagen,
+                Cantidad_Inicial = plato.Cantidad_Inicial,
+                Cantidad_Stock = plato.Cantidad_Stock,
+                Fecha_Limite = plato.Fecha_Limite,
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    IdIngrediente = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        IdAlergeno = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
+            });
+
+            return Ok(platosDtoOut);
+        }
+
+        [HttpGet("buscar/{nombre}")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> BuscarPlatosPorNombre(string nombre)
+        {
+            if (string.IsNullOrWhiteSpace(nombre))
+            {
+                return BadRequest("Error: Debes indicar un término de búsqueda.");
+            }
+
+            IEnumerable<Plato> platos = await _platoRepository.GetAllAsync();
+            IEnumerable<PlatoDtoOut> platosResultado = platos
+                .Where(plato => plato.Nombre.Contains(nombre, StringComparison.OrdinalIgnoreCase))
+                .Select(plato => new PlatoDtoOut
+                {
+                    Id_Plato = plato.Id_Plato,
+                    UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                    Nombre = plato.Nombre,
+                    Descripcion = plato.Descripcion,
+                    Imagen = plato.Imagen,
+                    Cantidad_Inicial = plato.Cantidad_Inicial,
+                    Cantidad_Stock = plato.Cantidad_Stock,
+                    Fecha_Limite = plato.Fecha_Limite,
+                    EstadoEnum = plato.Estado,
+                    Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                    {
+                        IdIngrediente = ingrediente.Id,
+                        Nombre = ingrediente.Nombre,
+                        Descripcion = ingrediente.Descripcion,
+                        Imagen = ingrediente.Imagen,
+                        Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                        {
+                            IdAlergeno = alergeno.Id,
+                            Nombre = alergeno.Nombre,
+                            Descripcion = alergeno.Descripcion
+                        }).ToList()
+                    }).ToList()
+                }).ToList();
+
+            return Ok(platosResultado);
+        }
+
+        [HttpGet("ordenarPorFechaYNombre")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosOrdenados()
+        {
+            IEnumerable<Plato> platos = await _platoRepository.GetAllAsync();
+
+            platos = platos.OrderBy(plato => plato.Fecha_Limite).ThenBy(plato => plato.Nombre);
+
+            IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
+            {
+                Id_Plato = plato.Id_Plato,
+                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                Nombre = plato.Nombre,
+                Descripcion = plato.Descripcion,
+                Imagen = plato.Imagen,
+                Cantidad_Inicial = plato.Cantidad_Inicial,
+                Cantidad_Stock = plato.Cantidad_Stock,
+                Fecha_Limite = plato.Fecha_Limite,
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    IdIngrediente = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        IdAlergeno = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
+            });
+
+            return Ok(platosDtoOut);
         }
     }
 }

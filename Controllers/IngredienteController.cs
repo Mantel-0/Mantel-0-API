@@ -23,13 +23,13 @@ namespace Mantel0API.Controllers
             IEnumerable<Ingrediente> ingredientes = await _ingredienteRepository.GetAll();
             IEnumerable<IngredienteDtoOut> ingredienteDtoOut = ingredientes.Select(ingrediente => new IngredienteDtoOut
             {
-                Id = ingrediente.Id,
+                IdIngrediente = ingrediente.Id,
                 Nombre = ingrediente.Nombre,
                 Descripcion = ingrediente.Descripcion,
                 Imagen = ingrediente.Imagen,
                 Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                 {
-                    Id = alergeno.Id,
+                    IdAlergeno = alergeno.Id,
                     Nombre = alergeno.Nombre,
                     Descripcion = alergeno.Descripcion,
                 }).ToList()
@@ -55,13 +55,13 @@ namespace Mantel0API.Controllers
 
             IngredienteDtoOut ingredienteDtoOut = new IngredienteDtoOut
             {
-                Id = ingrediente.Id,
+                IdIngrediente = ingrediente.Id,
                 Nombre = ingrediente.Nombre,
                 Descripcion = ingrediente.Descripcion,
                 Imagen = ingrediente.Imagen,
                 Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                 {
-                    Id = alergeno.Id,
+                    IdAlergeno = alergeno.Id,
                     Nombre = alergeno.Nombre,
                     Descripcion = alergeno.Descripcion,
                 }).ToList()
@@ -112,13 +112,13 @@ namespace Mantel0API.Controllers
 
             IngredienteDtoOut ingredienteDtoOut = new IngredienteDtoOut
             {
-                Id = idIngrediente,
+                IdIngrediente = idIngrediente,
                 Nombre = ingrediente.Nombre,
                 Descripcion = ingrediente.Descripcion,
                 Imagen = ingrediente.Imagen,
                 Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                 {
-                    Id = alergeno.Id,
+                    IdAlergeno = alergeno.Id,
                     Nombre = alergeno.Nombre,
                     Descripcion = alergeno.Descripcion,
                 }).ToList()
@@ -185,6 +185,72 @@ namespace Mantel0API.Controllers
 
             await _ingredienteRepository.Delete(id);
             return NoContent();
+        }
+
+        [HttpGet("alergeno/{idAlergeno:int}")]
+        public async Task<ActionResult<IEnumerable<IngredienteDtoOut>>> GetIngredientesByAlergeno(int idAlergeno)
+        {
+            if (idAlergeno <= 0)
+            {
+                return BadRequest("Error: El ID del alérgeno debe ser mayor que cero.");
+            }
+
+            Alergeno alergeno = await _alergenoRepository.GetById(idAlergeno);
+
+            if (alergeno == null)
+            {
+                return NotFound($"Error: No se encuentra el alérgeno con id {idAlergeno}.");
+            }
+
+            IEnumerable<Ingrediente> ingredientes = await _ingredienteRepository.GetByAlergeno(idAlergeno);
+
+            IEnumerable<IngredienteDtoOut> ingredientesDtoOut = ingredientes.Select(ingrediente => new IngredienteDtoOut
+            {
+                IdIngrediente = ingrediente.Id,
+                Nombre = ingrediente.Nombre,
+                Descripcion = ingrediente.Descripcion,
+                Imagen = ingrediente.Imagen,
+                Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                {
+                    IdAlergeno = alergeno.Id,
+                    Nombre = alergeno.Nombre,
+                    Descripcion = alergeno.Descripcion
+                }).ToList()
+            });
+
+            return Ok(ingredientesDtoOut);
+        }
+
+        [HttpGet("filtrar")]
+        public async Task<ActionResult<IEnumerable<IngredienteDtoOut>>> FiltrarIngredientes([FromQuery] string? nombre, [FromQuery] string? alergeno)
+        {
+            IEnumerable<Ingrediente> ingredientes = await _ingredienteRepository.GetAll();
+
+            if (!string.IsNullOrWhiteSpace(nombre))
+            {
+                ingredientes = ingredientes.Where(ingrediente => ingrediente.Nombre != null && ingrediente.Nombre.Contains(nombre, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(alergeno))
+            {
+                ingredientes = ingredientes.Where(ingrediente => ingrediente.Alergenos.Any(a => a.Nombre != null && a.Nombre.Contains(alergeno, StringComparison.OrdinalIgnoreCase)));
+            }
+
+            IEnumerable<IngredienteDtoOut> resultado = ingredientes.Select(ingrediente => new IngredienteDtoOut
+            {
+                IdIngrediente = ingrediente.Id,
+                Nombre = ingrediente.Nombre,
+                Descripcion = ingrediente.Descripcion,
+                Imagen = ingrediente.Imagen,
+                Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                {
+                    IdAlergeno = alergeno.Id,
+                    Nombre = alergeno.Nombre,
+                    Descripcion = alergeno.Descripcion
+                }).ToList()
+            });
+
+            return Ok(resultado);
         }
     }
 }

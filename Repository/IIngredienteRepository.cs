@@ -9,4 +9,5 @@ public interface IIngredienteRepository
     Task<int> Add(Ingrediente ingrediente);
     Task Update(Ingrediente ingrediente);
     Task Delete(int id);
+    Task<IEnumerable<Ingrediente>> GetByAlergeno(int idAlergeno);
 }

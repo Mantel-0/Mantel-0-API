@@ -181,5 +181,44 @@ namespace Mantel0API.Controllers
             IEnumerable<HosteleriaEstadisticasDtoOut> estadisticas = await _hosteleriaRepository.GetEstadisticasAsync();
             return Ok(estadisticas);
         }
+        
+        [HttpGet("filtrar")]
+        public async Task<ActionResult<IEnumerable<HosteleriaDtoOut>>> FiltrarHostelerias([FromQuery] string? ciudad, [FromQuery] TipoEstablecimientoEnum? tipoEstablecimientoEnum)
+        {
+            IEnumerable<Hosteleria> hostelerias = await _hosteleriaRepository.GetAllAsync();
+
+            if (!string.IsNullOrWhiteSpace(ciudad))
+            {
+                hostelerias = hostelerias.Where(hosteleria => hosteleria.Ciudad != null && hosteleria.Ciudad.Equals(ciudad, StringComparison.OrdinalIgnoreCase));
+            }
+            
+            if (tipoEstablecimientoEnum.HasValue)
+            {
+                hostelerias = hostelerias.Where(hosteleria => hosteleria.Tipo_Establecimiento == tipoEstablecimientoEnum.Value - 1);
+            }
+
+            IEnumerable<HosteleriaDtoOut> resultado = hostelerias.Select(hosteleria => new HosteleriaDtoOut
+            {
+                Id_Usuario = hosteleria.Id_Usuario,
+                Email = hosteleria.Email,
+                Telefono = hosteleria.Telefono,
+                Fecha_Registro = hosteleria.Fecha_Registro,
+                Nombre_Comercial = hosteleria.Nombre_Comercial,
+                CIF = hosteleria.CIF,
+                Persona_Contacto = hosteleria.Persona_Contacto,
+                Direccion = hosteleria.Direccion,
+                Codigo_Postal = hosteleria.Codigo_Postal,
+                Ciudad = hosteleria.Ciudad,
+                Provincia = hosteleria.Provincia,
+                Rol = hosteleria.Rol,
+                Tipo_Establecimiento = hosteleria.Tipo_Establecimiento,
+                Horario_Apertura = hosteleria.Horario_Apertura,
+                Horario_Cierre = hosteleria.Horario_Cierre,
+                Latitud = hosteleria.Latitud,
+                Longitud = hosteleria.Longitud
+            }).ToList();
+
+            return Ok(resultado);
+        }
     }
 }
