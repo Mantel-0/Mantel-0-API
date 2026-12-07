@@ -289,5 +289,17 @@ namespace Mantel0API.Controllers
 
             return NoContent();
         }
+
+        [HttpGet("mas-rescatados")]
+        public async Task<ActionResult<IEnumerable<PlatoEstadisticasDtoOut>>> getTopMasRescatados([FromQuery] int top = 5)
+        {
+            if(top <= 0)
+            {
+                return BadRequest("Error: El parámetro top debe ser mayor que cero");
+            }
+
+            IEnumerable<PlatoEstadisticasDtoOut> topMasRescatados = await _platoRepository.GetTopPlatosMasRescatadosAsync(top);
+            return Ok(topMasRescatados);
+        }
     }
 }
