@@ -441,6 +441,31 @@ public class PedidoRepository : IPedidoRepository
         {
             await connection.OpenAsync();
 
+            //antes de borrar el pedido devolver la cantidad a sus correspondientes platos y lotes para que no haya errrores de stock negativo
+            string queryDevolverPlatos = @"UPDATE p
+                                                SET p.Cantidad_Stock = p.Cantidad_Stock + l.Cantidad
+                                                FROM Plato p
+                                                INNER JOIN Linea_Pedido_Plato l ON p.Id_Plato = l.Plato_Id
+                                                WHERE l.Pedido_Id = @Pedido_Id";
+
+            using (var commandDevolverPlatos = new SqlCommand(queryDevolverPlatos, connection))
+            {
+                commandDevolverPlatos.Parameters.AddWithValue("@Pedido_Id", id);
+                await commandDevolverPlatos.ExecuteNonQueryAsync();
+            }
+
+            string queryDevolverLotes = @"UPDATE ld
+                                                SET ld.Cantidad_Stock = ld.Cantidad_Stock + lpl.Cantidad
+                                                FROM Lote_Despensa ld
+                                                INNER JOIN Linea_Pedido_Lote lpl ON ld.Id_LoteDespensa = lpl.LoteDespensa_Id
+                                                WHERE lpl.Pedido_Id = @Pedido_Id";
+
+            using (var commandDevolverLotes = new SqlCommand(queryDevolverLotes, connection))
+            {
+                commandDevolverLotes.Parameters.AddWithValue("@Pedido_Id", id);
+                await commandDevolverLotes.ExecuteNonQueryAsync();
+            }
+
             string query = @"DELETE FROM Pedido WHERE Id_Pedido = @Id_Pedido";
 
             using (var command = new SqlCommand(query, connection))
