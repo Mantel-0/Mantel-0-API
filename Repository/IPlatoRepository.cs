@@ -9,4 +9,5 @@ public interface IPlatoRepository
     Task<int> AddAsync(Plato plato);
     Task UpdateAsync(Plato plato);
     Task DeleteAsync(int id);
+    Task<IEnumerable<Plato>> GetByHosteleriaAsync(int idHosteleria);
 }

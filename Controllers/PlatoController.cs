@@ -102,7 +102,7 @@ namespace Mantel0API.Controllers
         [HttpPost]
         public async Task<ActionResult<PlatoDtoOut>> CreatePlato([FromBody] PlatoDtoIn platoDtoIn)
         {
-            if(platoDtoIn == null)
+            if (platoDtoIn == null)
             {
                 return BadRequest("Error: Los datos del plato son obligatorios");
             }
@@ -114,29 +114,29 @@ namespace Mantel0API.Controllers
                 return BadRequest($"Error: la hosteleria con id {platoDtoIn.UsuarioHosteleria_Id} no existe en nuestra base de datos.");
             }
 
-            if(platoDtoIn.Ingredientes.Count() == 0)
+            if (platoDtoIn.Ingredientes.Count() == 0)
             {
                 return BadRequest("Error: El plato debe contener minimo un ingrediente");
             }
 
-            if(platoDtoIn.Ingredientes != null)
+            if (platoDtoIn.Ingredientes != null)
             {
                 foreach (int idIngrediente in platoDtoIn.Ingredientes)
                 {
-                    if(idIngrediente <= 0)
+                    if (idIngrediente <= 0)
                     {
                         return BadRequest("Error: El id del ingrediente debe ser mayor que 0");
                     }
 
                     Ingrediente ingrediente = await _ingredienteRepository.GetById(idIngrediente);
-                    if(ingrediente == null)
+                    if (ingrediente == null)
                     {
                         return BadRequest($"Error: No se encuentra el ingrediente con id {idIngrediente}");
                     }
                 }
             }
 
-            DateOnly fechaActual = DateOnly.FromDateTime(DateTime.Now); 
+            DateOnly fechaActual = DateOnly.FromDateTime(DateTime.Now);
             if (platoDtoIn.Estado == EstadoEnum.Disponible)
             {
                 fechaActual = fechaActual.AddDays(1);
@@ -202,7 +202,7 @@ namespace Mantel0API.Controllers
             {
                 return BadRequest("Error: El id debe ser mayor que cero");
             }
-            if(platoDtoIn == null)
+            if (platoDtoIn == null)
             {
                 return BadRequest("Error: Los datos del plato son obligatorios.");
             }
@@ -221,22 +221,22 @@ namespace Mantel0API.Controllers
                 return NotFound($"Error: No se encuentra un plato con id {id}.");
             }
 
-            if(platoDtoIn.Ingredientes.Count() == 0)
+            if (platoDtoIn.Ingredientes.Count() == 0)
             {
                 return BadRequest("Error: La lista de ingredientes no puede estar vacía.");
             }
 
-            if(platoDtoIn.Ingredientes != null)
+            if (platoDtoIn.Ingredientes != null)
             {
                 foreach (int idIngrediente in platoDtoIn.Ingredientes)
                 {
-                    if(idIngrediente <= 0)
+                    if (idIngrediente <= 0)
                     {
                         return BadRequest("Error: El id del ingrediente debe ser mayor que 0");
                     }
 
                     Ingrediente ingrediente = await _ingredienteRepository.GetById(idIngrediente);
-                    if(ingrediente == null)
+                    if (ingrediente == null)
                     {
                         return BadRequest($"Error: No se encuentra el ingrediente con id {idIngrediente}");
                     }
@@ -247,7 +247,7 @@ namespace Mantel0API.Controllers
             {
                 return BadRequest($"Error: No se puede volver al estado Disponible si ya está Congelado");
             }
-            
+
             if (platoDtoIn.Estado == EstadoEnum.Congelado && existingPlato.Estado == EstadoEnum.Disponible)
             {
                 existingPlato.Fecha_Limite.AddDays(3);
@@ -289,6 +289,52 @@ namespace Mantel0API.Controllers
             await _platoRepository.DeleteAsync(id);
 
             return NoContent();
+        }
+
+        [HttpGet("hosteleria/{idHosteleria:int}")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByHosteleria(int idHosteleria)
+        {
+            if (idHosteleria <= 0)
+            {
+                return BadRequest("El ID de la hostelería debe ser mayor que cero.");
+            }
+
+            bool existeHosteleria = await _hosteleriaRepository.ExisteHosteleriaAsync(idHosteleria);
+
+            if (!existeHosteleria)
+            {
+                return NotFound($"Error: No se encuentra la hostelería con id {idHosteleria}.");
+            }
+
+            IEnumerable<Plato> platos = await _platoRepository.GetByHosteleriaAsync(idHosteleria);
+
+            IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
+            {
+                Id_Plato = plato.Id_Plato,
+                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                Nombre = plato.Nombre,
+                Descripcion = plato.Descripcion,
+                Imagen = plato.Imagen,
+                Cantidad_Inicial = plato.Cantidad_Inicial,
+                Cantidad_Stock = plato.Cantidad_Stock,
+                Fecha_Limite = plato.Fecha_Limite,
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    Id = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        Id = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
+            });
+
+            return Ok(platosDtoOut);
         }
     }
 }
