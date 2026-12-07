@@ -182,7 +182,8 @@ public class PedidoRepository : IPedidoRepository
                                 },
                                 Fecha_Hora = Convert.ToDateTime(reader["Fecha_Hora"]),
                                 Estado = Enum.Parse<EstadoPedidoEnum>(Convert.ToString(reader["Estado"])),
-                                ListaPedidosPlatos = new List<LineaPedidoPlato>()
+                                ListaPedidosPlatos = new List<LineaPedidoPlato>(),
+                                ListaPedidosLoteDespensa = new List<LineaPedidoLote>()
                             };
                         }
 
@@ -432,6 +433,7 @@ public class PedidoRepository : IPedidoRepository
         catch (SqlException ex)
         {
             Console.WriteLine($"Error Sql: {ex.Message}");
+            throw;
         }
     }
 

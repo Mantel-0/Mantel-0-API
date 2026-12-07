@@ -181,7 +181,6 @@ public class OrganizacionRepository : IOrganizacionRepository
                     command.Parameters.AddWithValue("@Email", organizacion.Email);
                     command.Parameters.AddWithValue("@Contrasenia", organizacion.Password);
                     command.Parameters.AddWithValue("@Telefono", organizacion.Telefono);
-                    command.Parameters.AddWithValue("@Fecha_Registro", organizacion.Fecha_Registro);
                     command.Parameters.AddWithValue("@Nombre_Comercial", organizacion.Nombre_Comercial);
                     command.Parameters.AddWithValue("@CIF", organizacion.CIF);
                     command.Parameters.AddWithValue("@Persona_Contacto", organizacion.Persona_Contacto);
@@ -214,6 +213,7 @@ public class OrganizacionRepository : IOrganizacionRepository
         catch (SqlException ex)
         {
             Console.WriteLine($"Error sql: {ex.Message}");
+            throw;
         }
     }
 

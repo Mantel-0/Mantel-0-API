@@ -112,6 +112,7 @@ public class AlergenoRepository : IAlergenoRepository
         catch (SqlException ex)
         {
             Console.WriteLine($"Error SQL: {ex.Message}");
+            throw;
         }
     }
 

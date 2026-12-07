@@ -285,6 +285,7 @@ public class PlatoRepository : IPlatoRepository
         catch (SqlException ex)
         {
             Console.WriteLine($"Error Sql: {ex.Message}");
+            throw;
         }
     }
 

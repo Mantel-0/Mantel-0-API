@@ -210,6 +210,7 @@ public class IngredienteRepository : IIngredienteRepository
         catch (SqlException ex)
         {
             Console.WriteLine($"Error Sql: {ex.Message}");
+            throw;
         }
     }
 

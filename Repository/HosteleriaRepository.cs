@@ -231,6 +231,7 @@ public class HosteleriaRepository : IHosteleriaRepository
         catch (SqlException ex)
         {
             Console.WriteLine($"Error Sql: {ex.Message}");
+            throw;
         }
     }
 
@@ -263,7 +264,7 @@ public class HosteleriaRepository : IHosteleriaRepository
 
             using (var command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue("Id_Usuario", idUsuario);
+                command.Parameters.AddWithValue("@Id_Usuario", idUsuario);
 
                 int result = Convert.ToInt32(await command.ExecuteScalarAsync());
                 return result > 0;
