@@ -174,5 +174,12 @@ namespace Mantel0API.Controllers
 
             return NoContent();
         }
+
+        [HttpGet("estadisticas")]
+        public async Task<ActionResult<IEnumerable<HosteleriaEstadisticasDtoOut>>> GetEstadisticas()
+        {
+            IEnumerable<HosteleriaEstadisticasDtoOut> estadisticas = await _hosteleriaRepository.GetEstadisticasAsync();
+            return Ok(estadisticas);
+        }
     }
 }

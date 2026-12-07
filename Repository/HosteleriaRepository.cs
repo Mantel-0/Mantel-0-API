@@ -270,4 +270,69 @@ public class HosteleriaRepository : IHosteleriaRepository
             }
         }
     }
+
+    public async Task<IEnumerable<HosteleriaEstadisticasDtoOut>> GetEstadisticasAsync()
+    {
+        List<HosteleriaEstadisticasDtoOut> lista = new List<HosteleriaEstadisticasDtoOut>();
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"Select u.Id_Usuario, u.Nombre_Comercial,
+                                ISNULL(p.Total_Platos, 0) AS Total_Platos,
+                                ISNULL(p.Total_Raciones_Ofrecidas, 0) AS Total_Raciones_Ofrecidas,
+                                ISNULL(p.Total_Raciones_Rescatadas, 0) AS Total_Raciones_Rescatadas,
+                                ISNULL(p.Stock_Platos_Disponible, 0) AS Stock_Platos_Disponible,
+                                ISNULL(ld.Total_Lotes, 0) AS Total_Lotes,
+                                ISNULL(ld.Total_Lotes_Ofrecidos, 0) AS Total_Lotes_Ofrecidos,
+                                ISNULL(ld.Total_Lotes_Rescatados, 0) AS Total_Lotes_Rescatados,
+                                ISNULL(ld.Stock_Lotes_Disponible, 0) AS Stock_Lotes_Disponible
+                                FROM Hosteleria h
+                                INNER JOIN Usuario u ON h.Id_Usuario = u.Id_Usuario
+                                LEFT JOIN (
+                                    SELECT UsuarioHosteleria_Id,
+                                    COUNT(Id_Plato) AS Total_Platos,
+                                    SUM(Cantidad_Inicial) AS Total_Raciones_Ofrecidas,
+                                    SUM(Cantidad_Inicial - Cantidad_Stock) AS Total_Raciones_Rescatadas,
+                                    SUM(Cantidad_Stock) AS Stock_Platos_Disponible
+                                FROM Plato
+                                GROUP BY UsuarioHosteleria_Id
+                                ) p ON h.Id_Usuario = p.UsuarioHosteleria_Id
+                                LEFT JOIN (
+                                    SELECT UsuarioHosteleria_Id,
+                                        COUNT(Id_LoteDespensa) AS Total_Lotes,
+                                        SUM(Cantidad_Inicial) AS Total_Lotes_Ofrecidos,
+                                        SUM(Cantidad_Inicial - Cantidad_Stock) AS Total_Lotes_Rescatados,
+                                        SUM(Cantidad_Stock) AS Stock_Lotes_Disponible
+                                    FROM Lote_Despensa
+                                    GROUP BY UsuarioHosteleria_Id
+                                ) ld ON h.Id_Usuario = ld.UsuarioHosteleria_Id
+                                ORDER BY Total_Raciones_Rescatadas DESC";
+            
+            using (var command = new SqlCommand(query, connection))
+            {
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while(await reader.ReadAsync())
+                    {
+                        lista.Add(new HosteleriaEstadisticasDtoOut
+                        {
+                            Id_Usuario = Convert.ToInt32(reader["Id_Usuario"]),
+                            Nombre_Comercial = Convert.ToString(reader["Nombre_Comercial"]),
+                            Total_Platos = Convert.ToInt32(reader["Total_Platos"]),
+                            Total_Raciones_Ofrecidas = Convert.ToInt32(reader["Total_Raciones_Ofrecidas"]),
+                            Total_Raciones_Rescatadas = Convert.ToInt32(reader["Total_Raciones_Rescatadas"]),
+                            Stock_Platos_Disponible = Convert.ToInt32(reader["Stock_Platos_Disponible"]),
+                            Total_Lotes = Convert.ToInt32(reader["Total_Lotes"]),
+                            Total_Lotes_Ofrecidos = Convert.ToInt32(reader["Total_Lotes_Ofrecidos"]),
+                            Total_Lotes_Rescatados = Convert.ToInt32(reader["Total_Lotes_Rescatados"]),
+                            Stock_Lotes_Disponible = Convert.ToInt32(reader["Stock_Lotes_Disponible"])
+                        });
+                    }
+                }
+            }
+        }
+        return lista;
+    }
 }
