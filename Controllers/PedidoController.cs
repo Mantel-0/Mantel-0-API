@@ -348,9 +348,9 @@ namespace Mantel0API.Controllers
                 return BadRequest("El ID de la organización debe ser mayor que cero.");
             }
 
-            if (pedidoDtoIn.Lista_PedidoPlato == null || !pedidoDtoIn.Lista_PedidoPlato.Any())
+            if ((pedidoDtoIn.Lista_PedidoPlato == null || !pedidoDtoIn.Lista_PedidoPlato.Any()) && (pedidoDtoIn.Lista_PedidoLote == null || !pedidoDtoIn.Lista_PedidoLote.Any()))
             {
-                return BadRequest("El pedido debe contener al menos un plato.");
+                return BadRequest("El pedido debe contener al menos un plato o un lote de ingrediente.");
             }
 
             bool existeOrganizacion = await _organizacionRepository.ExisteOrganizacionAsync(pedidoDtoIn.UsuarioOrganizacion_Id);
@@ -387,6 +387,7 @@ namespace Mantel0API.Controllers
                 Estado = EstadoPedidoEnum.Recibido,
                 ListaPedidosPlatos = new List<LineaPedidoPlato>()
             };
+
             foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
             {
                 if (lineaDtoIn.Plato_Id <= 0 || lineaDtoIn.Cantidad <= 0)
@@ -401,6 +402,11 @@ namespace Mantel0API.Controllers
                     return BadRequest($"El plato con id {lineaDtoIn.Plato_Id} no existe.");
                 }
 
+                if(plato.Cantidad_Stock < lineaDtoIn.Cantidad)
+                {
+                    return BadRequest($"Error: No hay suficiente stock del plato {plato.Nombre}. Stock disponible: {plato.Cantidad_Stock} unidades.");
+                }
+
                 LineaPedidoPlato linea = new LineaPedidoPlato
                 {
                     Plato_Id = lineaDtoIn.Plato_Id,
@@ -408,6 +414,34 @@ namespace Mantel0API.Controllers
                 };
 
                 pedido.ListaPedidosPlatos.Add(linea);
+            }
+
+            foreach (LineaPedidoLoteDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoLote)
+            {
+                if (lineaDtoIn.LoteDespensa_Id <= 0 || lineaDtoIn.Cantidad <= 0)
+                {
+                    return BadRequest("El ID del plato y la cantidad deben ser mayores que cero.");
+                }
+
+                LoteDespensa loteDespensa = await _loteRepository.GetById(lineaDtoIn.LoteDespensa_Id);
+
+                if (loteDespensa == null)
+                {
+                    return BadRequest($"El plato con id {lineaDtoIn.LoteDespensa_Id} no existe.");
+                }
+
+                if(loteDespensa.Cantidad_Stock < lineaDtoIn.Cantidad)
+                {
+                    return BadRequest($"Error: No hay suficiente stock del lote {loteDespensa.Nombre}. Stock disponible: {loteDespensa.Cantidad_Stock} unidades.");
+                }
+
+                LineaPedidoLote linea = new LineaPedidoLote
+                {
+                    LoteDespensa_Id = lineaDtoIn.LoteDespensa_Id,
+                    Cantidad = lineaDtoIn.Cantidad
+                };
+
+                pedido.ListaPedidosLoteDespensa.Add(linea);
             }
 
             int newIdPedido = await _pedidoRepository.AddAsync(pedido);
@@ -438,6 +472,7 @@ namespace Mantel0API.Controllers
                 EstadoPedidoEnum = pedido.Estado,
                 ListaPedidosPlatos = new List<LineaPedidoPlatoDtoOut>()
             };
+
             foreach (LineaPedidoPlato linea in pedido.ListaPedidosPlatos)
             {
                 Plato plato = await _platoRepository.GetByIdAsync(linea.Plato_Id);
@@ -477,12 +512,78 @@ namespace Mantel0API.Controllers
                     {
                         Cantidad = linea.Cantidad,
                         ListadoPlatos = new List<PlatoDtoOut>
-            {
-                platoDtoOut
-            }
+                        {
+                            platoDtoOut
+                        }
                     };
 
                     pedidoDtoOut.ListaPedidosPlatos.Add(lineaDtoOut);
+                }
+            }
+
+            foreach (LineaPedidoLote linea in pedido.ListaPedidosLoteDespensa)
+            {
+                LoteDespensa loteDespensa = await _loteRepository.GetById(linea.LoteDespensa_Id);
+
+                if (loteDespensa != null)
+                {
+                    LoteDespensaDtoOut loteDespensaDtoOut = new LoteDespensaDtoOut
+                    {
+                        Id_LoteDespensa = loteDespensa.Id_LoteDespensa,
+                        UsuarioHosteleria = new HosteleriaDtoOut
+                        {
+                            Id_Usuario = loteDespensa.Hosteleria_Id,
+                            Email = loteDespensa.UsuarioHosteleria.Email,
+                            Telefono = loteDespensa.UsuarioHosteleria.Telefono,
+                            Fecha_Registro = loteDespensa.UsuarioHosteleria.Fecha_Registro,
+                            Nombre_Comercial = loteDespensa.UsuarioHosteleria.Nombre_Comercial,
+                            CIF = loteDespensa.UsuarioHosteleria.CIF,
+                            Persona_Contacto = loteDespensa.UsuarioHosteleria.Persona_Contacto,
+                            Direccion = loteDespensa.UsuarioHosteleria.Direccion,
+                            Codigo_Postal = loteDespensa.UsuarioHosteleria.Codigo_Postal,
+                            Ciudad = loteDespensa.UsuarioHosteleria.Ciudad,
+                            Provincia = loteDespensa.UsuarioHosteleria.Provincia,
+                            Rol = loteDespensa.UsuarioHosteleria.Rol,
+                            Tipo_Establecimiento = loteDespensa.UsuarioHosteleria.Tipo_Establecimiento,
+                            Horario_Apertura = loteDespensa.UsuarioHosteleria.Horario_Apertura,
+                            Horario_Cierre = loteDespensa.UsuarioHosteleria.Horario_Cierre,
+                            Latitud = loteDespensa.UsuarioHosteleria.Latitud,
+                            Longitud = loteDespensa.UsuarioHosteleria.Longitud
+                        },
+
+                        Ingrediente = new IngredienteDtoOut
+                        {
+                            Id = loteDespensa.Ingrediente_Id,
+                            Nombre = loteDespensa.Ingrediente.Nombre,
+                            Descripcion = loteDespensa.Ingrediente.Descripcion,
+                            Imagen = loteDespensa.Ingrediente.Imagen,
+
+                            Alergenos = loteDespensa.Ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                            {
+                                Id = alergeno.Id,
+                                Nombre = alergeno.Nombre,
+                                Descripcion = alergeno.Descripcion
+                            }).ToList()
+                        },
+
+                        Nombre = loteDespensa.Nombre,
+                        Cantidad_Inicial = loteDespensa.Cantidad_Inicial,
+                        Cantidad_Stock = loteDespensa.Cantidad_Stock,
+                        Fecha_Limite = loteDespensa.Fecha_Limite,
+                        EnumEstado = loteDespensa.Estado
+                    };
+
+                    LineaPedidoLoteDtoOut lineaDtoOut = new LineaPedidoLoteDtoOut
+                    {
+                        Cantidad = linea.Cantidad,
+
+                        ListadoLotesDespensa = new List<LoteDespensaDtoOut>
+                            {
+                                loteDespensaDtoOut
+                            }
+                    };
+
+                    pedidoDtoOut.ListaPedidosLotes.Add(lineaDtoOut);
                 }
             }
 

@@ -260,6 +260,49 @@ public class PedidoRepository : IPedidoRepository
 
                         await commandLinea.ExecuteNonQueryAsync();
                     }
+
+                    string queryStockPlato = @"UPDATE Plato
+                                                SET Cantidad_Stock = Cantidad_Stock - @Cantidad
+                                                WHERE Id_Plato = @Plato_Id
+                                                AND Cantidad_Stock >= @Cantidad";
+
+                    using (var commandStockPlato = new SqlCommand(queryStockPlato, connection))
+                    {
+                        commandStockPlato.Parameters.AddWithValue("@LoteDespensa_Id", linea.Plato_Id);
+                        commandStockPlato.Parameters.AddWithValue("@Cantidad", linea.Cantidad);
+
+                        await commandStockPlato.ExecuteNonQueryAsync();
+                    }
+                }
+
+                foreach (LineaPedidoLote linea in pedido.ListaPedidosLoteDespensa)
+                {
+                    string queryLinea = @"INSERT INTO Linea_Pedido_Lote
+                                            (Pedido_Id, LoteDespensa_Id, Cantidad)
+                                            VALUES
+                                            (@Pedido_Id, @LoteDespensa_Id, @Cantidad)";
+
+                    using (var commandLinea = new SqlCommand(queryLinea, connection))
+                    {
+                        commandLinea.Parameters.AddWithValue("@Pedido_Id", newPedidoId);
+                        commandLinea.Parameters.AddWithValue("@LoteDespensa_Id", linea.LoteDespensa_Id);
+                        commandLinea.Parameters.AddWithValue("@Cantidad", linea.Cantidad);
+
+                        await commandLinea.ExecuteNonQueryAsync();
+                    }
+
+                    string queryStockLote = @"UPDATE Lote_Despensa
+                                                SET Cantidad_Stock = Cantidad_Stock - @Cantidad
+                                                WHERE Id_LoteDespensa = @LoteDespensa_Id
+                                                AND Cantidad_Stock >= @Cantidad";
+
+                    using (var commandStockLote = new SqlCommand(queryStockLote, connection))
+                    {
+                        commandStockLote.Parameters.AddWithValue("@LoteDespensa_Id", linea.LoteDespensa_Id);
+                        commandStockLote.Parameters.AddWithValue("@Cantidad", linea.Cantidad);
+
+                        await commandStockLote.ExecuteNonQueryAsync();
+                    }
                 }
 
                 return newPedidoId;
