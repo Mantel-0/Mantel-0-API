@@ -39,13 +39,13 @@ namespace Mantel0API.Controllers
                 EstadoEnum = plato.Estado,
                 Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
                 {
-                    Id = ingrediente.Id,
+                    IdIngrediente = ingrediente.Id,
                     Nombre = ingrediente.Nombre,
                     Descripcion = ingrediente.Descripcion,
                     Imagen = ingrediente.Imagen,
                     Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                     {
-                        Id = alergeno.Id,
+                        IdAlergeno = alergeno.Id,
                         Nombre = alergeno.Nombre,
                         Descripcion = alergeno.Descripcion
                     }).ToList()
@@ -83,13 +83,13 @@ namespace Mantel0API.Controllers
                 EstadoEnum = plato.Estado,
                 Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
                 {
-                    Id = ingrediente.Id,
+                    IdIngrediente = ingrediente.Id,
                     Nombre = ingrediente.Nombre,
                     Descripcion = ingrediente.Descripcion,
                     Imagen = ingrediente.Imagen,
                     Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                     {
-                        Id = alergeno.Id,
+                        IdAlergeno = alergeno.Id,
                         Nombre = alergeno.Nombre,
                         Descripcion = alergeno.Descripcion
                     }).ToList()
@@ -179,13 +179,13 @@ namespace Mantel0API.Controllers
                 EstadoEnum = platoCreado.Estado,
                 Ingredientes = platoCreado.Ingredientes.Select(ingrediente => new IngredienteDtoOut
                 {
-                    Id = ingrediente.Id,
+                    IdIngrediente = ingrediente.Id,
                     Nombre = ingrediente.Nombre,
                     Descripcion = ingrediente.Descripcion,
                     Imagen = ingrediente.Imagen,
                     Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                     {
-                        Id = alergeno.Id,
+                        IdAlergeno = alergeno.Id,
                         Nombre = alergeno.Nombre,
                         Descripcion = alergeno.Descripcion
                     }).ToList()
@@ -321,13 +321,13 @@ namespace Mantel0API.Controllers
                 EstadoEnum = plato.Estado,
                 Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
                 {
-                    Id = ingrediente.Id,
+                    IdIngrediente = ingrediente.Id,
                     Nombre = ingrediente.Nombre,
                     Descripcion = ingrediente.Descripcion,
                     Imagen = ingrediente.Imagen,
                     Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
                     {
-                        Id = alergeno.Id,
+                        IdAlergeno = alergeno.Id,
                         Nombre = alergeno.Nombre,
                         Descripcion = alergeno.Descripcion
                     }).ToList()
