@@ -22,9 +22,19 @@ services:
       - MSSQL_PID=Express
     volumes:
       - db_data:/var/opt/mssql
+      - ./createDbSqlServer.sql:/createDbSqlServer.sql
     networks:
       - backend
     restart: unless-stopped
+    entrypoint: >
+      /bin/bash -c "
+      /opt/mssql/bin/sqlservr &
+      until /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'yourStrong(!)Password' -C -Q 'SELECT 1' > /dev/null 2>&1; do
+        sleep 2
+      done;
+      /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'yourStrong(!)Password' -C -i /createDbSqlServer.sql;
+      wait
+      "
 
 networks:
   backend:
