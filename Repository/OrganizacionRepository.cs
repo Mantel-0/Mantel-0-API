@@ -304,4 +304,39 @@ public class OrganizacionRepository : IOrganizacionRepository
             }
         }
     }
+
+    public async Task<IEnumerable<OrganizacionEstadisticasDtoOut>> GetEstadisticasAsync()
+    {
+        List<OrganizacionEstadisticasDtoOut> lista = new List<OrganizacionEstadisticasDtoOut>();
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query= @"SELECT o.Tipo_Entidad,
+                            COUNT(o.Id_Usuario) AS Total_Organizaciones,
+                            ISNULL(SUM(o.Numero_Beneficiarios), 0) AS Total_Beneficiarios
+                            FROM Organizacion o
+                            GROUP BY o.Tipo_Entidad
+                            ORDER BY Total_Beneficiarios DESC";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while(await reader.ReadAsync())
+                    {
+                        lista.Add(new OrganizacionEstadisticasDtoOut
+                        {
+                            TipoEntidadEnum = Enum.Parse<TipoEntidadEnum>(Convert.ToString(reader["Tipo_Entidad"])),
+                            Total_Organizaciones = Convert.ToInt32(reader["Total_Organizaciones"]),
+                            Total_Beneficiarios = Convert.ToInt32(reader["Total_Beneficiarios"])
+                        });
+                    }
+                }
+            }
+        }
+
+        return lista;
+    }
 }

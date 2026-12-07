@@ -11,4 +11,5 @@ public interface IOrganizacionRepository
     Task Delete(int id);
     Task InicializarDatos();
     Task<bool> ExisteOrganizacionAsync(int idUsuario);
+    Task<IEnumerable<OrganizacionEstadisticasDtoOut>> GetEstadisticasAsync();
 }
