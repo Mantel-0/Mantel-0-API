@@ -229,4 +229,55 @@ public class IngredienteRepository : IIngredienteRepository
             }
         }
     }
+
+    public async Task<IEnumerable<Ingrediente>> GetByAlergeno(int idAlergeno)
+    {
+        List<Ingrediente> ingredientes = new List<Ingrediente>();
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"Select i.Id_Ingrediente, i.Nombre, i.Descripcion, i.Imagen,
+                        a.Id_Alergeno as AlergenoId, a.Nombre as AlergenoNombre, 
+                        a.Descripcion as AlergenoDescripcion
+                        from Ingrediente i
+                        inner join Tener_Alergenos ta on i.Id_Ingrediente = ta.Ingrediente_Id
+                        inner join Alergeno a on ta.Alergeno_Id = a.Id_Alergeno
+                        where a.Id_Alergeno = @IdAlergeno";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@IdAlergeno", idAlergeno);
+
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        int idIngrediente = Convert.ToInt32(reader["Id_Ingrediente"]);
+
+                        Ingrediente ingrediente = new Ingrediente
+                        {
+                            Id = idIngrediente,
+                            Nombre = Convert.ToString(reader["Nombre"]),
+                            Descripcion = Convert.ToString(reader["Descripcion"]),
+                            Imagen = Convert.ToString(reader["Imagen"])
+                        };
+
+                        Alergeno alergeno = new Alergeno
+                        {
+                            Id = Convert.ToInt32(reader["AlergenoId"]),
+                            Nombre = Convert.ToString(reader["AlergenoNombre"]),
+                            Descripcion = Convert.ToString(reader["AlergenoDescripcion"])
+                        };
+
+                        ingrediente.Alergenos.Add(alergeno);
+                        ingredientes.Add(ingrediente);
+                    }
+                }
+            }
+        }
+
+        return ingredientes;
+    }
 }
