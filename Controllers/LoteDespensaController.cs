@@ -52,13 +52,13 @@ namespace Mantel0API.Controllers
                 },
                 Ingrediente = new IngredienteDtoOut
                 {
-                    Id = lote.Ingrediente_Id,
+                    IdIngrediente = lote.Ingrediente_Id,
                     Nombre = lote.Ingrediente.Nombre,
                     Descripcion = lote.Ingrediente.Descripcion,
                     Imagen = lote.Ingrediente.Imagen,
                     Alergenos = lote.Ingrediente.Alergenos.Select(a => new AlergenoDtoOut
                     {
-                        Id = a.Id,
+                        IdAlergeno = a.Id,
                         Nombre = a.Nombre,
                         Descripcion = a.Descripcion
                     }).ToList()
@@ -113,13 +113,13 @@ namespace Mantel0API.Controllers
                 },
                 Ingrediente = new IngredienteDtoOut
                 {
-                    Id = lote.Ingrediente_Id,
+                    IdIngrediente = lote.Ingrediente_Id,
                     Nombre = lote.Ingrediente.Nombre,
                     Descripcion = lote.Ingrediente.Descripcion,
                     Imagen = lote.Ingrediente.Imagen,
                     Alergenos = lote.Ingrediente.Alergenos.Select(a => new AlergenoDtoOut
                     {
-                        Id = a.Id,
+                        IdAlergeno = a.Id,
                         Nombre = a.Nombre,
                         Descripcion = a.Descripcion
                     }).ToList()
@@ -206,13 +206,13 @@ namespace Mantel0API.Controllers
                 },
                 Ingrediente = new IngredienteDtoOut
                 {
-                    Id = loteDespensaCreado.Ingrediente_Id,
+                    IdIngrediente = loteDespensaCreado.Ingrediente_Id,
                     Nombre = loteDespensaCreado.Ingrediente.Nombre,
                     Descripcion = loteDespensaCreado.Ingrediente.Descripcion,
                     Imagen = loteDespensaCreado.Ingrediente.Imagen,
                     Alergenos = loteDespensaCreado.Ingrediente.Alergenos.Select(a => new AlergenoDtoOut
                     {
-                        Id = a.Id,
+                        IdAlergeno = a.Id,
                         Nombre = a.Nombre,
                         Descripcion = a.Descripcion
                     }).ToList()
