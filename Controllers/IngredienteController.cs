@@ -220,5 +220,37 @@ namespace Mantel0API.Controllers
 
             return Ok(ingredientesDtoOut);
         }
+
+        [HttpGet("filtrar")]
+        public async Task<ActionResult<IEnumerable<IngredienteDtoOut>>> FiltrarIngredientes([FromQuery] string? nombre, [FromQuery] string? alergeno)
+        {
+            IEnumerable<Ingrediente> ingredientes = await _ingredienteRepository.GetAll();
+
+            if (!string.IsNullOrWhiteSpace(nombre))
+            {
+                ingredientes = ingredientes.Where(ingrediente => ingrediente.Nombre != null && ingrediente.Nombre.Contains(nombre, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(alergeno))
+            {
+                ingredientes = ingredientes.Where(ingrediente => ingrediente.Alergenos.Any(a => a.Nombre != null && a.Nombre.Contains(alergeno, StringComparison.OrdinalIgnoreCase)));
+            }
+
+            IEnumerable<IngredienteDtoOut> resultado = ingredientes.Select(ingrediente => new IngredienteDtoOut
+            {
+                IdIngrediente = ingrediente.Id,
+                Nombre = ingrediente.Nombre,
+                Descripcion = ingrediente.Descripcion,
+                Imagen = ingrediente.Imagen,
+                Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                {
+                    IdAlergeno = alergeno.Id,
+                    Nombre = alergeno.Nombre,
+                    Descripcion = alergeno.Descripcion
+                }).ToList()
+            });
+
+            return Ok(resultado);
+        }
     }
 }

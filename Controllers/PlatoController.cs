@@ -424,5 +424,81 @@ namespace Mantel0API.Controllers
 
             return Ok(platosDtoOut);
         }
+
+        [HttpGet("buscar/{nombre}")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> BuscarPlatosPorNombre(string nombre)
+        {
+            if (string.IsNullOrWhiteSpace(nombre))
+            {
+                return BadRequest("Error: Debes indicar un término de búsqueda.");
+            }
+
+            IEnumerable<Plato> platos = await _platoRepository.GetAllAsync();
+            IEnumerable<PlatoDtoOut> platosResultado = platos
+                .Where(plato => plato.Nombre.Contains(nombre, StringComparison.OrdinalIgnoreCase))
+                .Select(plato => new PlatoDtoOut
+                {
+                    Id_Plato = plato.Id_Plato,
+                    UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                    Nombre = plato.Nombre,
+                    Descripcion = plato.Descripcion,
+                    Imagen = plato.Imagen,
+                    Cantidad_Inicial = plato.Cantidad_Inicial,
+                    Cantidad_Stock = plato.Cantidad_Stock,
+                    Fecha_Limite = plato.Fecha_Limite,
+                    EstadoEnum = plato.Estado,
+                    Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                    {
+                        IdIngrediente = ingrediente.Id,
+                        Nombre = ingrediente.Nombre,
+                        Descripcion = ingrediente.Descripcion,
+                        Imagen = ingrediente.Imagen,
+                        Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                        {
+                            IdAlergeno = alergeno.Id,
+                            Nombre = alergeno.Nombre,
+                            Descripcion = alergeno.Descripcion
+                        }).ToList()
+                    }).ToList()
+                }).ToList();
+
+            return Ok(platosResultado);
+        }
+
+        [HttpGet("ordenarPorFechaYNombre")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosOrdenados()
+        {
+            IEnumerable<Plato> platos = await _platoRepository.GetAllAsync();
+
+            platos = platos.OrderBy(plato => plato.Fecha_Limite).ThenBy(plato => plato.Nombre);
+
+            IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
+            {
+                Id_Plato = plato.Id_Plato,
+                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                Nombre = plato.Nombre,
+                Descripcion = plato.Descripcion,
+                Imagen = plato.Imagen,
+                Cantidad_Inicial = plato.Cantidad_Inicial,
+                Cantidad_Stock = plato.Cantidad_Stock,
+                Fecha_Limite = plato.Fecha_Limite,
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    IdIngrediente = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        IdAlergeno = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
+            });
+
+            return Ok(platosDtoOut);
+        }
     }
 }
