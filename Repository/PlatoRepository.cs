@@ -398,4 +398,104 @@ public class PlatoRepository : IPlatoRepository
 
         return listaPlatos;
     }
+
+    public async Task<IEnumerable<Plato>> GetByAlergenoAsync(int idAlergeno)
+    {
+        var listaPlatos = new List<Plato>();
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"SELECT p.Id_Plato, p.UsuarioHosteleria_Id, p.Nombre, p.Descripcion, 
+                        p.Imagen, p.Cantidad_Inicial, p.Cantidad_Stock, p.Fecha_Limite, p.Estado,
+                        i.Id_Ingrediente as IngredienteId, i.Nombre as IngredienteNombre, i.Descripcion as IngredienteDescripcion,
+                        i.Imagen as IngredienteImagen,
+                        a.Id_Alergeno as AlergenoId, a.Nombre as AlergenoNombre, a.Descripcion as AlergenoDescripcion
+                    FROM Plato p
+                    LEFT JOIN Tener_Ingredientes ti ON p.Id_Plato = ti.Plato_Id
+                    LEFT JOIN Ingrediente i ON ti.Ingrediente_Id = i.Id_Ingrediente
+                    LEFT JOIN Tener_Alergenos ta ON i.Id_Ingrediente = ta.Ingrediente_Id
+                    LEFT JOIN Alergeno a ON ta.Alergeno_Id = a.Id_Alergeno
+                    WHERE EXISTS (
+                        SELECT 1
+                        FROM Tener_Ingredientes ti2
+                        INNER JOIN Tener_Alergenos ta2 ON ti2.Ingrediente_Id = ta2.Ingrediente_Id
+                        WHERE ti2.Plato_Id = p.Id_Plato
+                        AND ta2.Alergeno_Id = @IdAlergeno
+                    )";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@IdAlergeno", idAlergeno);
+
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        int idPlato = Convert.ToInt32(reader["Id_Plato"]);
+
+                        Plato plato = listaPlatos.FirstOrDefault(p => p.Id_Plato == idPlato);
+
+                        if (plato == null)
+                        {
+                            plato = new Plato
+                            {
+                                Id_Plato = Convert.ToInt32(reader["Id_Plato"]),
+                                UsuarioHosteleria_Id = Convert.ToInt32(reader["UsuarioHosteleria_Id"]),
+                                Nombre = Convert.ToString(reader["Nombre"]) ?? "Null",
+                                Descripcion = Convert.ToString(reader["Descripcion"]) ?? "Null",
+                                Imagen = Convert.ToString(reader["Imagen"]) ?? "Null",
+                                Cantidad_Inicial = Convert.ToInt32(reader["Cantidad_Inicial"]),
+                                Cantidad_Stock = Convert.ToInt32(reader["Cantidad_Stock"]),
+                                Fecha_Limite = DateOnly.FromDateTime(Convert.ToDateTime(reader["Fecha_Limite"])),
+                                Estado = Enum.Parse<EstadoEnum>(Convert.ToString(reader["Estado"]))
+                            };
+
+                            listaPlatos.Add(plato);
+                        }
+
+                        if (reader["IngredienteId"] != DBNull.Value)
+                        {
+                            int idIngrediente = Convert.ToInt32(reader["IngredienteId"]);
+
+                            Ingrediente ingrediente = plato.Ingredientes.FirstOrDefault(i => i.Id == idIngrediente);
+
+                            if (ingrediente == null)
+                            {
+                                ingrediente = new Ingrediente
+                                {
+                                    Id = idIngrediente,
+                                    Nombre = Convert.ToString(reader["IngredienteNombre"]),
+                                    Descripcion = Convert.ToString(reader["IngredienteDescripcion"]),
+                                    Imagen = Convert.ToString(reader["IngredienteImagen"])
+                                };
+
+                                plato.Ingredientes.Add(ingrediente);
+                            }
+
+                            if (reader["AlergenoId"] != DBNull.Value)
+                            {
+                                int idAlergenoFila = Convert.ToInt32(reader["AlergenoId"]);
+
+                                if (!ingrediente.Alergenos.Any(a => a.Id == idAlergenoFila))
+                                {
+                                    var alergeno = new Alergeno
+                                    {
+                                        Id = idAlergenoFila,
+                                        Nombre = Convert.ToString(reader["AlergenoNombre"]),
+                                        Descripcion = Convert.ToString(reader["AlergenoDescripcion"])
+                                    };
+
+                                    ingrediente.Alergenos.Add(alergeno);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return listaPlatos;
+    }
 }

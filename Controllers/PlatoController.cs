@@ -13,12 +13,14 @@ namespace Mantel0API.Controllers
         private readonly IPlatoRepository _platoRepository;
         private readonly IHosteleriaRepository _hosteleriaRepository;
         private readonly IIngredienteRepository _ingredienteRepository;
+        private readonly IAlergenoRepository _alergenoRepository;
 
-        public PlatoController(IPlatoRepository platoRepository, IHosteleriaRepository hosteleriaRepository, IIngredienteRepository ingredienteRepository)
+        public PlatoController(IPlatoRepository platoRepository, IHosteleriaRepository hosteleriaRepository, IIngredienteRepository ingredienteRepository, IAlergenoRepository alergenoRepository)
         {
             this._platoRepository = platoRepository;
             this._hosteleriaRepository = hosteleriaRepository;
             this._ingredienteRepository = ingredienteRepository;
+            this._alergenoRepository = alergenoRepository;
         }
 
         [HttpGet]
@@ -307,6 +309,52 @@ namespace Mantel0API.Controllers
             }
 
             IEnumerable<Plato> platos = await _platoRepository.GetByHosteleriaAsync(idHosteleria);
+
+            IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
+            {
+                Id_Plato = plato.Id_Plato,
+                UsuarioHosteleria_Id = plato.UsuarioHosteleria_Id,
+                Nombre = plato.Nombre,
+                Descripcion = plato.Descripcion,
+                Imagen = plato.Imagen,
+                Cantidad_Inicial = plato.Cantidad_Inicial,
+                Cantidad_Stock = plato.Cantidad_Stock,
+                Fecha_Limite = plato.Fecha_Limite,
+                EstadoEnum = plato.Estado,
+                Ingredientes = plato.Ingredientes.Select(ingrediente => new IngredienteDtoOut
+                {
+                    IdIngrediente = ingrediente.Id,
+                    Nombre = ingrediente.Nombre,
+                    Descripcion = ingrediente.Descripcion,
+                    Imagen = ingrediente.Imagen,
+                    Alergenos = ingrediente.Alergenos.Select(alergeno => new AlergenoDtoOut
+                    {
+                        IdAlergeno = alergeno.Id,
+                        Nombre = alergeno.Nombre,
+                        Descripcion = alergeno.Descripcion
+                    }).ToList()
+                }).ToList()
+            });
+
+            return Ok(platosDtoOut);
+        }
+
+        [HttpGet("alergeno/{idAlergeno:int}")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByAlergeno(int idAlergeno)
+        {
+            if (idAlergeno <= 0)
+            {
+                return BadRequest("El ID del alérgeno debe ser mayor que cero.");
+            }
+
+            Alergeno alergeno = await _alergenoRepository.GetById(idAlergeno);
+
+            if (alergeno == null)
+            {
+                return NotFound($"Error: No se encuentra el alérgeno con id {idAlergeno}.");
+            }
+
+            IEnumerable<Plato> platos = await _platoRepository.GetByAlergenoAsync(idAlergeno);
 
             IEnumerable<PlatoDtoOut> platosDtoOut = platos.Select(plato => new PlatoDtoOut
             {
