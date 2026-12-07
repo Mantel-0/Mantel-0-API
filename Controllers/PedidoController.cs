@@ -385,63 +385,71 @@ namespace Mantel0API.Controllers
                 },
                 Fecha_Hora = DateTime.Now,
                 Estado = EstadoPedidoEnum.Recibido,
-                ListaPedidosPlatos = new List<LineaPedidoPlato>()
+                ListaPedidosPlatos = new List<LineaPedidoPlato>(),
+                ListaPedidosLoteDespensa = new List<LineaPedidoLote>()
             };
 
-            foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
+            if (pedidoDtoIn.Lista_PedidoPlato != null)
             {
-                if (lineaDtoIn.Plato_Id <= 0 || lineaDtoIn.Cantidad <= 0)
+
+                foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
                 {
-                    return BadRequest("El ID del plato y la cantidad deben ser mayores que cero.");
+                    if (lineaDtoIn.Plato_Id <= 0 || lineaDtoIn.Cantidad <= 0)
+                    {
+                        return BadRequest("El ID del plato y la cantidad deben ser mayores que cero.");
+                    }
+
+                    Plato plato = await _platoRepository.GetByIdAsync(lineaDtoIn.Plato_Id);
+
+                    if (plato == null)
+                    {
+                        return BadRequest($"El plato con id {lineaDtoIn.Plato_Id} no existe.");
+                    }
+
+                    if (plato.Cantidad_Stock < lineaDtoIn.Cantidad)
+                    {
+                        return BadRequest($"Error: No hay suficiente stock del plato {plato.Nombre}. Stock disponible: {plato.Cantidad_Stock} unidades.");
+                    }
+
+                    LineaPedidoPlato linea = new LineaPedidoPlato
+                    {
+                        Plato_Id = lineaDtoIn.Plato_Id,
+                        Cantidad = lineaDtoIn.Cantidad
+                    };
+
+                    pedido.ListaPedidosPlatos.Add(linea);
                 }
-
-                Plato plato = await _platoRepository.GetByIdAsync(lineaDtoIn.Plato_Id);
-
-                if (plato == null)
-                {
-                    return BadRequest($"El plato con id {lineaDtoIn.Plato_Id} no existe.");
-                }
-
-                if(plato.Cantidad_Stock < lineaDtoIn.Cantidad)
-                {
-                    return BadRequest($"Error: No hay suficiente stock del plato {plato.Nombre}. Stock disponible: {plato.Cantidad_Stock} unidades.");
-                }
-
-                LineaPedidoPlato linea = new LineaPedidoPlato
-                {
-                    Plato_Id = lineaDtoIn.Plato_Id,
-                    Cantidad = lineaDtoIn.Cantidad
-                };
-
-                pedido.ListaPedidosPlatos.Add(linea);
             }
 
-            foreach (LineaPedidoLoteDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoLote)
+            if (pedidoDtoIn.Lista_PedidoLote != null)
             {
-                if (lineaDtoIn.LoteDespensa_Id <= 0 || lineaDtoIn.Cantidad <= 0)
+                foreach (LineaPedidoLoteDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoLote)
                 {
-                    return BadRequest("El ID del plato y la cantidad deben ser mayores que cero.");
+                    if (lineaDtoIn.LoteDespensa_Id <= 0 || lineaDtoIn.Cantidad <= 0)
+                    {
+                        return BadRequest("El ID del lote y la cantidad deben ser mayores que cero.");
+                    }
+
+                    LoteDespensa loteDespensa = await _loteRepository.GetById(lineaDtoIn.LoteDespensa_Id);
+
+                    if (loteDespensa == null)
+                    {
+                        return BadRequest($"El lote con id {lineaDtoIn.LoteDespensa_Id} no existe.");
+                    }
+
+                    if (loteDespensa.Cantidad_Stock < lineaDtoIn.Cantidad)
+                    {
+                        return BadRequest($"Error: No hay suficiente stock del lote {loteDespensa.Nombre}. Stock disponible: {loteDespensa.Cantidad_Stock} unidades.");
+                    }
+
+                    LineaPedidoLote linea = new LineaPedidoLote
+                    {
+                        LoteDespensa_Id = lineaDtoIn.LoteDespensa_Id,
+                        Cantidad = lineaDtoIn.Cantidad
+                    };
+
+                    pedido.ListaPedidosLoteDespensa.Add(linea);
                 }
-
-                LoteDespensa loteDespensa = await _loteRepository.GetById(lineaDtoIn.LoteDespensa_Id);
-
-                if (loteDespensa == null)
-                {
-                    return BadRequest($"El plato con id {lineaDtoIn.LoteDespensa_Id} no existe.");
-                }
-
-                if(loteDespensa.Cantidad_Stock < lineaDtoIn.Cantidad)
-                {
-                    return BadRequest($"Error: No hay suficiente stock del lote {loteDespensa.Nombre}. Stock disponible: {loteDespensa.Cantidad_Stock} unidades.");
-                }
-
-                LineaPedidoLote linea = new LineaPedidoLote
-                {
-                    LoteDespensa_Id = lineaDtoIn.LoteDespensa_Id,
-                    Cantidad = lineaDtoIn.Cantidad
-                };
-
-                pedido.ListaPedidosLoteDespensa.Add(linea);
             }
 
             int newIdPedido = await _pedidoRepository.AddAsync(pedido);
@@ -470,7 +478,8 @@ namespace Mantel0API.Controllers
 
                 Fecha_Hora = pedido.Fecha_Hora,
                 EstadoPedidoEnum = pedido.Estado,
-                ListaPedidosPlatos = new List<LineaPedidoPlatoDtoOut>()
+                ListaPedidosPlatos = new List<LineaPedidoPlatoDtoOut>(),
+                ListaPedidosLotes = new List<LineaPedidoLoteDtoOut>()
             };
 
             foreach (LineaPedidoPlato linea in pedido.ListaPedidosPlatos)
@@ -604,9 +613,9 @@ namespace Mantel0API.Controllers
                 return BadRequest("Los datos del pedido son obligatorios.");
             }
 
-            if (pedidoDtoIn.Lista_PedidoPlato == null || !pedidoDtoIn.Lista_PedidoPlato.Any())
+            if ((pedidoDtoIn.Lista_PedidoPlato == null || !pedidoDtoIn.Lista_PedidoPlato.Any()) && (pedidoDtoIn.Lista_PedidoLote == null || !pedidoDtoIn.Lista_PedidoLote.Any()))
             {
-                return BadRequest("El pedido debe contener al menos un plato.");
+                return BadRequest("El pedido debe contener al menos un plato o un lote de ingrediente.");
             }
 
             Pedido existingPedido = await _pedidoRepository.GetByIdAsync(id);
@@ -616,34 +625,77 @@ namespace Mantel0API.Controllers
                 return NotFound($"Error: No se encuentra un pedido con id {id}.");
             }
 
-            foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
+            List<LineaPedidoPlato> nuevasLineasPlatos = new List<LineaPedidoPlato>();
+            List<LineaPedidoLote> nuevasLineasLotes = new List<LineaPedidoLote>();
+
+            if (pedidoDtoIn.Lista_PedidoPlato != null)
             {
-                if (lineaDtoIn.Plato_Id <= 0 || lineaDtoIn.Cantidad <= 0)
+                foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
                 {
-                    return BadRequest("El ID del plato y la cantidad deben ser mayores que cero.");
-                }
+                    if (lineaDtoIn.Plato_Id <= 0 || lineaDtoIn.Cantidad <= 0)
+                    {
+                        return BadRequest("El ID del plato y la cantidad deben ser mayores que cero.");
+                    }
 
-                Plato plato = await _platoRepository.GetByIdAsync(lineaDtoIn.Plato_Id);
+                    Plato plato = await _platoRepository.GetByIdAsync(lineaDtoIn.Plato_Id);
 
-                if (plato == null)
-                {
-                    return BadRequest($"El plato con id {lineaDtoIn.Plato_Id} no existe.");
+                    if (plato == null)
+                    {
+                        return BadRequest($"El plato con id {lineaDtoIn.Plato_Id} no existe.");
+                    }
+
+                    int cantidadAnterior = existingPedido.ListaPedidosPlatos?.FirstOrDefault(plato => plato.Plato_Id == lineaDtoIn.Plato_Id)?.Cantidad ?? 0;
+                    int stockDisponibleReal = plato.Cantidad_Stock + cantidadAnterior;
+
+                    if (stockDisponibleReal < lineaDtoIn.Cantidad)
+                    {
+                        return BadRequest($"Error: No hay suficiente stock del plato {plato.Nombre}. Stock disponible: {stockDisponibleReal} unidades.");
+                    }
+
+                    nuevasLineasPlatos.Add(new LineaPedidoPlato
+                    {
+                        Pedido_Id = id,
+                        Plato_Id = lineaDtoIn.Plato_Id,
+                        Cantidad = lineaDtoIn.Cantidad
+                    });
                 }
             }
 
-            existingPedido.ListaPedidosPlatos = new List<LineaPedidoPlato>();
-
-            foreach (LineaPedidoPlatoDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoPlato)
+            if (pedidoDtoIn.Lista_PedidoLote != null)
             {
-                LineaPedidoPlato linea = new LineaPedidoPlato
+                foreach (LineaPedidoLoteDtoIn lineaDtoIn in pedidoDtoIn.Lista_PedidoLote)
                 {
-                    Pedido_Id = id,
-                    Plato_Id = lineaDtoIn.Plato_Id,
-                    Cantidad = lineaDtoIn.Cantidad
-                };
+                    if (lineaDtoIn.LoteDespensa_Id <= 0 || lineaDtoIn.Cantidad <= 0)
+                    {
+                        return BadRequest("El ID del lote y la cantidad deben ser mayores que cero.");
+                    }
 
-                existingPedido.ListaPedidosPlatos.Add(linea);
+                    LoteDespensa lote = await _loteRepository.GetById(lineaDtoIn.LoteDespensa_Id);
+
+                    if (lote == null)
+                    {
+                        return BadRequest($"El lote con id {lineaDtoIn.LoteDespensa_Id} no existe.");
+                    }
+
+                    int cantidadAnterior = existingPedido.ListaPedidosLoteDespensa?.FirstOrDefault(lote => lote.LoteDespensa_Id == lineaDtoIn.LoteDespensa_Id)?.Cantidad ?? 0;
+                    int stockDisponibleReal = lote.Cantidad_Stock + cantidadAnterior;
+
+                    if (stockDisponibleReal < lineaDtoIn.Cantidad)
+                    {
+                        return BadRequest($"Error: No hay suficiente stock del lote {lote.Nombre}. Stock disponible: {stockDisponibleReal} unidades.");
+                    }
+
+                    nuevasLineasLotes.Add(new LineaPedidoLote
+                    {
+                        Pedido_Id = id,
+                        LoteDespensa_Id = lineaDtoIn.LoteDespensa_Id,
+                        Cantidad = lineaDtoIn.Cantidad
+                    });
+                }
             }
+
+            existingPedido.ListaPedidosPlatos = nuevasLineasPlatos;
+            existingPedido.ListaPedidosLoteDespensa = nuevasLineasLotes;
 
             await _pedidoRepository.UpdateAsync(existingPedido);
 

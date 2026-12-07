@@ -268,7 +268,7 @@ public class PedidoRepository : IPedidoRepository
 
                     using (var commandStockPlato = new SqlCommand(queryStockPlato, connection))
                     {
-                        commandStockPlato.Parameters.AddWithValue("@LoteDespensa_Id", linea.Plato_Id);
+                        commandStockPlato.Parameters.AddWithValue("@Plato_Id", linea.Plato_Id);
                         commandStockPlato.Parameters.AddWithValue("@Cantidad", linea.Cantidad);
 
                         await commandStockPlato.ExecuteNonQueryAsync();
@@ -334,13 +334,37 @@ public class PedidoRepository : IPedidoRepository
                     await command.ExecuteNonQueryAsync();
                 }
 
-                string queryDeleteLineas = @"DELETE FROM Linea_Pedido_Plato
-                                            WHERE Pedido_Id = @Pedido_Id";
+                //antes de borrar las lineas anteriores devolver la cantidad a sus correspondientes platos y lotes para que no haya errrores de stock negativo
+                string queryDevolverPlatos = @"UPDATE p
+                                                SET p.Cantidad_Stock = p.Cantidad_Stock + l.Cantidad
+                                                FROM Plato p
+                                                INNER JOIN Linea_Pedido_Plato l ON p.Id_Plato = l.Plato_Id
+                                                WHERE l.Pedido_Id = @Pedido_Id";
+
+                using (var commandDevolverPlatos = new SqlCommand(queryDevolverPlatos, connection))
+                {
+                    commandDevolverPlatos.Parameters.AddWithValue("@Pedido_Id", pedido.Id_Pedido);
+                    await commandDevolverPlatos.ExecuteNonQueryAsync();
+                }
+
+                string queryDevolverLotes = @"UPDATE ld
+                                                SET ld.Cantidad_Stock = ld.Cantidad_Stock + lpl.Cantidad
+                                                FROM Lote_Despensa ld
+                                                INNER JOIN Linea_Pedido_Lote lpl ON ld.Id_LoteDespensa = lpl.LoteDespensa_Id
+                                                WHERE lpl.Pedido_Id = @Pedido_Id";
+
+                using (var commandDevolverLotes = new SqlCommand(queryDevolverLotes, connection))
+                {
+                    commandDevolverLotes.Parameters.AddWithValue("@Pedido_Id", pedido.Id_Pedido);
+                    await commandDevolverLotes.ExecuteNonQueryAsync();
+                }
+
+                string queryDeleteLineas = @"DELETE FROM Linea_Pedido_Plato WHERE Pedido_Id = @Pedido_Id
+                                            DELETE FROM Linea_Pedido_Lote WHERE Pedido_Id = @Pedido_Id";
 
                 using (var commandDelete = new SqlCommand(queryDeleteLineas, connection))
                 {
                     commandDelete.Parameters.AddWithValue("@Pedido_Id", pedido.Id_Pedido);
-
                     await commandDelete.ExecuteNonQueryAsync();
                 }
 
@@ -358,6 +382,49 @@ public class PedidoRepository : IPedidoRepository
                         commandLinea.Parameters.AddWithValue("@Cantidad", linea.Cantidad);
 
                         await commandLinea.ExecuteNonQueryAsync();
+                    }
+
+                    string queryStockPlato = @"UPDATE Plato
+                                                SET Cantidad_Stock = Cantidad_Stock - @Cantidad
+                                                WHERE Id_Plato = @Plato_Id
+                                                AND Cantidad_Stock >= @Cantidad";
+
+                    using (var commandStockPlato = new SqlCommand(queryStockPlato, connection))
+                    {
+                        commandStockPlato.Parameters.AddWithValue("@Plato_Id", linea.Plato_Id);
+                        commandStockPlato.Parameters.AddWithValue("@Cantidad", linea.Cantidad);
+
+                        await commandStockPlato.ExecuteNonQueryAsync();
+                    }
+                }
+
+                foreach (LineaPedidoLote linea in pedido.ListaPedidosLoteDespensa)
+                {
+                    string queryLinea = @"INSERT INTO Linea_Pedido_Lote
+                                            (Pedido_Id, LoteDespensa_Id, Cantidad)
+                                            VALUES
+                                            (@Pedido_Id, @LoteDespensa_Id, @Cantidad)";
+
+                    using (var commandLinea = new SqlCommand(queryLinea, connection))
+                    {
+                        commandLinea.Parameters.AddWithValue("@Pedido_Id", pedido.Id_Pedido);
+                        commandLinea.Parameters.AddWithValue("@LoteDespensa_Id", linea.LoteDespensa_Id);
+                        commandLinea.Parameters.AddWithValue("@Cantidad", linea.Cantidad);
+
+                        await commandLinea.ExecuteNonQueryAsync();
+                    }
+
+                    string queryStockLote = @"UPDATE Lote_Despensa
+                                                SET Cantidad_Stock = Cantidad_Stock - @Cantidad
+                                                WHERE Id_LoteDespensa = @LoteDespensa_Id
+                                                AND Cantidad_Stock >= @Cantidad";
+
+                    using (var commandStockLote = new SqlCommand(queryStockLote, connection))
+                    {
+                        commandStockLote.Parameters.AddWithValue("@LoteDespensa_Id", linea.LoteDespensa_Id);
+                        commandStockLote.Parameters.AddWithValue("@Cantidad", linea.Cantidad);
+
+                        await commandStockLote.ExecuteNonQueryAsync();
                     }
                 }
             }
