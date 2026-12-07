@@ -201,9 +201,10 @@ public class OrganizacionRepository : IOrganizacionRepository
 
                     using (var commandOrganizacion = new SqlCommand(queryOrganizacion, connection))
                     {
-                        command.Parameters.AddWithValue("@Numero_Registro_Asociaciones", organizacion.NumeroRegistroAsociaciones);
-                        command.Parameters.AddWithValue("@Tipo_Entidad", organizacion.TipoEntidad.ToString());
-                        command.Parameters.AddWithValue("@Numero_Beneficiarios", organizacion.NumeroBeneficiarios);
+                        commandOrganizacion.Parameters.AddWithValue("@Id_Usuario", organizacion.Id_Usuario);
+                        commandOrganizacion.Parameters.AddWithValue("@Numero_Registro_Asociaciones", organizacion.NumeroRegistroAsociaciones);
+                        commandOrganizacion.Parameters.AddWithValue("@Tipo_Entidad", organizacion.TipoEntidad.ToString());
+                        commandOrganizacion.Parameters.AddWithValue("@Numero_Beneficiarios", organizacion.NumeroBeneficiarios);
 
                         await commandOrganizacion.ExecuteNonQueryAsync();
                     }
@@ -229,58 +230,6 @@ public class OrganizacionRepository : IOrganizacionRepository
                 command.Parameters.AddWithValue("@Id", id);
 
                 await command.ExecuteNonQueryAsync();
-            }
-        }
-    }
-
-    public async Task InicializarDatos()
-    {
-        using (var connection = new SqlConnection(_connectionString))
-        {
-            await connection.OpenAsync();
-
-            string query = @"INSERT INTO Usuario (Email, Contrasenia, Telefono, Nombre_Comercial, CIF, Persona_Contacto, Direccion, Codigo_Postal, Ciudad, Provincia, Rol)
-                            VALUES (@Email1, @Contrasenia1, @Telefono1, @NombreComercial1, @CIF1, @PersonaContacto1, @Direccion1, @CodigoPostal1, @Ciudad1, @Provincia1, @Rol1);
-
-                            INSERT INTO Organizacion (Id_Usuario, Numero_Registro_Asociaciones, Tipo_Entidad, Numero_Beneficiarios)
-                            VALUES (SCOPE_IDENTITY(), @NumRegistro1, @TipoEntidad1, @NumBeneficiarios1);
-
-                            INSERT INTO Usuario (Email, Contrasenia, Telefono, Nombre_Comercial, CIF, Persona_Contacto, Direccion, Codigo_Postal, Ciudad, Provincia, Rol)
-                            VALUES (@Email2, @Contrasenia2, @Telefono2, @NombreComercial2, @CIF2, @PersonaContacto2, @Direccion2, @CodigoPostal2, @Ciudad2, @Provincia2, @Rol2);
-
-                            INSERT INTO Organizacion (Id_Usuario, Numero_Registro_Asociaciones, Tipo_Entidad, Numero_Beneficiarios)
-                            VALUES (SCOPE_IDENTITY(), @NumRegistro2, @TipoEntidad2, @NumBeneficiarios2);";
-
-            using (var command = new SqlCommand(query, connection))
-            {
-                command.Parameters.AddWithValue("@Email1", "contacto@bancozaragoza.org");
-                command.Parameters.AddWithValue("@Contrasenia1", "PassSegura123!");
-                command.Parameters.AddWithValue("@Telefono1", "976123456");
-                command.Parameters.AddWithValue("@NombreComercial1", "Banco Solidario de Zaragoza");
-                command.Parameters.AddWithValue("@CIF1", "G50123456");
-                command.Parameters.AddWithValue("@PersonaContacto1", "Laura Martínez Gómez");
-                command.Parameters.AddWithValue("@Direccion1", "Calle de Alfonso I, 24");
-                command.Parameters.AddWithValue("@CodigoPostal1", "50003");
-                command.Parameters.AddWithValue("@Ciudad1", "Zaragoza");
-                command.Parameters.AddWithValue("@Provincia1", "Zaragoza");
-                command.Parameters.AddWithValue("@Rol1", "Organizacion");
-                command.Parameters.AddWithValue("@NumRegistro1", "REG-ARA-2015-00412");
-                command.Parameters.AddWithValue("@TipoEntidad1", "Entidad_Religiosa");
-                command.Parameters.AddWithValue("@NumBeneficiarios1", 450);
-
-                command.Parameters.AddWithValue("@Email2", "info@comedorluz.es");
-                command.Parameters.AddWithValue("@Contrasenia2", "Comedor2026*");
-                command.Parameters.AddWithValue("@Telefono2", "914567890");
-                command.Parameters.AddWithValue("@NombreComercial2", "Comedor Social La Luz");
-                command.Parameters.AddWithValue("@CIF2", "G28987654");
-                command.Parameters.AddWithValue("@PersonaContacto2", "Carlos Ruiz Fernández");
-                command.Parameters.AddWithValue("@Direccion2", "Avenida de la Albufera, 112");
-                command.Parameters.AddWithValue("@CodigoPostal2", "28038");
-                command.Parameters.AddWithValue("@Ciudad2", "Madrid");
-                command.Parameters.AddWithValue("@Provincia2", "Madrid");
-                command.Parameters.AddWithValue("@Rol2", "Organizacion");
-                command.Parameters.AddWithValue("@TipoEntidad2", "Asociacion");
-                command.Parameters.AddWithValue("@NumBeneficiarios2", 180);
             }
         }
     }

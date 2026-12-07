@@ -129,49 +129,4 @@ public class AlergenoRepository : IAlergenoRepository
             }
         }
     }
-
-    public async Task InicializarDatos()
-    {
-        using (var connection = new SqlConnection(_connectionString))
-        {
-            await connection.OpenAsync();
-
-            var query = @"
-                INSERT INTO alergeno (Nombre, Descripcion)
-                VALUES
-                    (@Nombre1, @Descripcion1),
-                    (@Nombre2, @Descripcion2),
-                    (@Nombre3, @Descripcion3),
-                    (@Nombre4, @Descripcion4),
-                    (@Nombre5, @Descripcion5),
-                    (@Nombre6, @Descripcion6),
-                    (@Nombre7, @Descripcion7)";
-
-            using (var command = new SqlCommand(query, connection))
-            {
-                command.Parameters.AddWithValue("@Nombre1", "Gluten");
-                command.Parameters.AddWithValue("@Descripcion1", "Cereales que contengan gluten (trigo, centeno, cebada, avena, espelta, kamut o sus variedades híbridas) y productos derivados.");
-
-                command.Parameters.AddWithValue("@Nombre2", "Crustáceos");
-                command.Parameters.AddWithValue("@Descripcion2", "Crustáceos y productos a base de crustáceos como gambas, langostinos, cangrejos, bogavantes o cigalas.");
-
-                command.Parameters.AddWithValue("@Nombre3", "Huevos");
-                command.Parameters.AddWithValue("@Descripcion3", "Huevos y productos a base de huevo, presentes en salsas, bollería, pastas y rebozados.");
-
-                command.Parameters.AddWithValue("@Nombre4", "Pescado");
-                command.Parameters.AddWithValue("@Descripcion4", "Pescado y productos a base de pescado, incluyendo caldos, gelatinas y salsas derivadas.");
-
-                command.Parameters.AddWithValue("@Nombre5", "Cacahuetes");
-                command.Parameters.AddWithValue("@Descripcion5", "Cacahuetes y productos a base de cacahuetes, como aceites, mantequillas o harinas.");
-
-                command.Parameters.AddWithValue("@Nombre6", "Soja");
-                command.Parameters.AddWithValue("@Descripcion6", "Soja y productos a base de soja, como tofu, salsa de soja, lecitina de soja o bebidas vegetales.");
-
-                command.Parameters.AddWithValue("@Nombre7", "Lácteos");
-                command.Parameters.AddWithValue("@Descripcion7", "Leche y sus derivados (incluida la lactosa), como queso, mantequilla, nata o yogur.");
-
-                await command.ExecuteNonQueryAsync();
-            }
-        }
-    }
 }
