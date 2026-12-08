@@ -22,6 +22,7 @@ namespace Mantel0API.Controllers
             IEnumerable<Alergeno> alergenos = await _repository.GetAll();
             IEnumerable<AlergenoDtoOut> alergenoDtoOut = alergenos.Select(alergeno => new AlergenoDtoOut
             {
+                IdAlergeno = alergeno.Id,
                 Nombre = alergeno.Nombre,
                 Descripcion = alergeno.Descripcion,
             });
@@ -40,6 +41,7 @@ namespace Mantel0API.Controllers
 
             AlergenoDtoOut alergenoDtoOut = new AlergenoDtoOut
             {
+                IdAlergeno = alergeno.Id,
                 Nombre = alergeno.Nombre,
                 Descripcion = alergeno.Descripcion
             };
@@ -50,15 +52,17 @@ namespace Mantel0API.Controllers
         [HttpPost]
         public async Task<ActionResult<AlergenoDtoOut>> CreateAlergeno(AlergenoDtoIn alergenoDtoIn)
         {
-            AlergenoDtoIn alergeno = new AlergenoDtoIn(
-                alergenoDtoIn.Nombre,
-                alergenoDtoIn.Descripcion
-            );
+            Alergeno alergeno = new Alergeno()
+            {
+                Nombre = alergenoDtoIn.Nombre,
+                Descripcion = alergenoDtoIn.Descripcion
+            };
 
             int idAlergeno = await _repository.Add(alergeno);
 
             AlergenoDtoOut alergenoDtoOut = new AlergenoDtoOut
             {
+                IdAlergeno = idAlergeno,
                 Nombre = alergeno.Nombre,
                 Descripcion = alergeno.Descripcion
             };
@@ -94,13 +98,6 @@ namespace Mantel0API.Controllers
 
             await _repository.Delete(id);
             return NoContent();
-        }
-
-        [HttpPost("Inicializar")]
-        public async Task<ActionResult> InicializarDatos()
-        {
-            await _repository.InicializarDatos();
-            return Ok("Datos inicializados correctamente");
         }
     }
 }

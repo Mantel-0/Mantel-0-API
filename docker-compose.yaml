@@ -1,66 +1,43 @@
-version: '3.9'
-
 services:
-  nginx:
-    image: nginx:latest
-    container_name: nginx
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      - api
-    networks:
-      - backend
-      - frontend
-    restart: unless-stopped
-
   api:
-    image: mcr.microsoft.com/dotnet/aspnet:10.0
-    container_name: dotnet_api
-    build:
-      context: ./api
-      dockerfile: Dockerfile
-    ports:
-      - "5000:5000"
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=MyDb;User=sa;Password=YourPassword123;
-    depends_on:
-      - sqlserver
-    volumes:
-      - ./api:/app
-    networks:
-      - backend
-    restart: unless-stopped
+      build: .
+      ports:
+        - "9895:8080"
+      environment:
+        - ASPNETCORE_ENVIRONMENT=Development
+        - ConnectionStrings__Mantel0=Server=db,1433;Database=Mantel0;User Id=sa;Password=yourStrong(!)Password;TrustServerCertificate=True;
+      depends_on:
+        - db
+      networks:
+        - backend
+      restart: unless-stopped
 
-  sqlserver:
+  db:
     image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: sqlserver
     ports:
-      - "1433:1433"
+      - "8998:1433"
     environment:
       - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=YourPassword123
+      - MSSQL_SA_PASSWORD=yourStrong(!)Password
       - MSSQL_PID=Express
     volumes:
-      - sqlserver_data:/var/opt/mssql
+      - db_data:/var/opt/mssql
+      - ./createDbSqlServer.sql:/createDbSqlServer.sql
     networks:
       - backend
     restart: unless-stopped
-
-  redis:
-    image: redis:latest
-    container_name: redis
-    ports:
-      - "6379:6379"
-    networks:
-      - backend
-    restart: unless-stopped
+    entrypoint: >
+      /bin/bash -c "
+      /opt/mssql/bin/sqlservr &
+      until /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'yourStrong(!)Password' -C -Q 'SELECT 1' > /dev/null 2>&1; do
+        sleep 2
+      done;
+      /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'yourStrong(!)Password' -C -i /createDbSqlServer.sql;
+      wait
+      "
 
 networks:
   backend:
-  frontend:
 
 volumes:
-  sqlserver_data:
+  db_data:
