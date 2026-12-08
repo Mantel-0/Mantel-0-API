@@ -10,4 +10,5 @@ public interface IHosteleriaRepository
     Task UpdateAsync(Hosteleria hosteleria);
     Task DeleteAsync(int id);
     Task<bool> ExisteHosteleriaAsync(int idUsuario);
+    Task<IEnumerable<HosteleriaEstadisticasDtoOut>> GetEstadisticasAsync();
 }

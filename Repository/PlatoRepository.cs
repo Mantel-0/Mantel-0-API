@@ -286,6 +286,7 @@ public class PlatoRepository : IPlatoRepository
         catch (SqlException ex)
         {
             Console.WriteLine($"Error Sql: {ex.Message}");
+            throw;
         }
     }
 
@@ -591,5 +592,46 @@ public class PlatoRepository : IPlatoRepository
         }
 
         return listaPlatos;
+    }
+
+    public async Task<IEnumerable<PlatoEstadisticasDtoOut>> GetTopPlatosMasRescatadosAsync(int top = 5)
+    {
+        List<PlatoEstadisticasDtoOut> lista = new List<PlatoEstadisticasDtoOut>();
+
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = @"Select Top (@Top)
+                            p.Id_Plato,
+                            p.Nombre as Nombre_Plato,
+                            u.Nombre_Comercial as Nombre_Establecimiento,
+                            (p.Cantidad_Inicial - p.Cantidad_Stock) as Raciones_Rescatadas
+                            from Plato p
+                            inner join Usuario u on p.UsuarioHosteleria_Id = u.Id_Usuario
+                            where (p.Cantidad_Inicial - p.Cantidad_Stock) > 0
+                            order by Raciones_Rescatadas DESC";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Top", top);
+
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        lista.Add(new PlatoEstadisticasDtoOut
+                        {
+                            Id_Plato = Convert.ToInt32(reader["Id_Plato"]),
+                            Nombre_Plato = Convert.ToString(reader["Nombre_Plato"]),
+                            Nombre_Establecimiento = Convert.ToString(reader["Nombre_Establecimiento"]),
+                            Raciones_Rescatadas = Convert.ToInt32(reader["Raciones_Rescatadas"])
+                        });
+                    }
+                }
+            }
+        }
+
+        return lista;
     }
 }

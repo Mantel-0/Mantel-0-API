@@ -10,6 +10,7 @@ public interface IPlatoRepository
     Task<int> AddAsync(Plato plato);
     Task UpdateAsync(Plato plato);
     Task DeleteAsync(int id);
+    Task <IEnumerable<PlatoEstadisticasDtoOut>> GetTopPlatosMasRescatadosAsync(int top = 5);
     Task<IEnumerable<Plato>> GetByHosteleriaAsync(int idHosteleria);
     Task<IEnumerable<Plato>> GetByAlergenoAsync(int idAlergeno);
     Task<IEnumerable<Plato>> GetByEstadoAsync(EstadoEnum estado);

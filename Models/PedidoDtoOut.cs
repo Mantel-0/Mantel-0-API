@@ -17,6 +17,6 @@ public class PedidoDtoOut
     : EstadoPedidoEnum == EstadoPedidoEnum.Preparado
     ? "Preparado"
     : "Enviado";
-    public List<LineaPedidoPlatoDtoOut> ListaPedidosPlatos { get; set; }
-
+    public List<LineaPedidoPlatoDtoOut> ListaPedidosPlatos { get; set; } = new List<LineaPedidoPlatoDtoOut>();
+    public List<LineaPedidoLoteDtoOut> ListaPedidosLotes {get; set;} = new List<LineaPedidoLoteDtoOut>();
 }

@@ -130,6 +130,7 @@ namespace Mantel0API.Controllers
 
             existingOrganizacion.Email = updateOrganizacionDtoIn.Email;
             existingOrganizacion.Telefono = updateOrganizacionDtoIn.Telefono;
+            existingOrganizacion.Password = updateOrganizacionDtoIn.Password;
             existingOrganizacion.Nombre_Comercial = updateOrganizacionDtoIn.Nombre_Comercial;
             existingOrganizacion.CIF = updateOrganizacionDtoIn.CIF;
             existingOrganizacion.Persona_Contacto = updateOrganizacionDtoIn.Persona_Contacto;
@@ -159,6 +160,14 @@ namespace Mantel0API.Controllers
             await _respository.Delete(id);
 
             return NoContent();
+        }
+
+        [HttpGet("estadisticas")]
+        public async Task<ActionResult<IEnumerable<OrganizacionEstadisticasDtoOut>>> GetEstadisticas()
+        {
+            IEnumerable<OrganizacionEstadisticasDtoOut> listaEstadisticas = await _respository.GetEstadisticasAsync();
+
+            return Ok(listaEstadisticas);
         }
     }
 }

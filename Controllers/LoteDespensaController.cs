@@ -67,7 +67,8 @@ namespace Mantel0API.Controllers
                 Cantidad_Inicial = lote.Cantidad_Inicial,
                 Cantidad_Stock = lote.Cantidad_Stock,
                 Fecha_Limite = lote.Fecha_Limite,
-                EnumEstado = lote.Estado
+                EnumEstado =  (lote.Fecha_Limite < DateTime.Now && lote.Cantidad_Stock > 0) ? EstadoLote.Caducado
+                : lote.Estado
             }).ToList();
 
             return Ok(loteDespensaDtoOut);
@@ -128,7 +129,8 @@ namespace Mantel0API.Controllers
                 Cantidad_Inicial = lote.Cantidad_Inicial,
                 Cantidad_Stock = lote.Cantidad_Stock,
                 Fecha_Limite = lote.Fecha_Limite,
-                EnumEstado = lote.Estado
+                EnumEstado =  (lote.Fecha_Limite < DateTime.Now && lote.Cantidad_Stock > 0) ? EstadoLote.Caducado
+                : lote.Estado
             };
 
             return Ok(loteDtoOut);
@@ -261,18 +263,21 @@ namespace Mantel0API.Controllers
                 return BadRequest("Error: No se puede introducir una fecha anterior a la actual");
             }
 
+            int unidadesYaPedidas = existingLote.Cantidad_Inicial - existingLote.Cantidad_Stock;
+
+            if(loteDespensaDtoIn.Cantidad_Inicial < unidadesYaPedidas)
+            {
+                return BadRequest($"Error: No se puede reducir la cantidad inicial a {loteDespensaDtoIn.Cantidad_Inicial} porque ya se han pedido {unidadesYaPedidas} unidades.");
+            }
+
             existingLote.Hosteleria_Id = loteDespensaDtoIn.Hosteleria_Id;
             existingLote.Ingrediente_Id = loteDespensaDtoIn.Ingrediente_Id;
             existingLote.Nombre = loteDespensaDtoIn.Nombre;
             existingLote.Cantidad_Inicial = loteDespensaDtoIn.Cantidad_Inicial;
-            existingLote.Cantidad_Stock = loteDespensaDtoIn.Cantidad_Inicial;
+            existingLote.Cantidad_Stock = loteDespensaDtoIn.Cantidad_Inicial - unidadesYaPedidas;
             existingLote.Fecha_Limite = loteDespensaDtoIn.Fecha_Limite;
 
-            if (existingLote.Fecha_Limite < DateTime.Now && existingLote.Cantidad_Stock > 0)
-            {
-                existingLote.Estado = EstadoLote.Caducado;
-            }
-            else if (existingLote.Cantidad_Stock == 0)
+            if (existingLote.Cantidad_Stock == 0)
             {
                 existingLote.Estado = EstadoLote.Agotado;
             }

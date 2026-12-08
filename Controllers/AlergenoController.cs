@@ -99,12 +99,5 @@ namespace Mantel0API.Controllers
             await _repository.Delete(id);
             return NoContent();
         }
-
-        [HttpPost("Inicializar")]
-        public async Task<ActionResult> InicializarDatos()
-        {
-            await _repository.InicializarDatos();
-            return Ok("Datos inicializados correctamente");
-        }
     }
 }

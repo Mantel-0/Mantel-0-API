@@ -9,5 +9,4 @@ public interface IAlergenoRepository
     Task<int> Add(Alergeno alergeno);
     Task Update(Alergeno alergeno);
     Task Delete(int id);
-    Task InicializarDatos();
 }

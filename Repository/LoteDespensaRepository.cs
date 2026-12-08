@@ -255,6 +255,7 @@ public class LoteDespensaRepository : ILoteDespensaRepository
         } catch(SqlException ex)
         {
             Console.WriteLine($"Error Sql: {ex.Message}");
+            throw;
         }
     }
 
