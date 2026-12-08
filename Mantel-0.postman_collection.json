@@ -8,627 +8,4371 @@
   },
   "item": [
     {
-      "name": "api/Alergeno",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Alergeno",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Alergeno"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Alergeno/id",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Alergeno/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Alergeno",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Alergeno",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+      "name": "Pedido",
+      "item": [
+        {
+          "name": "OK GetAll Pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const pedidos = pm.response.json();\r",
+                  "    pm.expect(pedidos).to.be.an('array');\r",
+                  "\r",
+                  "    if (pedidos.length > 0) {\r",
+                  "        pm.expect(pedidos[0]).to.have.property('id_Pedido');\r",
+                  "        pm.expect(pedidos[0]).to.have.property('usuarioOrganizacion').that.is.an('object');\r",
+                  "        pm.expect(pedidos[0]).to.have.property('fecha_Hora');\r",
+                  "        pm.expect(pedidos[0]).to.have.property('estadoPedidoString');\r",
+                  "        pm.expect(pedidos[0]).to.have.property('listaPedidosPlatos').that.is.an('array');\r",
+                  "        pm.expect(pedidos[0]).to.have.property('listaPedidosLotes').that.is.an('array');\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5022/api/Alergeno",
-          "protocol": "http",
-          "host": [
-            "localhost"
           ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Alergeno"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Alergeno/id",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:5022/api/Alergeno/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Alergeno",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Alergeno/id",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "OK GetById Pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const pedido = pm.response.json();\r",
+                  "    pm.expect(pedido).to.be.an('object');\r",
+                  "    pm.expect(pedido).to.have.property('id_Pedido');\r",
+                  "    pm.expect(pedido).to.have.property('usuarioOrganizacion').that.is.an('object');\r",
+                  "    pm.expect(pedido).to.have.property('fecha_Hora');\r",
+                  "    pm.expect(pedido).to.have.property('estadoPedidoString');\r",
+                  "    pm.expect(pedido).to.have.property('listaPedidosPlatos').that.is.an('array');\r",
+                  "    pm.expect(pedido).to.have.property('listaPedidosLotes').that.is.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5022/api/Alergeno/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
           ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Alergeno",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Hosteleria",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Hosteleria",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Hosteleria"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Hosteleria/id",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Hosteleria/3",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Hosteleria",
-            "3"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Hosteleria",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"tipo_Establecimiento\": 1,\r\n  \"horario_Apertura\": \"\",\r\n  \"horario_Cierre\": \"\",\r\n  \"latitud\": -90,\r\n  \"longitud\": -180\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:5022/api/Hosteleria",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Hosteleria"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Hosteleria/id",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"tipo_Establecimiento\": 1,\r\n  \"horario_Apertura\": \"\",\r\n  \"horario_Cierre\": \"\",\r\n  \"latitud\": -90,\r\n  \"longitud\": -180\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "KO GetById Pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el pedido con el id 99999.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5022/api/Hosteleria/3",
-          "protocol": "http",
-          "host": [
-            "localhost"
           ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Hosteleria",
-            "3"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Hosteleria/id",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "99999"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:5022/api/Hosteleria/3",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Hosteleria",
-            "3"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Ingrediente",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Ingrediente",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Ingrediente"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Ingrediente/id",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Ingrediente/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Ingrediente",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Ingrediente",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\",\r\n  \"imagen\": \"\",\r\n  \"alergenos\": [\r\n    1\r\n  ]\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "OK Create Pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const pedido = pm.response.json();\r",
+                  "    pm.expect(pedido).to.be.an('object');\r",
+                  "    pm.expect(pedido).to.have.property('id_Pedido');\r",
+                  "    pm.expect(pedido).to.have.property('usuarioOrganizacion').that.is.an('object');\r",
+                  "    pm.expect(pedido).to.have.property('fecha_Hora');\r",
+                  "    pm.expect(pedido).to.have.property('estadoPedidoString');\r",
+                  "    pm.expect(pedido).to.have.property('listaPedidosPlatos').that.is.an('array');\r",
+                  "    pm.expect(pedido).to.have.property('listaPedidosLotes').that.is.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5022/api/Ingrediente",
-          "protocol": "http",
-          "host": [
-            "localhost"
           ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Ingrediente"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Ingrediente/id",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\",\r\n  \"imagen\": \"\",\r\n  \"alergenos\": [\r\n    1\r\n  ]\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [\r\n        {\r\n            \"plato_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ],\r\n    \"lista_PedidoLote\": [\r\n        {\r\n            \"loteDespensa_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:5022/api/Ingrediente/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Ingrediente",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Ingrediente/id",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Ingrediente/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Ingrediente",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Organizacion",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Organizacion",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Organizacion"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Organizacion/id",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Organizacion/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Organizacion",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Organizacion",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"numeroRegistroAsociaciones\": \"\",\r\n  \"tipoEntidad\": 1,\r\n  \"numeroBeneficiarios\": 1\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "KO Create Pedidos sin lineas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"El pedido debe contener al menos un plato o un lote de ingrediente.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5022/api/Organizacion",
-          "protocol": "http",
-          "host": [
-            "localhost"
           ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Organizacion"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Organizacion/id",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"numeroRegistroAsociaciones\": \"\",\r\n  \"tipoEntidad\": 1,\r\n  \"numeroBeneficiarios\": 1\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [],\r\n    \"lista_PedidoLote\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:5022/api/Organizacion/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Organizacion",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Organizacion/id",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Organizacion/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Organizacion",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Plato",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Plato",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Plato"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Plato/id",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Plato/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Plato",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Plato",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"usuarioHosteleria_Id\": 1,\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\",\r\n  \"imagen\": \"\",\r\n  \"cantidad_Inicial\": 1,\r\n  \"estado\": 1,\r\n  \"ingredientes\": [\r\n    1\r\n  ]\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "KO Create Pedidos Organizacion  no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: la organización con id 99999 no existe en nuestra base de datos.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5022/api/Plato",
-          "protocol": "http",
-          "host": [
-            "localhost"
           ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Plato"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "api/Plato/id",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"usuarioHosteleria_Id\": 1,\r\n  \"nombre\": \"\",\r\n  \"descripcion\": \"\",\r\n  \"imagen\": \"\",\r\n  \"cantidad_Inicial\": 1,\r\n  \"estado\": 1,\r\n  \"ingredientes\": [\r\n    1\r\n  ]\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 99999,\r\n    \"lista_PedidoPlato\": [\r\n        { \"plato_Id\": 1, \"cantidad\": 1 }\r\n    ],\r\n    \"lista_PedidoLote\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:5022/api/Plato/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
+        {
+          "name": "KO Create Pedidos Plato no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"El plato con id 99999 no existe.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
           ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Plato",
-            "1"
-          ]
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [\r\n        { \"plato_Id\": 99999, \"cantidad\": 1 }\r\n    ],\r\n    \"lista_PedidoLote\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Pedidos Lote Despensa no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"El lote con id 99999 no existe.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [],\r\n    \"lista_PedidoLote\": [\r\n        { \"loteDespensa_Id\": 99999, \"cantidad\": 1 }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Pedidos Plato sin stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No hay suficiente stock del plato\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [\r\n        { \"plato_Id\": 1, \"cantidad\": 99999 }\r\n    ],\r\n    \"lista_PedidoLote\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Pedidos Lote Despensa sin stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No hay suficiente stock del lote\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [],\r\n    \"lista_PedidoLote\": [\r\n        { \"loteDespensa_Id\": 1, \"cantidad\": 999999 }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Update Pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lista_PedidoPlato\": [\r\n        {\r\n            \"plato_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ],\r\n    \"lista_PedidoLote\": [\r\n        {\r\n            \"loteDespensa_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra un pedido con id 99999.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lista_PedidoPlato\": [\r\n        {\r\n            \"plato_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ],\r\n    \"lista_PedidoLote\": [\r\n        {\r\n            \"loteDespensa_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Pedidos sin lineas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"El pedido debe contener al menos un plato o un lote de ingrediente.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lista_PedidoPlato\": [],\r\n    \"lista_PedidoLote\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Pedidos Plato no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"El plato con id 99999 no existe.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [\r\n        { \"plato_Id\": 99999, \"cantidad\": 1 }\r\n    ],\r\n    \"lista_PedidoLote\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Pedidos Lote Despensa no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"El lote con id 99999 no existe.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [],\r\n    \"lista_PedidoLote\": [\r\n        { \"loteDespensa_Id\": 99999, \"cantidad\": 1 }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Pedidos Plato sin stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No hay suficiente stock del plato\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [\r\n        { \"plato_Id\": 1, \"cantidad\": 99999 }\r\n    ],\r\n    \"lista_PedidoLote\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Pedidos Lote Despensa sin stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No hay suficiente stock del lote\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioOrganizacion_Id\": 1,\r\n    \"lista_PedidoPlato\": [],\r\n    \"lista_PedidoLote\": [\r\n        { \"loteDespensa_Id\": 1, \"cantidad\": 99999 }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Delete Pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lista_PedidoPlato\": [\r\n        {\r\n            \"plato_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ],\r\n    \"lista_PedidoLote\": [\r\n        {\r\n            \"loteDespensa_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Delete Pedidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra un pedido con id\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lista_PedidoPlato\": [\r\n        {\r\n            \"plato_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ],\r\n    \"lista_PedidoLote\": [\r\n        {\r\n            \"loteDespensa_Id\": 1,\r\n            \"cantidad\": 1\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Pedido/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Pedido",
+                "1"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "api/Plato/id",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5022/api/Plato/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
+      "name": "Plato",
+      "item": [
+        {
+          "name": "OK GetAll Platos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const platos = pm.response.json();\r",
+                  "    pm.expect(platos).to.be.an('array');\r",
+                  "\r",
+                  "    if (platos.length > 0) {\r",
+                  "        pm.expect(platos[0]).to.have.property('id_Plato');\r",
+                  "        pm.expect(platos[0]).to.have.property('usuarioHosteleria_Id');\r",
+                  "        pm.expect(platos[0]).to.have.property('nombre');\r",
+                  "        pm.expect(platos[0]).to.have.property('descripcion');\r",
+                  "        pm.expect(platos[0]).to.have.property('imagen');\r",
+                  "        pm.expect(platos[0]).to.have.property('cantidad_Inicial');\r",
+                  "        pm.expect(platos[0]).to.have.property('cantidad_Stock');\r",
+                  "        pm.expect(platos[0]).to.have.property('fecha_Limite');\r",
+                  "        pm.expect(platos[0]).to.have.property('estado');\r",
+                  "        pm.expect(platos[0]).to.have.property('ingredientes').that.is.an('array');\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
           ],
-          "port": "5022",
-          "path": [
-            "api",
-            "Plato",
-            "1"
-          ]
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK GetById Platos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const plato = pm.response.json();\r",
+                  "    pm.expect(plato).to.be.an('object');\r",
+                  "    pm.expect(plato).to.have.property('id_Plato');\r",
+                  "    pm.expect(plato).to.have.property('usuarioHosteleria_Id');\r",
+                  "    pm.expect(plato).to.have.property('nombre');\r",
+                  "    pm.expect(plato).to.have.property('descripcion');\r",
+                  "    pm.expect(plato).to.have.property('imagen');\r",
+                  "    pm.expect(plato).to.have.property('cantidad_Inicial');\r",
+                  "    pm.expect(plato).to.have.property('cantidad_Stock');\r",
+                  "    pm.expect(plato).to.have.property('fecha_Limite');\r",
+                  "    pm.expect(plato).to.have.property('estado');\r",
+                  "    pm.expect(plato).to.have.property('ingredientes').that.is.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO GetById Platos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el plato con id 99999.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Platos mas rescatados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const topPlatos = pm.response.json();\r",
+                  "    pm.expect(topPlatos).to.be.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/mas-rescatados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "mas-rescatados"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Platos mas rescatados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: El parámetro top debe ser mayor que cero\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/mas-rescatados?top=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "mas-rescatados"
+              ],
+              "query": [
+                {
+                  "key": "top",
+                  "value": "0",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Create Platos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const plato = pm.response.json();\r",
+                  "    pm.expect(plato).to.be.an('object');\r",
+                  "    pm.expect(plato).to.have.property('id_Plato');\r",
+                  "    pm.expect(plato).to.have.property('usuarioHosteleria_Id', 3);\r",
+                  "    pm.expect(plato).to.have.property('nombre', 'Tortilla de patatas prueba');\r",
+                  "    pm.expect(plato).to.have.property('cantidad_Inicial', 5);\r",
+                  "    pm.expect(plato).to.have.property('cantidad_Stock', 5);\r",
+                  "    pm.expect(plato).to.have.property('fecha_Limite');\r",
+                  "    pm.expect(plato).to.have.property('estado');\r",
+                  "    pm.expect(plato).to.have.property('ingredientes').that.is.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioHosteleria_Id\": 3,\r\n    \"nombre\": \"Tortilla de patatas prueba\",\r\n    \"descripcion\": \"Ración individual recién hecha.\",\r\n    \"imagen\": \"https://ejemplo.com/tortilla.jpg\",\r\n    \"cantidad_Inicial\": 5,\r\n    \"estado\": 0,\r\n    \"ingredientes\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Plato Hosteleria no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: la hosteleria con id 1 no existe en nuestra base de datos.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioHosteleria_Id\": 1,\r\n    \"nombre\": \"Tortilla de patatas prueba\",\r\n    \"descripcion\": \"Ración individual recién hecha.\",\r\n    \"imagen\": \"https://ejemplo.com/tortilla.jpg\",\r\n    \"cantidad_Inicial\": 5,\r\n    \"estado\": 0,\r\n    \"ingredientes\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Plato Ingredientes vacios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: La lista de ingredientes no puede estar vacía.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioHosteleria_Id\": 3,\r\n    \"nombre\": \"Plato sin ingredientes\",\r\n    \"descripcion\": \"Prueba de error\",\r\n    \"imagen\": \"https://ejemplo.com/tortilla.jpg\",\r\n    \"cantidad_Inicial\": 5,\r\n    \"estado\": 0,\r\n    \"ingredientes\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Plato Ingredientes no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el ingrediente con id 99999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioHosteleria_Id\": 3,\r\n    \"nombre\": \"Plato ingrediente inexistente\",\r\n    \"descripcion\": \"Prueba de error\",\r\n    \"imagen\": \"https://ejemplo.com/tortilla.jpg\",\r\n    \"cantidad_Inicial\": 5,\r\n    \"estado\": 0,\r\n    \"ingredientes\": [99999]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Update Platos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioHosteleria_Id\": 3,\r\n    \"nombre\": \"Tortilla de patatas actualizada\",\r\n    \"descripcion\": \"Ración actualizada y congelada.\",\r\n    \"imagen\": \"https://ejemplo.com/tortilla-actualizada.jpg\",\r\n    \"cantidad_Inicial\": 8,\r\n    \"estado\": 1,\r\n    \"ingredientes\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Platos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra un plato con id 9999.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioHosteleria_Id\": 3,\r\n    \"nombre\": \"Tortilla de patatas actualizada\",\r\n    \"descripcion\": \"Ración actualizada y congelada.\",\r\n    \"imagen\": \"https://ejemplo.com/tortilla-actualizada.jpg\",\r\n    \"cantidad_Inicial\": 8,\r\n    \"estado\": 1,\r\n    \"ingredientes\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Plato Hosteleria no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: la hosteleria con id 1 no existe en nuestra base de datos.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioHosteleria_Id\": 1,\r\n    \"nombre\": \"Tortilla de patatas prueba\",\r\n    \"descripcion\": \"Ración individual recién hecha.\",\r\n    \"imagen\": \"https://ejemplo.com/tortilla.jpg\",\r\n    \"cantidad_Inicial\": 5,\r\n    \"estado\": 0,\r\n    \"ingredientes\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Plato Ingredientes no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el ingrediente con id 99999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"usuarioHosteleria_Id\": 3,\r\n    \"nombre\": \"Plato ingrediente inexistente\",\r\n    \"descripcion\": \"Prueba de error\",\r\n    \"imagen\": \"https://ejemplo.com/tortilla.jpg\",\r\n    \"cantidad_Inicial\": 5,\r\n    \"estado\": 0,\r\n    \"ingredientes\": [99999]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Delete Platos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Delete Platos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra un plato con id\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Plato/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Plato",
+                "1"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
+    },
+    {
+      "name": "Lote Despensa",
+      "item": [
+        {
+          "name": "OK GetAll Lote Despensa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const lotes = pm.response.json();\r",
+                  "    pm.expect(lotes).to.be.an('array');\r",
+                  "\r",
+                  "    if (lotes.length > 0) {\r",
+                  "        pm.expect(lotes[0]).to.have.property('id_LoteDespensa');\r",
+                  "        pm.expect(lotes[0]).to.have.property('usuarioHosteleria').that.is.an('object');\r",
+                  "        pm.expect(lotes[0]).to.have.property('ingrediente').that.is.an('object');\r",
+                  "        pm.expect(lotes[0]).to.have.property('nombre');\r",
+                  "        pm.expect(lotes[0]).to.have.property('cantidad_Inicial');\r",
+                  "        pm.expect(lotes[0]).to.have.property('cantidad_Stock');\r",
+                  "        pm.expect(lotes[0]).to.have.property('fecha_Limite');\r",
+                  "        pm.expect(lotes[0]).to.have.property('estado');\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK GetById Lote Despensa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const lote = pm.response.json();\r",
+                  "    pm.expect(lote).to.be.an('object');\r",
+                  "    pm.expect(lote).to.have.property('id_LoteDespensa');\r",
+                  "    pm.expect(lote).to.have.property('usuarioHosteleria').that.is.an('object');\r",
+                  "    pm.expect(lote).to.have.property('ingrediente').that.is.an('object');\r",
+                  "    pm.expect(lote).to.have.property('nombre');\r",
+                  "    pm.expect(lote).to.have.property('cantidad_Inicial');\r",
+                  "    pm.expect(lote).to.have.property('cantidad_Stock');\r",
+                  "    pm.expect(lote).to.have.property('fecha_Limite');\r",
+                  "    pm.expect(lote).to.have.property('estado');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO GetById Lote Despensa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el lote de la despensa con id 9999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "file",
+              "file": {}
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Create Lote Despensa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const lote = pm.response.json();\r",
+                  "    pm.expect(lote).to.be.an('object');\r",
+                  "    pm.expect(lote).to.have.property('id_LoteDespensa');\r",
+                  "    pm.expect(lote).to.have.property('usuarioHosteleria').that.is.an('object');\r",
+                  "    pm.expect(lote).to.have.property('ingrediente').that.is.an('object');\r",
+                  "    pm.expect(lote).to.have.property('nombre', 'Lote harina prueba');\r",
+                  "    pm.expect(lote).to.have.property('cantidad_Inicial', 10);\r",
+                  "    pm.expect(lote).to.have.property('cantidad_Stock', 10);\r",
+                  "    pm.expect(lote).to.have.property('fecha_Limite');\r",
+                  "    pm.expect(lote).to.have.property('estado');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 3,\r\n    \"ingrediente_Id\": 1,\r\n    \"nombre\": \"Lote harina prueba\",\r\n    \"cantidad_Inicial\": 10,\r\n    \"fecha_Limite\": \"2027-12-31T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Lote Despensa Id Hosteleria e Ingrediente = 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: Los IDs de hosteleria e ingrediente deben ser mayores que 0\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 0,\r\n    \"ingrediente_Id\": 0,\r\n    \"nombre\": \"Lote ID inválido\",\r\n    \"cantidad_Inicial\": 10,\r\n    \"fecha_Limite\": \"2027-12-31T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Lote Despensa Hosteleria no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el establecimiento de hosteleria con Id 99999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 99999,\r\n    \"ingrediente_Id\": 1,\r\n    \"nombre\": \"Lote hostelería inexistente\",\r\n    \"cantidad_Inicial\": 10,\r\n    \"fecha_Limite\": \"2027-12-31T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Lote Despensa Fecha Pasada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se puede introducir una fecha anterior a la actual\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 3,\r\n    \"ingrediente_Id\": 1,\r\n    \"nombre\": \"Lote fecha pasada\",\r\n    \"cantidad_Inicial\": 10,\r\n    \"fecha_Limite\": \"2020-01-01T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Update Lote Despensa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 3,\r\n    \"ingrediente_Id\": 1,\r\n    \"nombre\": \"Lote harina actualizado\",\r\n    \"cantidad_Inicial\": 15,\r\n    \"fecha_Limite\": \"2027-12-31T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Lote Depensa Id = 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: El ID debe ser mayor que cero\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 1,\r\n    \"ingrediente_Id\": 1,\r\n    \"nombre\": \"Lote ID <= 0\",\r\n    \"cantidad_Inicial\": 15,\r\n    \"fecha_Limite\": \"2027-12-31T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Lote Despensa Id no valido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el lote con el id 9999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 3,\r\n    \"ingrediente_Id\": 1,\r\n    \"nombre\": \"Lote inexistente\",\r\n    \"cantidad_Inicial\": 15,\r\n    \"fecha_Limite\": \"2027-12-31T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Lote Despensa Fecha Pasada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se puede introducir una fecha anterior a la actual\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 3,\r\n    \"ingrediente_Id\": 1,\r\n    \"nombre\": \"Lote fecha pasada\",\r\n    \"cantidad_Inicial\": 15,\r\n    \"fecha_Limite\": \"2020-01-01T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Lote Despensa Cantidad Inicial Reducida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se puede reducir la cantidad inicial\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"hosteleria_Id\": 3,\r\n    \"ingrediente_Id\": 1,\r\n    \"nombre\": \"Lote cantidad menor a pedidas\",\r\n    \"cantidad_Inicial\": 1,\r\n    \"fecha_Limite\": \"2027-12-31T00:00:00\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Delete Lote Despensa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Delete Lote Despensa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el lote de la despensa con id\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/LoteDespensa/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "LoteDespensa",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ingrediente",
+      "item": [
+        {
+          "name": "OK GetAll Ingredientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const ingredientes = pm.response.json();\r",
+                  "    pm.expect(ingredientes).to.be.an('array');\r",
+                  "\r",
+                  "    if (ingredientes.length > 0) {\r",
+                  "        pm.expect(ingredientes[0]).to.have.property('idIngrediente');\r",
+                  "        pm.expect(ingredientes[0]).to.have.property('nombre');\r",
+                  "        pm.expect(ingredientes[0]).to.have.property('descripcion');\r",
+                  "        pm.expect(ingredientes[0]).to.have.property('imagen');\r",
+                  "        pm.expect(ingredientes[0]).to.have.property('alergenos').that.is.an('array');\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK GetById Ingredientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const ingrediente = pm.response.json();\r",
+                  "    pm.expect(ingrediente).to.be.an('object');\r",
+                  "    pm.expect(ingrediente).to.have.property('idIngrediente');\r",
+                  "    pm.expect(ingrediente).to.have.property('nombre');\r",
+                  "    pm.expect(ingrediente).to.have.property('descripcion');\r",
+                  "    pm.expect(ingrediente).to.have.property('imagen');\r",
+                  "    pm.expect(ingrediente).to.have.property('alergenos').that.is.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO GetById Ingredientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el ingrediente con id 9999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "file",
+              "file": {}
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Create Ingredientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const ingrediente = pm.response.json();\r",
+                  "    pm.expect(ingrediente).to.be.an('object');\r",
+                  "    pm.expect(ingrediente).to.have.property('idIngrediente');\r",
+                  "    pm.expect(ingrediente).to.have.property('nombre', 'Harina de trigo');\r",
+                  "    pm.expect(ingrediente).to.have.property('descripcion');\r",
+                  "    pm.expect(ingrediente).to.have.property('imagen');\r",
+                  "    pm.expect(ingrediente).to.have.property('alergenos').that.is.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Harina de trigo\",\r\n    \"descripcion\": \"Harina refinada para repostería y panadería.\",\r\n    \"imagen\": \"https://ejemplo.com/harina.jpg\",\r\n    \"alergenos\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Ingredientes Id Alergeno = 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: El ID del alérgeno debe ser mayor que cero.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Harina de trigo\",\r\n    \"descripcion\": \"Prueba con ID de alérgeno <= 0\",\r\n    \"imagen\": \"https://ejemplo.com/harina.jpg\",\r\n    \"alergenos\": [0]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Ingredientes Alergeno no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: El alérgeno con id 99999 no existe.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Harina de trigo\",\r\n    \"descripcion\": \"Prueba con alérgeno inexistente\",\r\n    \"imagen\": \"https://ejemplo.com/harina.jpg\",\r\n    \"alergenos\": [99999]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Update Ingredientes Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Harina integral\",\r\n    \"descripcion\": \"Descripción actualizada de prueba.\",\r\n    \"imagen\": \"https://ejemplo.com/harina-integral.jpg\",\r\n    \"alergenos\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Ingredientes Id = 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: El ID debe ser mayor que cero\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Harina integral\",\r\n    \"descripcion\": \"Prueba con ID <= 0\",\r\n    \"imagen\": \"https://ejemplo.com/harina-integral.jpg\",\r\n    \"alergenos\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente/0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente",
+                "0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Ingredientes Id no valido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el ingrediente con id 9999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Harina integral\",\r\n    \"descripcion\": \"Prueba con ingrediente inexistente\",\r\n    \"imagen\": \"https://ejemplo.com/harina-integral.jpg\",\r\n    \"alergenos\": [1]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Delete Ingredientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Delete Ingredientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el ingrediente con id\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Ingrediente/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Ingrediente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Alergeno",
+      "item": [
+        {
+          "name": "OK GetAll Alérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function() {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const alergenos = pm.response.json();\r",
+                  "    pm.expect(alergenos).to.be.an('array');\r",
+                  "\r",
+                  "    if (alergenos.length > 0) {\r",
+                  "        pm.expect(alergenos[0]).to.have.property('idAlergeno');\r",
+                  "        pm.expect(alergenos[0]).to.have.property('nombre');\r",
+                  "        pm.expect(alergenos[0]).to.have.property('descripcion');\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK GetById Alérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const alergeno = pm.response.json();\r",
+                  "    pm.expect(alergeno).to.be.an('object');\r",
+                  "    pm.expect(alergeno).to.have.property('idAlergeno');\r",
+                  "    pm.expect(alergeno).to.have.property('nombre');\r",
+                  "    pm.expect(alergeno).to.have.property('descripcion');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO GetByIdAlérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function() {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el alérgeno\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "file",
+              "file": {}
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno/20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno",
+                "20"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Create Alérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Altramuces modificados\",\r\n    \"descripcion\": \"Descripción actualizada de prueba.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Alérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"El nombre del alérgeno es obligatorio\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"\",\r\n    \"descripcion\": \"Descripción actualizada de prueba.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Update Alérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Altramuces modificados\",\r\n    \"descripcion\": \"Descripción actualizada de prueba.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Alérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el alérgeno\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Altramuces modificados\",\r\n    \"descripcion\": \"Descripción actualizada de prueba.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno/100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno",
+                "100"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Delete Alérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Delete Alérgenos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el alérgeno\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Alergeno/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Alergeno",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hosteleria",
+      "item": [
+        {
+          "name": "OK GetAll Hostelerías",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const hostelerias = pm.response.json();\r",
+                  "    pm.expect(hostelerias).to.be.an('array');\r",
+                  "\r",
+                  "    if (hostelerias.length > 0) {\r",
+                  "        pm.expect(hostelerias[0]).to.have.property('id_Usuario');\r",
+                  "        pm.expect(hostelerias[0]).to.have.property('email');\r",
+                  "        pm.expect(hostelerias[0]).to.have.property('telefono');\r",
+                  "        pm.expect(hostelerias[0]).to.have.property('nombre_Comercial');\r",
+                  "        pm.expect(hostelerias[0]).to.have.property('cif');\r",
+                  "        pm.expect(hostelerias[0]).to.have.property('ciudad');\r",
+                  "        pm.expect(hostelerias[0]).to.have.property('rolString');\r",
+                  "        pm.expect(hostelerias[0]).to.have.property('tipoEstablecimientoString');\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK GetById Hostelerías",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const hosteleria = pm.response.json();\r",
+                  "    pm.expect(hosteleria).to.be.an('object');\r",
+                  "    pm.expect(hosteleria).to.have.property('id_Usuario');\r",
+                  "    pm.expect(hosteleria).to.have.property('email');\r",
+                  "    pm.expect(hosteleria).to.have.property('telefono');\r",
+                  "    pm.expect(hosteleria).to.have.property('nombre_Comercial');\r",
+                  "    pm.expect(hosteleria).to.have.property('cif');\r",
+                  "    pm.expect(hosteleria).to.have.property('persona_Contacto');\r",
+                  "    pm.expect(hosteleria).to.have.property('direccion');\r",
+                  "    pm.expect(hosteleria).to.have.property('codigo_Postal');\r",
+                  "    pm.expect(hosteleria).to.have.property('ciudad');\r",
+                  "    pm.expect(hosteleria).to.have.property('provincia');\r",
+                  "    pm.expect(hosteleria).to.have.property('rolString');\r",
+                  "    pm.expect(hosteleria).to.have.property('tipoEstablecimientoString');\r",
+                  "    pm.expect(hosteleria).to.have.property('horario_Apertura');\r",
+                  "    pm.expect(hosteleria).to.have.property('horario_Cierre');\r",
+                  "    pm.expect(hosteleria).to.have.property('latitud');\r",
+                  "    pm.expect(hosteleria).to.have.property('longitud');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO GetById Hostelerías",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el establecimiento con id 99999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Hostelerías Estadísticas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const estadisticas = pm.response.json();\r",
+                  "    pm.expect(estadisticas).to.be.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/estadisticas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "estadisticas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Hostelerías Filtrar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const resultado = pm.response.json();\r",
+                  "    pm.expect(resultado).to.be.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/filtrar?ciudad=Zaragoza&tipoEstablecimientoEnum=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "filtrar"
+              ],
+              "query": [
+                {
+                  "key": "ciudad",
+                  "value": "Zaragoza"
+                },
+                {
+                  "key": "tipoEstablecimientoEnum",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Hostelerías Filtrar Tipo Establecimiento erroneo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error response structure is ok\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.be.an('object');\r",
+                  "    pm.expect(pm.response.json()).to.have.property('errors');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/filtrar?ciudad=Zaragoza&tipoEstablecimientoEnum=11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "filtrar"
+              ],
+              "query": [
+                {
+                  "key": "ciudad",
+                  "value": "Zaragoza"
+                },
+                {
+                  "key": "tipoEstablecimientoEnum",
+                  "value": "11"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Create Hostelerías",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const hosteleria = pm.response.json();\r",
+                  "    pm.expect(hosteleria).to.be.an('object');\r",
+                  "    pm.expect(hosteleria).to.have.property('id_Usuario');\r",
+                  "    pm.expect(hosteleria).to.have.property('email', 'restaurante.prueba@mantel0.com');\r",
+                  "    pm.expect(hosteleria).to.have.property('nombre_Comercial', 'Restaurante El Pilar Prueba');\r",
+                  "    pm.expect(hosteleria).to.have.property('cif', 'B50123456');\r",
+                  "\r",
+                  "    pm.collectionVariables.set(\"hosteleriaId\", hosteleria.id_Usuario);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"restaurante.prueba@mantel0.com\",\r\n    \"password\": \"Password123!\",\r\n    \"telefono\": \"976123456\",\r\n    \"nombre_Comercial\": \"Restaurante El Pilar Prueba\",\r\n    \"cif\": \"B50123456\",\r\n    \"persona_Contacto\": \"Carlos Pérez\",\r\n    \"direccion\": \"Calle Alfonso I, 15\",\r\n    \"codigo_Postal\": \"50003\",\r\n    \"ciudad\": \"Zaragoza\",\r\n    \"provincia\": \"Zaragoza\",\r\n    \"tipo_Establecimiento\": 0,\r\n    \"horario_Apertura\": \"09:00:00\",\r\n    \"horario_Cierre\": \"23:00:00\",\r\n    \"latitud\": 41.6545,\r\n    \"longitud\": -0.8789\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Hostelerías Datos vacíos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error response structure is ok\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.be.an('object');\r",
+                  "    pm.expect(pm.response.json()).to.have.property('errors');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"tipo_Establecimiento\": 1,\r\n  \"horario_Apertura\": \"\",\r\n  \"horario_Cierre\": \"\",\r\n  \"latitud\": -90,\r\n  \"longitud\": -180\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Update Hostelerías",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"restaurante.editado@mantel0.com\",\r\n    \"password\": \"Password123!\",\r\n    \"telefono\": \"976654321\",\r\n    \"nombre_Comercial\": \"Restaurante El Pilar Editado\",\r\n    \"cif\": \"B50123456\",\r\n    \"persona_Contacto\": \"Carlos Pérez\",\r\n    \"direccion\": \"Calle Alfonso I, 20\",\r\n    \"codigo_Postal\": \"50003\",\r\n    \"ciudad\": \"Zaragoza\",\r\n    \"provincia\": \"Zaragoza\",\r\n    \"tipo_Establecimiento\": 0,\r\n    \"horario_Apertura\": \"10:00:00\",\r\n    \"horario_Cierre\": \"23:30:00\",\r\n    \"latitud\": 41.6545,\r\n    \"longitud\": -0.8789\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Hostelerías Datos vacíos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error response structure is ok\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.be.an('object');\r",
+                  "    pm.expect(pm.response.json()).to.have.property('errors');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"\",\r\n  \"password\": \"\",\r\n  \"telefono\": \"\",\r\n  \"nombre_Comercial\": \"\",\r\n  \"cif\": \"\",\r\n  \"persona_Contacto\": \"\",\r\n  \"direccion\": \"\",\r\n  \"codigo_Postal\": \"\",\r\n  \"ciudad\": \"\",\r\n  \"provincia\": \"\",\r\n  \"tipo_Establecimiento\": 1,\r\n  \"horario_Apertura\": \"\",\r\n  \"horario_Cierre\": \"\",\r\n  \"latitud\": -90,\r\n  \"longitud\": -180\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Hostelerías Id no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el establecimiento con id 99999.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"restaurante.editado@mantel0.com\",\r\n    \"password\": \"Password123!\",\r\n    \"telefono\": \"976654321\",\r\n    \"nombre_Comercial\": \"Restaurante Inexistente\",\r\n    \"cif\": \"B50123456\",\r\n    \"persona_Contacto\": \"Carlos Pérez\",\r\n    \"direccion\": \"Calle Alfonso I, 20\",\r\n    \"codigo_Postal\": \"50003\",\r\n    \"ciudad\": \"Zaragoza\",\r\n    \"provincia\": \"Zaragoza\",\r\n    \"tipo_Establecimiento\": 0,\r\n    \"horario_Apertura\": \"10:00:00\",\r\n    \"horario_Cierre\": \"23:30:00\",\r\n    \"latitud\": 41.6545,\r\n    \"longitud\": -0.8789\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Delete Hostelerías",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Delete Hostelerías",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra el establecimiento con id\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Organización",
+      "item": [
+        {
+          "name": "OK GetAll Organizaciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const organizaciones = pm.response.json();\r",
+                  "    pm.expect(organizaciones).to.be.an('array');\r",
+                  "\r",
+                  "    if (organizaciones.length > 0) {\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('id_Usuario');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('email');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('telefono');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('nombre_Comercial');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('cif');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('ciudad');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('rol');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('numeroRegistroAsociaciones');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('tipoEntidad');\r",
+                  "        pm.expect(organizaciones[0]).to.have.property('numeroBeneficiarios');\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK GetById Organizaciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const organizacion = pm.response.json();\r",
+                  "    pm.expect(organizacion).to.be.an('object');\r",
+                  "    pm.expect(organizacion).to.have.property('id_Usuario');\r",
+                  "    pm.expect(organizacion).to.have.property('email');\r",
+                  "    pm.expect(organizacion).to.have.property('telefono');\r",
+                  "    pm.expect(organizacion).to.have.property('nombre_Comercial');\r",
+                  "    pm.expect(organizacion).to.have.property('cif');\r",
+                  "    pm.expect(organizacion).to.have.property('persona_Contacto');\r",
+                  "    pm.expect(organizacion).to.have.property('direccion');\r",
+                  "    pm.expect(organizacion).to.have.property('codigo_Postal');\r",
+                  "    pm.expect(organizacion).to.have.property('ciudad');\r",
+                  "    pm.expect(organizacion).to.have.property('provincia');\r",
+                  "    pm.expect(organizacion).to.have.property('rol');\r",
+                  "    pm.expect(organizacion).to.have.property('numeroRegistroAsociaciones');\r",
+                  "    pm.expect(organizacion).to.have.property('tipoEntidad');\r",
+                  "    pm.expect(organizacion).to.have.property('numeroBeneficiarios');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO GetById Organizaciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra la Organización con id 99999\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Organizaciones Estadísticas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const estadisticas = pm.response.json();\r",
+                  "    pm.expect(estadisticas).to.be.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion/estadisticas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion",
+                "estadisticas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Create Organizaciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response structure is ok\", () => {\r",
+                  "    const organizacion = pm.response.json();\r",
+                  "    pm.expect(organizacion).to.be.an('object');\r",
+                  "    pm.expect(organizacion).to.have.property('id_Usuario');\r",
+                  "    pm.expect(organizacion).to.have.property('email', 'asociacion.prueba@mantel0.com');\r",
+                  "    pm.expect(organizacion).to.have.property('nombre_Comercial', 'Banco Solidario Prueba');\r",
+                  "    pm.expect(organizacion).to.have.property('cif', 'G50987654');\r",
+                  "    pm.expect(organizacion).to.have.property('numeroBeneficiarios', 120);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"asociacion.prueba@mantel0.com\",\r\n    \"password\": \"Password123!\",\r\n    \"telefono\": \"976987654\",\r\n    \"nombre_Comercial\": \"Banco Solidario Prueba\",\r\n    \"cif\": \"G50987654\",\r\n    \"persona_Contacto\": \"Ana Martínez\",\r\n    \"direccion\": \"Paseo Independencia, 10\",\r\n    \"codigo_Postal\": \"50004\",\r\n    \"ciudad\": \"Zaragoza\",\r\n    \"provincia\": \"Zaragoza\",\r\n    \"numeroRegistroAsociaciones\": \"ASOC-2026-001\",\r\n    \"tipoEntidad\": 0,\r\n    \"numeroBeneficiarios\": 120\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Create Organizaciones Datos vacíos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error response structure is ok\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.be.an('object');\r",
+                  "    pm.expect(pm.response.json()).to.have.property('errors');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"\",\r\n    \"password\": \"\",\r\n    \"telefono\": \"\",\r\n    \"nombre_Comercial\": \"\",\r\n    \"cif\": \"\",\r\n    \"persona_Contacto\": \"\",\r\n    \"direccion\": \"\",\r\n    \"codigo_Postal\": \"\",\r\n    \"ciudad\": \"\",\r\n    \"provincia\": \"\",\r\n    \"numeroRegistroAsociaciones\": \"\",\r\n    \"tipoEntidad\": 0 ,\r\n    \"numeroBeneficiarios\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Update Organizaciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"asociacion.editada@mantel0.com\",\r\n    \"password\": \"Password123!\",\r\n    \"telefono\": \"976112233\",\r\n    \"nombre_Comercial\": \"Banco Solidario Editado\",\r\n    \"cif\": \"G50987654\",\r\n    \"persona_Contacto\": \"Ana Martínez\",\r\n    \"direccion\": \"Paseo Independencia, 22\",\r\n    \"codigo_Postal\": \"50004\",\r\n    \"ciudad\": \"Zaragoza\",\r\n    \"provincia\": \"Zaragoza\",\r\n    \"numeroRegistroAsociaciones\": \"ASOC-2026-001\",\r\n    \"tipoEntidad\": 0,\r\n    \"numeroBeneficiarios\": 150\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Organizaciones Datos vacíos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error response structure is ok\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.be.an('object');\r",
+                  "    pm.expect(pm.response.json()).to.have.property('errors');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"\",\r\n    \"password\": \"\",\r\n    \"telefono\": \"\",\r\n    \"nombre_Comercial\": \"\",\r\n    \"cif\": \"\",\r\n    \"persona_Contacto\": \"\",\r\n    \"direccion\": \"\",\r\n    \"codigo_Postal\": \"\",\r\n    \"ciudad\": \"\",\r\n    \"provincia\": \"\",\r\n    \"numeroRegistroAsociaciones\": \"\",\r\n    \"tipoEntidad\": 0 ,\r\n    \"numeroBeneficiarios\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Hosteleria/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Hosteleria",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Update Organizaciones Id no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra la Organización con id 99999.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"asociacion.inexistente@mantel0.com\",\r\n    \"password\": \"Password123!\",\r\n    \"telefono\": \"976112233\",\r\n    \"nombre_Comercial\": \"Banco Solidario Inexistente\",\r\n    \"cif\": \"G50987654\",\r\n    \"persona_Contacto\": \"Ana Martínez\",\r\n    \"direccion\": \"Paseo Independencia, 22\",\r\n    \"codigo_Postal\": \"50004\",\r\n    \"ciudad\": \"Zaragoza\",\r\n    \"provincia\": \"Zaragoza\",\r\n    \"numeroRegistroAsociaciones\": \"ASOC-2026-001\",\r\n    \"tipoEntidad\": 0,\r\n    \"numeroBeneficiarios\": 150\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OK Delete Organizaciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "KO Delete Organizaciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message is ok\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Error: No se encuentra la Organización con id\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Organizacion/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Organizacion",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9895"
+    },
+    {
+      "key": "hosteleriaId",
+      "value": ""
     }
   ]
 }

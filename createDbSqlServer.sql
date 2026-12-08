@@ -41,7 +41,7 @@ CREATE TABLE Organizacion (
     Numero_Beneficiarios INT,
 
     CONSTRAINT PK_Organizacion PRIMARY KEY (Id_Usuario),
-    CONSTRAINT FK_Organizacion_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario) ON DELETE CASCADE
+    CONSTRAINT FK_Organizacion_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario)
 );
 
 CREATE TABLE alergeno(
@@ -108,6 +108,7 @@ CREATE TABLE Pedido (
     CONSTRAINT FK_Pedido_Organizacion
     FOREIGN KEY (UsuarioOrganizacion_Id)
     REFERENCES Organizacion(Id_Usuario)
+    ON DELETE CASCADE
 );
 
 CREATE TABLE Lote_Despensa(
@@ -148,6 +149,7 @@ CREATE TABLE Linea_Pedido_Plato(
         FOREIGN KEY (Plato_Id) REFERENCES Plato(Id_Plato)
         ON DELETE CASCADE
 );
+GO
 
 --INSERTAR VALORES EN LAS TABLAS
 

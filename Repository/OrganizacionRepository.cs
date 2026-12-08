@@ -223,7 +223,8 @@ public class OrganizacionRepository : IOrganizacionRepository
         {
             await connection.OpenAsync();
 
-            string query = @"Delete from Usuario where Id_Usuario=@Id";
+            string query = @"Delete from Organizacion where Id_Usuario=@Id;
+                             Delete from Usuario where Id_Usuario=@Id";
 
             using (var command = new SqlCommand(query, connection))
             {
