@@ -304,8 +304,8 @@ namespace Mantel0API.Controllers
             return Ok(topMasRescatados);
         }
         
-        [HttpGet("hosteleria/{idHosteleria:int}")]
-        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByHosteleria(int idHosteleria)
+        [HttpGet("hosteleria")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByHosteleria([FromQuery] int idHosteleria)
         {
             if (idHosteleria <= 0)
             {
@@ -350,8 +350,8 @@ namespace Mantel0API.Controllers
             return Ok(platosDtoOut);
         }
 
-        [HttpGet("alergeno/{idAlergeno:int}")]
-        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByAlergeno(int idAlergeno)
+        [HttpGet("alergeno")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByAlergeno([FromQuery] int idAlergeno)
         {
             if (idAlergeno <= 0)
             {
@@ -396,8 +396,8 @@ namespace Mantel0API.Controllers
             return Ok(platosDtoOut);
         }
 
-        [HttpGet("estado/{estado}")]
-        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByEstado(string estado)
+        [HttpGet("estado")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosByEstado([FromQuery] string estado)
         {
             if (!Enum.TryParse<EstadoEnum>(estado, true, out EstadoEnum estadoEnum)
                 || !Enum.IsDefined(typeof(EstadoEnum), estadoEnum))
@@ -436,8 +436,8 @@ namespace Mantel0API.Controllers
             return Ok(platosDtoOut);
         }
 
-        [HttpGet("buscar/{nombre}")]
-        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> BuscarPlatosPorNombre(string nombre)
+        [HttpGet("buscar")]
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> BuscarPlatosPorNombre([FromQuery] string nombre)
         {
             if (string.IsNullOrWhiteSpace(nombre))
             {
@@ -477,9 +477,19 @@ namespace Mantel0API.Controllers
         }
 
         [HttpGet("ordenarPorFechaYNombre")]
-        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosOrdenados()
+        public async Task<ActionResult<IEnumerable<PlatoDtoOut>>> GetPlatosOrdenados([FromQuery] string? nombre, DateOnly? fecha)
         {
             IEnumerable<Plato> platos = await _platoRepository.GetAllAsync();
+
+            if (!string.IsNullOrWhiteSpace(nombre))
+            {
+                platos = platos.Where(plato => plato.Nombre.Contains(nombre, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (fecha.HasValue)
+            {
+                platos = platos.Where(plato => plato.Fecha_Limite == fecha.Value);
+            }
 
             platos = platos.OrderBy(plato => plato.Fecha_Limite).ThenBy(plato => plato.Nombre);
 

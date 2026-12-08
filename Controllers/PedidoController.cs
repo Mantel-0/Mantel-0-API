@@ -724,7 +724,7 @@ namespace Mantel0API.Controllers
             return NoContent();
         }
 
-        [HttpGet("ordenar")]
+        [HttpGet("ordenarPorFecha")]
         public async Task<ActionResult<IEnumerable<PedidoDtoOut>>> GetPetdidosOrdenados()
         {
             IEnumerable<Pedido> pedidos = await _pedidoRepository.GetAllAsync();
